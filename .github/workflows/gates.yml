@@ -1,0 +1,135 @@
+name: gates
+
+# Ворота CI фазы проектирования. Правила — docs/07 (G8) и docs/13 (G9):
+#   1. ворота зеленеют ТОЛЬКО по положительному сигналу, никогда по «ошибок нет»;
+#   2. детекторы G9 утверждают ТЕКУЩЕЕ состояние дефектов ядер: если такой шаг
+#      упал — дефект ядра исчез или изменился, это сигнал пересмотреть обход
+#      (docs/13 §4), а не «починить тест»;
+#   3. бинарник без совпадения sha256 с versions.toml дальше не идёт.
+#
+# Что пока НЕ в CI и почему:
+#   - G8.2–G8.6, G8.8–G8.15: требуют живого движка и браузера — появятся с волной 1;
+#   - G9.1 (рукопожатие шлюз↔движок без шима): требует MCP-сессию движка — так же;
+#   - m1_3_* (журнальные пробы): требуют песочницу путей с каталогом out/.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pins:
+    name: Пины ядер · sha256
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: mlog 0.40.1 — скачать и сверить
+        run: |
+          set -euo pipefail
+          curl -fsSL -o mlog https://github.com/ShkodnikAI/Metalogos-/releases/download/v0.40.1/mlog-linux-x86_64
+          echo "066c3f9ac4b7bcaab3072812eef14a07b368bf1d758dcb9b10ee009f9791afba  mlog" | sha256sum -c -
+          chmod +x mlog
+          ./mlog --version
+      - name: craft-anything-cli 0.3.0 — скачать и сверить
+        run: |
+          set -euo pipefail
+          curl -fsSL -o ca.tar.gz https://github.com/storytold/craft-anything/releases/download/v0.3.0/craft-anything-0.3.0-linux-x86_64.tar.gz
+          echo "674ec59ffbdaefbd577917e07c9d464562043b275a3889ba4f60239a12f03d53  ca.tar.gz" | sha256sum -c -
+          tar xzf ca.tar.gz
+          echo "4db1afe78c0365f1192de776edf3a66a3e5c26fdc78f4b9d63128bf3d6d609eb  craft-anything-0.3.0-linux-x86_64/bin/craft-anything-cli" | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinned-bins
+          path: |
+            mlog
+            craft-anything-0.3.0-linux-x86_64/bin/craft-anything-cli
+
+  static:
+    name: G8.1 (частично) · mlog check
+    needs: pins
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pinned-bins
+          path: bin
+      - name: check — только файлы, которые обязаны проходить
+        run: |
+          set -euo pipefail
+          chmod +x bin/mlog
+          for f in \
+            docs/research/metalogos/pilot/gw_policy.mlog \
+            docs/research/metalogos/pilot/pilot_full.mlog \
+            docs/contrib/repro/m1_6_exec_trusted.mlog
+          do
+            echo "== $f"
+            ./bin/mlog check "$f" | grep -q "OK: no issues found"
+          done
+      # Строка с m1_6_exec_trusted.mlog — это детектор G9.3: пока check зелёный,
+      # вывод exec остаётся без метки доверия. Если шаг упадёт после обновления
+      # ядра — вывод exec стали помечать: наш код правим ДО обновления (docs/13 §4).
+
+  ledger:
+    name: G8.7/G8.14 · верификация журнала пилота
+    needs: pins
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pinned-bins
+          path: bin
+      - name: внешняя верификация без рантайма
+        run: |
+          set -euo pipefail
+          chmod +x bin/mlog
+          ./bin/mlog ledger verify docs/research/metalogos/pilot/gwdata2/ledger.jsonl | tee verify.txt
+          grep -q "VALID: 74 records" verify.txt
+          ./bin/mlog ledger verify --json docs/research/metalogos/pilot/gwdata2/ledger.jsonl > verify.json
+          python3 -c "import json; d=json.load(open('verify.json')); assert d['ok'] is True and d['records']==74 and d['head_hash'].startswith('e32f3638'), d; print('ledger VALID · 74 записи · head', d['head_hash'][:16])"
+
+  g9:
+    name: Детекторы G9 · текущее состояние дефектов ядер
+    needs: pins
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pinned-bins
+          path: bin
+      - name: G8.11 · матрица порогов sink'ов (8 комбинаций)
+        run: |
+          set -euo pipefail
+          chmod +x bin/mlog
+          cd docs/contrib/repro/matrix
+          out=$(sh run_matrix.sh "$GITHUB_WORKSPACE/bin/mlog" 2>&1)
+          echo "$out"
+          echo "$out" | grep -Eq "^public +OK: no issues found +OK: no issues found"
+          echo "$out" | grep -Eq "^public, untrusted +\[HTML_INJECTION\] +OK: no issues found"
+          echo "$out" | grep -Eq "^private +\[PII_EGRESS_OUTPUT\] +\[SECRET_LEAK\]"
+          echo "$out" | grep -Eq "^private, untrusted +\[HTML_INJECTION\] +\[SECRET_LEAK\]"
+      - name: G9.4 · consent_grant не пишет в журнал (сегодня 0 → 0)
+        run: |
+          set -euo pipefail
+          chmod +x bin/mlog
+          out=$(./bin/mlog run docs/contrib/repro/m1_2_consent.mlog 2>&1) || true
+          echo "$out"
+          echo "$out" | grep -q "consent_grant: 0"
+      - name: G9.6 · объединение типов отклоняется (сегодня LLM_SCHEMA_UNSUPPORTED_FEATURE)
+        run: |
+          set -euo pipefail
+          chmod +x bin/mlog
+          out=$(./bin/mlog run docs/contrib/repro/m1_7_schema_union.mlog 2>&1) || true
+          echo "$out"
+          echo "$out" | grep -q "LLM_SCHEMA_UNSUPPORTED_FEATURE"
+      - name: G9.7 · render() только позиционный (сегодня «expected 2 … got 4»)
+        run: |
+          set -euo pipefail
+          chmod +x bin/mlog
+          kv=$(./bin/mlog run docs/contrib/repro/m1_4_render_kv.mlog 2>&1) || true
+          echo "$kv"
+          echo "$kv" | grep -q "expected 2 argument"
+          pos=$(./bin/mlog run docs/contrib/repro/m1_4_render_pos.mlog 2>&1) || true
+          echo "$pos"
+          echo "$pos" | grep -q "<p>one / two</p>"
