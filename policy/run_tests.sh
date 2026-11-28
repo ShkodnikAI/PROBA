@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# ═══════════════════════════════════════════════════════════════════
+# SPROBA · Тестовый набор политического слоя (наряд Н1.0)
+# Запуск: ./run_tests.sh [путь-к-mlog]   (по умолчанию ./mlog)
+#
+# Правила (док. 07 G8, док. 13 G9):
+#   1. каждый шаг зеленеет ТОЛЬКО по положительному сигналу, никогда по «ошибок нет»;
+#   2. шаги 3–4 утверждают ТЕКУЩЕЕ состояние дефекта M1-5: если они упали —
+#      ядро изменилось, пересматриваем обход (док. 13 §4), а не «чиним тест».
+# ═══════════════════════════════════════════════════════════════════
+set -uo pipefail
+MLOG="${1:-./mlog}"
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+SBX="$(mktemp -d)"
+mkdir -p "$SBX/out"
+trap 'rm -rf "$SBX"' EXIT
+FAILED=0
+fail(){ echo "FAIL: $1"; FAILED=1; }
+
+echo "== 1. Статика: производственные политики обязаны быть зелёными"
+for f in sproba_gateway.mlog write_gateway.mlog; do
+  if "$MLOG" check "$ROOT/$f" 2>/dev/null | grep -q "OK: no issues found"; then
+    echo "   OK check: $f"
+  else
+    fail "check $f не зелёный"
+  fi
+done
+
+echo "== 2. Позитивный контроль: private-egress обязан быть заблокирован"
+out=$("$MLOG" check "$ROOT/mutants/secret_env.mlog" 2>&1)
+if echo "$out" | grep -q "SECRET_LEAK"; then
+  echo "   OK: мутант secret_env отклонён ([SECRET_LEAK])"
+else
+  fail "secret_env НЕ отклонён — защита конфиденциальности ядра не работает"
+fi
+
+echo "== 3. Детектор дефекта M1-5: untrusted-egress в файл всё ещё проходит"
+if "$MLOG" check "$ROOT/mutants/rawwrite.mlog" 2>/dev/null | grep -q "OK: no issues found"; then
+  echo "   OK: rawwrite проходит check (дефект жив)"
+else
+  fail "rawwrite отклоняется статически — дефект M1-5 исправлен/изменён, пересмотреть меру (док. 13 §4)"
+fi
+python3 - "$ROOT/mutants/rawwrite.mlog" "$SBX/raw_test.mlog" <<'PY'
+import sys, pathlib
+src = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+ti = '{\\"result\\":{\\"analysis_mode\\":\\"clean-room\\"}}'
+src = src.replace('flow Main { input: String = "" -> Dump -> output }',
+                  'flow Main { input: String = "' + ti + '" -> Dump -> output }')
+pathlib.Path(sys.argv[2]).write_text(src, encoding="utf-8")
+PY
+( cd "$SBX" && "$MLOG" run raw_test.mlog >/dev/null 2>&1 )
+if [ -s "$SBX/out/raw_dump.txt" ] && grep -q "clean-room" "$SBX/out/raw_dump.txt"; then
+  echo "   OK: rawwrite реально пишет недоверенные байты (текущее состояние ядра)"
+else
+  fail "rawwrite не записал файл — поведение ядра изменилось, пересмотреть меру"
+fi
+
+echo "== 4. Runtime шлюза записи: разрешённое пишем, контрабанда — отказ"
+python3 - "$ROOT/write_gateway.mlog" "$SBX/wg_test.mlog" <<'PY'
+import sys, pathlib
+src = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+ti = '{\\"result\\":{\\"analysis_mode\\":\\"clean-room\\"},\\"payload\\":\\"<script>alert(1)</script>\\"}'
+src = src.replace('flow Main { input: String = "" -> Dump -> output }',
+                  'flow Main { input: String = "' + ti + '" -> Dump -> output }')
+pathlib.Path(sys.argv[2]).write_text(src, encoding="utf-8")
+PY
+out=$( cd "$SBX" && "$MLOG" run wg_test.mlog 2>&1 )
+if echo "$out" | grep -q "REFUSED: field not in the measurement allowlist"; then
+  echo "   OK: поле вне белого списка отклонено в runtime"
+else
+  fail "шлюз не отклонил поле вне белого списка"
+fi
+if grep -q '"mode":"clean-room"' "$SBX/out/measures.jsonl" 2>/dev/null; then
+  echo "   OK: разрешённое измерение записано в measures.jsonl"
+else
+  fail "разрешённое измерение не записано"
+fi
+if grep -q "script" "$SBX/out/measures.jsonl" 2>/dev/null; then
+  fail "недоверенный байт просочился в файл измерений"
+else
+  echo "   OK: попытка протащить сырой blob в файл не попала"
+fi
+
+echo
+if [ "$FAILED" -eq 0 ]; then
+  echo "НАБОР Н1.0: PASS (4/4 группы, все сигналы положительные)"
+  exit 0
+else
+  echo "НАБОР Н1.0: FAIL"
+  exit 1
+fi

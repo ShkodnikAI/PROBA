@@ -69,6 +69,27 @@ jobs:
       # вывод exec остаётся без метки доверия. Если шаг упадёт после обновления
       # ядра — вывод exec стали помечать: наш код правим ДО обновления (docs/13 §4).
 
+  policy:
+    name: Н1.0 · политический слой (check + runtime + мутанты)
+    needs: pins
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pinned-bins
+          path: bin
+      - name: набор Н1.0 — только положительные сигналы
+        run: |
+          set -euo pipefail
+          chmod +x bin/mlog policy/run_tests.sh
+          ./policy/run_tests.sh ./bin/mlog
+      # Группы набора: (1) статика политик зелёная; (2) private-egress
+      # заблокирован ([SECRET_LEAK] на мутанте); (3) дефект M1-5 ЖИВ
+      # (untrusted → файл проходит) — если шаг упал, ядро изменилось,
+      # пересмотр обхода по docs/13 §4; (4) шлюз записи в runtime отклоняет
+      # поле вне белого списка и не пропускает сырые байты в measures.jsonl.
+
   ledger:
     name: G8.7/G8.14 · верификация журнала пилота
     needs: pins

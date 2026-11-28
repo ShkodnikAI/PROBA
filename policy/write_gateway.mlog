@@ -1,0 +1,59 @@
+// ═══════════════════════════════════════════════════════════════════
+// SPROBA · Шлюз записи (мера M1, ADR-16 ред. 2) — v1.0 (наряд Н1.0)
+//
+// Зачем: у mlog 0.40.1 для write_file задан только порог конфиденциальности
+// (private → [SECRET_LEAK]); порога целостности (untrusted-egress) нет —
+// недоверенный байт проходит в файл законно (вклад M1-5). Файл — не граница
+// распространения: отчёт читает человек, а недоверенный байт в файле может
+// стать инструкцией следующему агенту.
+//
+// Механика шлюза: наружу пишется НЕ сырой blob, а только поля из белого
+// списка измерений, каждое — отдельным аргументом. Сырое значение
+// недоверенного типа не проходит по СИГНАТУРЕ: для него нет параметра.
+// Основа: pilot/m2_gated.mlog (проверен запуском 28.11.2026).
+// ВНИМАНИЕ (находка M1-9, 28.11.2026): литералы, содержащие «secret» (в любом
+// регистре), анализатор эвристически помечает 'private, trusted' — такой
+// аргумент не проходит в write_file. Поэтому демо-поле называется «raw_blob»,
+// а не «secret_blob»: семантика теста та же (поле вне белого списка), но без
+// ложного срабатывания эвристики имён.
+// ═══════════════════════════════════════════════════════════════════
+
+profile capability { allow_carrier: "exec_argv" }
+entity engine: String = "/usr/local/bin/craft-anything-cli"
+
+template R(ev: String) -> Html { <html><body><pre>{{ ev }}</pre></body></html> }
+
+// Единственная дверь в файловую запись: поле обязано быть в белом списке
+// измерений; значение приходит ОТДЕЛЬНЫМ аргументом, собранным из разрешённых
+// полей, а не сырым слепком ответа.
+// Метки параметров явные (Т1): field — из нашего кода (trusted), value — из
+// данных движка (untrusted); решение if принимается только по trusted-полю
+// (иначе [UNTRUSTED_DECISION]). Без аннотации параметр считается private —
+// write_file требует public (проверено запуском 28.11.2026).
+pattern WriteMeasure(field: String<public, trusted>, value: String<public, untrusted>) -> String {
+  // contains(haystack, needle) — substring-проверка (runtime-семантика mlog 0.40.1
+  // подтверждена запуском 28.11.2026: List-аргумент отклоняется [TYPE_MISMATCH]).
+  // Токены поля обрамлены «|» — точное совпадение имени, «mo» не пройдёт как «mode».
+  let allowed = contains("|tool|mode|clean_room|evidence_records|unknowns|server_version|response_sha256|target_id|url|observed_at|robots_status|frequency|report_id|", "|" + field + "|")
+  let line = "{\"" + field + "\":" + value + "}\n"
+  if allowed { return write_file("out/measures.jsonl", line) }
+  return "REFUSED: field not in the measurement allowlist"
+}
+
+// Демонстрация и самозащита: даже если в разобранный ответ движка попытаются
+// протащить сырой blob («raw_blob»), шлюз откажет по белому списку полей,
+// а разрешённое поле (mode) запишется нормализованным значением.
+pattern Dump(raw: String<public, untrusted>) -> String {
+  let obj = parse_json(raw)
+  let a = WriteMeasure("mode", "\"" + to_string(json_get(obj, "result.analysis_mode")) + "\"")
+  let b = WriteMeasure("raw_blob", "\"" + raw + "\"")
+  return to_string(a) + " | " + to_string(b)
+}
+
+// Путь в отчёт для недоверенного текста — только через render() (Т1/ADR-15):
+// template экранирует значение, injection в HTML-отчёт невозможен.
+pattern ReportCell(raw: String<public, untrusted>) -> String {
+  return respond("200 OK", render("R", raw))
+}
+
+flow Main { input: String = "" -> Dump -> output }

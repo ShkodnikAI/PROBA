@@ -1,0 +1,82 @@
+// ═══════════════════════════════════════════════════════════════════
+// SPROBA · Политика шлюза перед движком craft-anything — v1.0 (наряд Н1.0)
+// Основа: pilot/gw_policy.mlog (проверен запуском 28.11.2026, 74 записи журнала).
+// Принципы: ADR-3 (clean-room всегда), ADR-15 (правило Т1), ADR-17 (метка сессии),
+// ADR-18 (пины схем), ADR-20 (наблюдение только browser-toolset + свой коллектор).
+//
+// source — метка, которая приклеивается к результату инструмента.
+// sink   — требование к аргументам: «private, trusted» означает структурный
+//          запрет: после первого касания чужого продукта сессия помечена, и
+//          вызов отклоняется шлюзом ДО движка с [SINK_CLEARANCE].
+// Имена инструментов — с префиксом «ca.» (так их публикует MCP-шлюз движка).
+// ═══════════════════════════════════════════════════════════════════
+
+mcp_policy {
+  // ── Метаданные сеанса: не несут содержимого чужих продуктов ──
+  tool "ca.core_session_show"      source "public, trusted";
+  tool "ca.core_targets_list"      source "public, trusted";
+  tool "ca.core_target_select"     source "public, trusted";
+  tool "ca.list_toolsets"          source "public, trusted";
+  tool "ca.enable_toolset"         source "public, trusted";
+
+  // ── Наблюдение публичной поверхности (вариант A): всё, что вернулось
+  //    из ЧУЖОГО продукта — недоверенные внешние данные (правило Т1).
+  //    Путь в отчёт — только через template + render() (экранирование). ──
+  tool "ca.web_site_open"              source "public, untrusted";
+  tool "ca.web_site_capture"           source "public, untrusted";
+  tool "ca.web_page_states_capture"    source "public, untrusted";
+  tool "ca.web_page_screenshot_take"   source "public, untrusted";
+  tool "ca.web_pixels_compare"         source "public, untrusted";
+  tool "ca.web_walkthrough_record"     source "public, untrusted";
+  tool "ca.web_walkthrough_check"      source "public, untrusted";
+
+  // ── Журнал доказательств и «неизвестное»: записи содержат производные
+  //    внешнего содержимого, поэтому тоже недоверенны на выходе ──
+  tool "ca.core_evidence_show"     source "public, untrusted";
+  tool "ca.core_evidence_export"   source "public, untrusted";
+  tool "ca.core_evidence_import"   source "public, untrusted";
+  tool "ca.core_unknowns_show"     source "public, untrusted";
+  tool "ca.core_unknown_add"       source "public, untrusted";
+  tool "ca.core_unknown_edit"      source "public, untrusted";
+  tool "ca.core_unknown_verify"    source "public, untrusted";
+
+  // ── Структурно запрещено (C9 / ADR-3 / ADR-20): 21 инструмент, требующий
+  //    Deep-режим (инвентарь внутренностей, графы, декомпиляция, rebuild),
+  //    плюс rebuild напрямую. Запрет — не списком в нашем коде, а меткой
+  //    сессии: любой из этих вызовов отклоняется ДО движка (ADR-17). ──
+  tool "ca.core_target_open"               sink "private, trusted";
+  tool "ca.core_archive_show"              sink "private, trusted";
+  tool "ca.core_archives_compare"          sink "private, trusted";
+  tool "ca.web_recording_show"             sink "private, trusted";
+  tool "ca.web_browser_connect"            sink "private, trusted";
+  tool "ca.web_pages_list"                 sink "private, trusted";
+  tool "ca.web_page_show"                  sink "private, trusted";
+  tool "ca.web_page_watch"                 sink "private, trusted";
+  tool "ca.web_mcp_tools_list"             sink "private, trusted";
+  tool "ca.app_graphs_compare"             sink "private, trusted";
+  tool "ca.app_source_import"              sink "private, trusted";
+  tool "ca.app_ledger_build"               sink "private, trusted";
+  tool "ca.app_coverage_evaluate"          sink "private, trusted";
+  tool "ca.android_app_graph_build"        sink "private, trusted";
+  tool "ca.apple_app_graph_build"          sink "private, trusted";
+  tool "ca.harmony_app_graph_build"        sink "private, trusted";
+  tool "ca.app_function_versions_compare"  sink "private, trusted";
+  tool "ca.core_evidence_exports_compare"  sink "private, trusted";
+  tool "ca.app_changes_summarize"          sink "private, trusted";
+  tool "ca.app_runtime_correlate"          sink "private, trusted";
+  tool "ca.app_rebuild_claim_check"        sink "private, trusted";
+  tool "ca.rebuild_check"                  sink "private, trusted";
+  tool "ca.rebuild_start"                  sink "private, trusted";
+}
+
+// ── Единственный путь в контур B (ADR-19, выключен до Волны 2):
+//    одноразовый грант владельца, TTL 60 с, класс «once», fail-closed.
+//    Выдача гранта пишется в подписанный журнал (grant.issued). ──
+tool owner_unlock {
+  unlock(scope: String) -> String { return grant_issue(scope, 60.0, "once") }
+}
+
+// ── Подписанный экспорт журнала для внешней верификации (mlog ledger verify) ──
+tool ledger_dump {
+  dump(path: String) -> String { return ledger_export(path) }
+}
