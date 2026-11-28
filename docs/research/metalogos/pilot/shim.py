@@ -32,7 +32,7 @@ def out(o):
     sys.stdout.write(json.dumps(o) + "\n"); sys.stdout.flush()
 
 up_send({"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":UPSTREAM_VERSION,
-         "capabilities":{},"clientInfo":{"name":"proba-shim","version":"0.1"}}})
+         "capabilities":{},"clientInfo":{"name":"sproba-shim","version":"0.1"}}})
 init = up_wait(0)
 up_send({"jsonrpc":"2.0","method":"notifications/initialized"})
 server_info = init.get("result", {}).get("serverInfo", {"name":"craft-anything"})

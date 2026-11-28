@@ -4,7 +4,7 @@ template Report(title: String, ev: String) -> Html {
   <body><pre>{{ ev }}</pre></body></html>
 }
 pattern Build(ev: String<public, untrusted>) -> String {
-  let h = render("Report", "Проба", ev)
+  let h = render("Report", "SPROBA", ev)
   return respond("200 OK", h)
 }
 flow Main { input: String = evidence -> Build -> output }

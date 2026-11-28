@@ -4,6 +4,6 @@ template Report(title: String, ev: String) -> Html {
   <body><pre>{{ ev }}</pre></body></html>
 }
 pattern Build(ev: String<public, untrusted>) -> Html {
-  return render("Report", "Проба", ev)
+  return render("Report", "SPROBA", ev)
 }
 flow Main { input: String = evidence -> Build -> output }

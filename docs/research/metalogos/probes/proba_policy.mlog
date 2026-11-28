@@ -1,4 +1,4 @@
-// Политика шлюза «Пробы» перед движком craft-anything.
+// Политика шлюза «SPROBA» перед движком craft-anything.
 // Всё, что возвращает движок, — недоверенные внешние данные.
 mcp_policy {
   tool "ca.core_evidence_show"    source "public, untrusted";

@@ -1,12 +1,14 @@
-<img src="brand/mark.svg" width="56" height="56" alt="Знак «Пробы»">
+<img src="brand/mark.svg" width="56" height="56" alt="Знак «SPROBA»">
 
-# ПРОБА / PROBA
+# SPROBA
 
 **Каждая фича — с доказательством.** / **Every claim, evidenced.**
 
-Доказательная продуктовая разведка для инди-разработчиков: «Проба» наблюдает публичную поверхность приложений — экраны, видимые тексты, измеренные макеты, цвета, шрифты, открытые меню — и собирает отчёт, в котором каждая строка ссылается на запись подписанного журнала действий.
+> Продукт носит имя **SPROBA** с 28.11.2026 (прежнее рабочее название — «Проба / Proba»). Имя репозитория `PROBA` сохранено владельцем без изменения.
 
-*Evidence-based product intelligence for indie developers: Proba observes the public surface of apps — screens, visible text, measured layouts, colours, fonts, opened menus — and produces a report where every line references a record in a signed action ledger.*
+Доказательная продуктовая разведка для инди-разработчиков: «SPROBA» наблюдает публичную поверхность приложений — экраны, видимые тексты, измеренные макеты, цвета, шрифты, открытые меню — и собирает отчёт, в котором каждая строка ссылается на запись подписанного журнала действий.
+
+*Evidence-based product intelligence for indie developers: SPROBA observes the public surface of apps — screens, visible text, measured layouts, colours, fonts, opened menus — and produces a report where every line references a record in a signed action ledger.*
 
 ## Чистая комната
 

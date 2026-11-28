@@ -1,6 +1,6 @@
 import json,subprocess,os,threading,time,queue
 CLI="/home/user/ml/ca/craft-anything-0.3.0-linux-x86_64/bin/craft-anything-cli"
-POL="/tmp/arena/tenants/8641752a-e31b-4966-8fc5-126856e3f29d/sessions/b7a3e748-1ab3-401f-9dbc-8c5a0eeb15fc/workspace/proba/research/metalogos/pilot/gw_policy.mlog"
+POL="/tmp/arena/tenants/8641752a-e31b-4966-8fc5-126856e3f29d/sessions/b7a3e748-1ab3-401f-9dbc-8c5a0eeb15fc/workspace/sproba/research/metalogos/pilot/gw_policy.mlog"
 env={**os.environ,"HOME":"/home/user","METALOGOS_MCP_UPSTREAMS":f"ca={CLI},mcp",
      "METALOGOS_MCP_ALLOWLIST":CLI}          # ← ПОЛНЫЙ путь, а не имя бинарника
 p=subprocess.Popen(["/home/user/ml/mlog","mcp-serve",POL,"--allowlist","owner_unlock.unlock"],

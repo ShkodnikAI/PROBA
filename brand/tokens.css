@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Проба / Proba — дизайн-токены, направление B · Инструмент
+   SPROBA — дизайн-токены, направление B · Инструмент
    Утверждено 28.11.2026. Тёмная тема — основная, светлая обязательна.
    Подключение: <link rel="stylesheet" href="tokens.css">,
    переключение темы атрибутом data-theme="light" на <html> или <body>.
@@ -68,21 +68,21 @@
 }
 
 /* ── готовые классы направления B ── */
-.proba-mono   { font-family: var(--font-mono); }
-.proba-badge  { font: 600 var(--fs-xs)/1 var(--font-mono); letter-spacing: .04em;
+.sproba-mono   { font-family: var(--font-mono); }
+.sproba-badge  { font: 600 var(--fs-xs)/1 var(--font-mono); letter-spacing: .04em;
                 border: 1px solid var(--line-2); border-radius: var(--r);
                 padding: 3px 7px; color: var(--ink-2); background: var(--panel); }
-.proba-badge--ok   { color: var(--ok);   border-color: var(--ok);   background: var(--ok-bg); }
-.proba-badge--bad  { color: var(--bad);  border-color: var(--bad);  background: var(--bad-bg); }
-.proba-badge--mark { color: var(--accent); border-color: var(--accent); background: transparent; }
-.proba-table  { border-collapse: collapse; width: 100%;
+.sproba-badge--ok   { color: var(--ok);   border-color: var(--ok);   background: var(--ok-bg); }
+.sproba-badge--bad  { color: var(--bad);  border-color: var(--bad);  background: var(--bad-bg); }
+.sproba-badge--mark { color: var(--accent); border-color: var(--accent); background: transparent; }
+.sproba-table  { border-collapse: collapse; width: 100%;
                 font: var(--fs-s)/1.5 var(--font-mono); color: var(--ink); }
-.proba-table th { text-align: left; font-weight: 400; color: var(--ink-3);
+.sproba-table th { text-align: left; font-weight: 400; color: var(--ink-3);
                   border-bottom: 1px solid var(--line-2); padding: var(--sp-2) var(--sp-3);
                   letter-spacing: var(--ls-wide); text-transform: lowercase; }
-.proba-table td { border-bottom: 1px solid var(--line); padding: var(--sp-2) var(--sp-3); }
-.proba-btn    { font: 600 var(--fs-s)/1 var(--font-mono); border-radius: var(--r);
+.sproba-table td { border-bottom: 1px solid var(--line); padding: var(--sp-2) var(--sp-3); }
+.sproba-btn    { font: 600 var(--fs-s)/1 var(--font-mono); border-radius: var(--r);
                 padding: 9px 14px; cursor: pointer;
                 border: 1px solid var(--accent); color: var(--accent); background: transparent; }
-.proba-btn--solid { background: var(--accent); color: var(--accent-ink); }
-.proba-btn:focus-visible, .proba-table a:focus-visible { outline: var(--focus); outline-offset: 2px; }
+.sproba-btn--solid { background: var(--accent); color: var(--accent-ink); }
+.sproba-btn:focus-visible, .sproba-table a:focus-visible { outline: var(--focus); outline-offset: 2px; }
