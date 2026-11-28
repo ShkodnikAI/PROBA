@@ -1,0 +1,6 @@
+entity v: String<private> = "data"
+pattern D(d: String) -> String {
+  let _ = write_file("out/t.txt", v)
+  return "ok"
+}
+flow Main { input: String = "" -> D -> output }

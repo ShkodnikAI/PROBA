@@ -1,0 +1,18 @@
+profile capability { allow_carrier: "exec_argv" }
+entity engine: String = "/home/user/ml/ca/craft-anything-0.3.0-linux-x86_64/bin/craft-anything-cli"
+
+// Шлюз записи (мера M1): принимает ТОЛЬКО строку, собранную из разрешённых полей.
+// Подпись: поле и значение отдельно; сырой blob не проходит по типу — нет аргумента для него.
+pattern WriteMeasure(field: String, value: String) -> String {
+  let allowed = contains(make_list("tool", "mode", "clean_room", "evidence_records", "unknowns", "server_version", "response_sha256"), field)
+  let line = "{\"" + field + "\":" + value + "}"
+  if allowed { return write_file("out/measures.jsonl", line) }
+  return "REFUSED: field not in the measurement allowlist"
+}
+pattern Dump(raw: String<public, untrusted>) -> String {
+  let obj = parse_json(raw)
+  let a = WriteMeasure("mode", "\"" + to_string(json_get(obj, "result.analysis_mode")) + "\"")
+  let b = WriteMeasure("secret_blob", "\"" + raw + "\"")
+  return to_string(a) + " | " + to_string(b)
+}
+flow Main { input: String = "" -> Dump -> output }

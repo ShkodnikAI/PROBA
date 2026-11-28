@@ -1,0 +1,5 @@
+entity evidence: String<public, untrusted> = "from-engine"
+pattern Report(dummy: String) -> String {
+  return respond("200 OK", "<html><body>" + evidence + "</body></html>")
+}
+flow Main { input: String = "x" -> Report -> output }

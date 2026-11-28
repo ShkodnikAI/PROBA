@@ -1,0 +1,5 @@
+pattern Probe(dummy: String) -> String {
+  let s = read_file("big.txt")
+  return to_string(length(s))
+}
+flow Main { input: String = "x" -> Probe -> output }

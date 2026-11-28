@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проба / Proba — бренд-доска: три направления</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1b1f24;background:#eef0f2}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+  header.top{padding:18px 0 6px}
+  header.top h1{font-size:26px;margin:0 0 6px}
+  header.top p{margin:4px 0;color:#5b6673;max-width:760px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 4px;font-size:13px;color:#5b6673}
+  .meta b{color:#1b1f24}
+  .dir{border:1px solid #d7dce2;border-radius:14px;overflow:hidden;margin:34px 0;background:#fff;box-shadow:0 1px 2px rgba(20,24,28,.06)}
+  .dir > h2{margin:0;padding:14px 18px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #e3e7eb}
+  .lockup{display:flex;align-items:center;gap:22px;padding:26px 26px 18px;flex-wrap:wrap}
+  .lockup .mark{flex:0 0 auto}
+  .slogans{flex:1 1 320px}
+  .slogans .ru{font-size:21px;margin:0 0 2px}
+  .slogans .en{font-size:14px;margin:0;opacity:.72}
+  .slogans .alt{font-size:12.5px;margin:10px 0 0;opacity:.6}
+  .tokens{display:flex;gap:10px;flex-wrap:wrap;padding:0 26px 18px}
+  .sw{border:1px solid rgba(0,0,0,.14);border-radius:8px;padding:6px 10px;font:11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+  .sw i{display:block;width:44px;height:26px;border-radius:5px;margin-bottom:5px}
+  .sample{padding:6px 26px 26px}
+  .rationale{padding:0 26px 24px;font-size:13.5px;color:#4a5560;max-width:860px}
+  .rationale b{color:#1b1f24}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  .note{margin-top:26px;border:1px solid #d7dce2;background:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;color:#4a5560}
+  .note b{color:#1b1f24}
+
+  /* ── Направление A: минимализм / клеймо ── */
+  .a .stage{background:#fbfcfd}
+  .a h2{color:#16181a;background:#fbfcfd}
+  .a .wm{font:600 30px/1.1 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.02em;color:#16181a}
+  .a .wm small{display:block;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.34em;color:#8a939b;margin-top:5px}
+  .a .ru{font-weight:600;color:#16181a}
+  .a table{border:1px solid #e3e7eb}
+  .a th,.a td{border:1px solid #e3e7eb;padding:8px 10px;text-align:left}
+  .a th{background:#f5f7f9;font-weight:600}
+  .a .badge{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfe0d6;background:#eef8f1;color:#0a7a3d;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:600}
+  .a .badge i{width:6px;height:6px;border-radius:50%;background:#0a7a3d}
+  .a .btn{border:1px solid #16181a;background:#16181a;color:#fff;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:600}
+  .a .btn.ghost{background:transparent;color:#16181a}
+
+  /* ── Направление B: инструмент / терминал ── */
+  .b .stage{background:#0d1013}
+  .b h2{color:#e8ecef;background:#0d1013;border-color:#23282d}
+  .b .lockup,.b .tokens,.b .sample,.b .rationale{background:#0d1013;color:#c7cfd6}
+  .b .wm{font:600 28px/1.1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;color:#f2f5f7}
+  .b .wm small{display:block;font:400 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.4em;color:#f0a32e;margin-top:6px}
+  .b .ru{font-family:ui-monospace,Menlo,monospace;color:#f2f5f7;font-weight:600}
+  .b .en{color:#9aa5ae}
+  .b .sw{border-color:#2b3238;color:#9aa5ae}
+  .b table{border:1px solid #23282d;font-family:ui-monospace,Menlo,monospace}
+  .b th,.b td{border:1px solid #23282d;padding:8px 10px;text-align:left}
+  .b th{background:#141a1f;color:#9aa5ae;font-weight:400}
+  .b td{color:#dbe2e8}
+  .b .badge{font-family:ui-monospace,Menlo,monospace;color:#f0a32e;border:1px solid #4a3a17;background:#1c160b;border-radius:3px;padding:2px 8px;font-size:11.5px}
+  .b .btn{font-family:ui-monospace,Menlo,monospace;border:1px solid #f0a32e;background:transparent;color:#f0a32e;border-radius:3px;padding:7px 14px;font-size:12.5px}
+  .b .btn.solid{background:#f0a32e;color:#0d1013;border-color:#f0a32e;font-weight:700}
+  .b .prompt{color:#5f6b75}
+
+  /* ── Направление C: редакция / печать ── */
+  .c .stage{background:#faf7f2}
+  .c h2{color:#22252a;background:#faf7f2}
+  .c .lockup,.c .tokens,.c .sample,.c .rationale{background:#faf7f2;color:#3a3f46}
+  .c .wm{font:700 30px/1.15 Georgia,"Times New Roman",serif;color:#22252a;letter-spacing:.01em}
+  .c .wm small{display:block;font:600 10.5px/1 Georgia,serif;letter-spacing:.3em;color:#c2352b;margin-top:6px;text-transform:uppercase}
+  .c .ru{font-family:Georgia,serif;font-style:italic;color:#22252a}
+  .c table{border-top:2px solid #22252a;border-bottom:1px solid #22252a}
+  .c th,.c td{border-bottom:1px solid #d9d2c6;padding:8px 10px;text-align:left}
+  .c th{font:600 11px/1.4 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#6b6257}
+  .c .badge{font:600 11px/1 Georgia,serif;letter-spacing:.06em;color:#c2352b;border:1.5px solid #c2352b;border-radius:2px;padding:3px 8px;text-transform:uppercase;transform:rotate(-1.2deg);display:inline-block}
+  .c .btn{font:600 13px/1 Georgia,serif;border:1.5px solid #22252a;background:transparent;color:#22252a;border-radius:2px;padding:8px 16px}
+  .c .btn.solid{background:#22252a;color:#faf7f2}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Проба / Proba — бренд-доска</h1>
+  <p>Три направления знака, стиля и голоса для одного продукта. Название утверждено: <b>Проба</b> (кириллица) / <b>Proba</b> (латиница), двуязычная марка с первого дня. Знаки ниже нарисованы вектором; сгенерированные растровые черновики (logo_*.png) остались в рабочем архиве и в репозиторий не входят.</p>
+  <div class="meta">
+    <span><b>Домены-кандидаты:</b> proba.dev · proba.tools (оба не резолвятся)</span>
+    <span><b>Ядро смысла:</b> проба драгоценного металла = клеймо подлинности</span>
+    <span><b>Аудитория:</b> инди-разработчики, микрокоманды, агентства</span>
+  </div>
+</header>
+
+<!-- ═══════════ A ═══════════ -->
+<section class="dir a">
+  <h2>A · Клеймо — минимализм</h2>
+  <div class="lockup">
+    <svg class="mark" width="84" height="84" viewBox="0 0 96 96" role="img" aria-label="Знак Пробы: круг с двумя просечками и точкой в центре">
+      <circle cx="48" cy="48" r="33" fill="none" stroke="#16181a" stroke-width="4.5" pathLength="100" stroke-dasharray="47 3 47 3" transform="rotate(-90 48 48)"/>
+      <circle cx="48" cy="48" r="7.5" fill="#16181a"/>
+    </svg>
+    <div class="wm">Проба<small>PROBA</small></div>
+    <div class="slogans">
+      <p class="ru">Не мнение. Проба.</p>
+      <p class="en">Not opinion. Assay.</p>
+      <p class="alt">запасной: «Каждое утверждение — с пробой» / «Every claim, assayed»</p>
+    </div>
+  </div>
+  <div class="tokens">
+    <span class="sw"><i style="background:#fbfcfd"></i>#fbfcfd фон</span>
+    <span class="sw"><i style="background:#16181a"></i>#16181a чернила</span>
+    <span class="sw"><i style="background:#0a7a3d"></i>#0a7a3d доказано</span>
+    <span class="sw"><i style="background:#b3261e"></i>#b3261e отказ</span>
+    <span class="sw"><i style="background:#e3e7eb"></i>#e3e7eb линии</span>
+  </div>
+  <div class="sample">
+    <table>
+      <tr><th>Фича</th><th>Конкурент</th><th>Вы</th><th>Разрыв</th><th>Уверенность</th></tr>
+      <tr><td>Офлайн-режим</td><td>заявлен на сайте</td><td>нет</td><td>высокий</td><td><span class="badge"><i></i>observed</span></td></tr>
+      <tr><td>Семейный тариф</td><td>не найден</td><td>есть</td><td>ваше преимущество</td><td><span class="badge"><i></i>measured</span></td></tr>
+    </table>
+    <p style="margin:14px 0 0"><span class="btn">Собрать отчёт</span> <span class="btn ghost">Сравнить версии</span></p>
+  </div>
+  <p class="rationale"><b>Где выигрывает.</b> Знак читается как клеймо пробирной палаты: круг с просечками и точкой — это и прицел наблюдения, и оттиск подлинности. Пусто, дорого, серьёзно; отлично живёт в favicon 16 px и в монохроме. Интерфейс — белые таблицы и один зелёный акцент на доказанном.<br><b>Риск.</b> На малых размерах просечки сливаются; минимализм легко спутать с «ещё одним SaaS», если не держать дисциплину сетки.</p>
+</section>
+
+<!-- ═══════════ B ═══════════ -->
+<section class="dir b">
+  <h2>B · Инструмент — тёмный терминал</h2>
+  <div class="lockup">
+    <svg class="mark" width="84" height="84" viewBox="0 0 96 96" role="img" aria-label="Знак Пробы: скобка со шкалой измерений и одной янтарной отметкой">
+      <path d="M34 14 H22 V82 H40" fill="none" stroke="#8a939b" stroke-width="6"/>
+      <g fill="#5f6b75">
+        <rect x="48" y="20" width="22" height="5"/><rect x="48" y="29" width="16" height="5"/>
+        <rect x="48" y="38" width="16" height="5"/><rect x="48" y="47" width="22" height="5"/>
+        <rect x="48" y="56" width="16" height="5"/><rect x="48" y="65" width="16" height="5"/>
+        <rect x="48" y="74" width="22" height="5"/>
+      </g>
+      <rect x="48" y="47" width="26" height="5" fill="#f0a32e"/>
+    </svg>
+    <div class="wm">proba<small>PROBA·CLI</small></div>
+    <div class="slogans">
+      <p class="ru">Каждая фича — с доказательством.</p>
+      <p class="en">Every claim, evidenced.</p>
+      <p class="alt">запасной: «proba: посмотреть. измерить. доказать» / «observe · measure · prove»</p>
+    </div>
+  </div>
+  <div class="tokens">
+    <span class="sw"><i style="background:#0d1013"></i>#0d1013 фон</span>
+    <span class="sw"><i style="background:#f2f5f7"></i>#f2f5f7 текст</span>
+    <span class="sw"><i style="background:#f0a32e"></i>#f0a32e отметка</span>
+    <span class="sw"><i style="background:#23282d"></i>#23282d сетка</span>
+    <span class="sw"><i style="background:#5f6b75"></i>#5f6b75 вторичный</span>
+  </div>
+  <div class="sample">
+    <table>
+      <tr><th>feature</th><th>competitor</th><th>you</th><th>gap</th><th>confidence</th></tr>
+      <tr><td>offline_mode</td><td>declared</td><td>missing</td><td>high</td><td><span class="badge">[observed]</span></td></tr>
+      <tr><td>family_plan</td><td>not_found</td><td>present</td><td>advantage</td><td><span class="badge">[measured]</span></td></tr>
+    </table>
+    <p style="margin:14px 0 0"><span class="btn solid">proba report</span> <span class="btn">proba diff --since 2026-09</span></p>
+  </div>
+  <p class="rationale"><b>Где выигрывает.</b> Знак — шкала прибора: скобка-корпус, деления-измерения, одна янтарная отметка — та самая фича, которую нашли. Говорит аудитории разработчиков на её языке: CLI-первый, тёмная тема по умолчанию, моноширинный набор в таблицах и бейджах. Сразу читается как рабочий инструмент, а не маркетинг.<br><b>Риск.</b> Тёмная тема отпугнёт часть агентств и юристов, которым отчёт уйдёт на печать; светлая тема обязательна с первой волны.</p>
+</section>
+
+<!-- ═══════════ C ═══════════ -->
+<section class="dir c">
+  <h2>C · Редакция — печать подлинности</h2>
+  <div class="lockup">
+    <svg class="mark" width="84" height="84" viewBox="0 0 96 96" role="img" aria-label="Знак Пробы: круглая печать с тигелем, звездой и красной точкой">
+      <circle cx="48" cy="48" r="35" fill="none" stroke="#22252a" stroke-width="1.6"/>
+      <circle cx="48" cy="48" r="30.5" fill="none" stroke="#22252a" stroke-width="1.1"/>
+      <path d="M48 24 l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2-6.5-3.4-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z" fill="#22252a"/>
+      <ellipse cx="48" cy="47" rx="15" ry="3.4" fill="#22252a"/>
+      <path d="M33.4 47.6 C34.6 58 40.4 64 48 64 C55.6 64 61.4 58 62.6 47.6 Z" fill="#22252a"/>
+      <rect x="43" y="64" width="10" height="4.4" fill="#22252a"/>
+      <circle cx="48" cy="73" r="4" fill="#c2352b"/>
+    </svg>
+    <div class="wm">Проба<small>Assay &amp; Evidence Office</small></div>
+    <div class="slogans">
+      <p class="ru">Смотри открыто. Доказывай точно.</p>
+      <p class="en">See openly. Prove exactly.</p>
+      <p class="alt">запасной: «Отчёт, который можно показать юристу» / «A report your lawyer can read»</p>
+    </div>
+  </div>
+  <div class="tokens">
+    <span class="sw"><i style="background:#faf7f2"></i>#faf7f2 бумага</span>
+    <span class="sw"><i style="background:#22252a"></i>#22252a чернила</span>
+    <span class="sw"><i style="background:#c2352b"></i>#c2352b сургуч</span>
+    <span class="sw"><i style="background:#d9d2c6"></i>#d9d2c6 линовка</span>
+    <span class="sw"><i style="background:#6b6257"></i>#6b6257 вторичный</span>
+  </div>
+  <div class="sample">
+    <table>
+      <tr><th>Фича</th><th>Наблюдение</th><th>У вас</th><th>Разрыв</th><th>Уверенность</th></tr>
+      <tr><td>Офлайн-режим</td><td>заявлен на сайте</td><td>нет</td><td>высокий</td><td><span class="badge">observed</span></td></tr>
+      <tr><td>Семейный тариф</td><td>не найден</td><td>есть</td><td>преимущество</td><td><span class="badge">measured</span></td></tr>
+    </table>
+    <p style="margin:14px 0 0"><span class="btn solid">Составить отчёт</span> <span class="btn">Сверить с реестром</span></p>
+  </div>
+  <p class="rationale"><b>Где выигрывает.</b> Знак — пробирная печать: двойное кольцо, тигель, в котором плавят пробу, звезда ведомства и капля сургуча. Серифные заголовки, линованные таблицы, наклонённый штамп-бейдж. Это направление продаёт не инструмент, а <b>документ</b>: отчёт, который кладут на стол юристу или инвестору. Сильнее всех работает с сегментом агентств.<br><b>Риск.</b> Архаика может спорить с ощущением «современный dev-инструмент»; нужна осторожная доза — штамп только в отчётах, интерфейс остаётся строгим.</p>
+</section>
+
+<div class="note">
+  <b>Общее для всех направлений.</b> Знак обязан работать в четырёх состояниях: цвет, монохром, инверсия, favicon 16 px. Слово-марка — всегда «Проба» в кириллице и «Proba» в латинице, в одной гарнитуре направления. Слоган печатается парой строк (ru/en) и никогда не переводится дословно, если пара теряет ритм: утверждённая пара фиксируется в бренд-буке. Анти-trade-dress: ни одно направление не использует плиточную сетку в стиле GitHub, градиенты в стиле корпоративных CI-вендоров и круглые аватарные маски — это чужие узнаваемые признаки.
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+profile capability { allow_carrier: "exec_argv" }
+
+pattern Probe(dummy: String) -> String {
+  let raw = exec_argv("/bin/echo", make_list("{\"tool\":\"core_archive_show\",\"n\":3}"))
+  let obj = parse_json(raw)
+  let n   = json_get(obj, "n")
+  let h   = sha256(raw)
+  return "n=" + to_string(n) + " tool=" + to_string(json_get(obj, "tool")) + " sha=" + substring(h, 0, 12)
+}
+flow Main { input: String = "x" -> Probe -> output }

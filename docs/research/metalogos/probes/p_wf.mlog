@@ -1,0 +1,8 @@
+profile capability { allow_carrier: "exec" }
+
+pattern Probe(dummy: String) -> String {
+  let out = exec("echo CANARY-from-engine")
+  let _ = write_file("out.txt", out)
+  return "written"
+}
+flow Main { input: String = "x" -> Probe -> output }

@@ -1,0 +1,31 @@
+# «Проба» — закреплённые версии внешних ядер.
+# Единственный машиночитаемый источник пинов; политика, регламент обновления
+# и критерии выхода: docs/13_Зависимости_и_критерии_выхода.md.
+# Правило: бинарник без совпадения sha256 в сборку и тесты не попадает.
+# Хэши проверены фактическим скачиванием 28.11.2026.
+
+[mlog]
+name = "Metalogos CLI (язык политик, журнал, MCP-шлюз)"
+version = "0.40.1"
+url = "https://github.com/ShkodnikAI/Metalogos-/releases/download/v0.40.1/mlog-linux-x86_64"
+sha256 = "066c3f9ac4b7bcaab3072812eef14a07b368bf1d758dcb9b10ee009f9791afba"
+
+[craft-anything-cli]
+name = "craft-anything (движок чистой комнаты)"
+version = "0.3.0"
+tarball_url = "https://github.com/storytold/craft-anything/releases/download/v0.3.0/craft-anything-0.3.0-linux-x86_64.tar.gz"
+tarball_sha256 = "674ec59ffbdaefbd577917e07c9d464562043b275a3889ba4f60239a12f03d53"
+binary_path = "craft-anything-0.3.0-linux-x86_64/bin/craft-anything-cli"
+binary_sha256 = "4db1afe78c0365f1192de776edf3a66a3e5c26fdc78f4b9d63128bf3d6d609eb"
+
+[chromium]
+version = "131.0.6778.33"
+playwright_build = "1148"
+install = "npx playwright@1.49.0 install --with-deps chromium"
+note = "пин настройки движка engines.tools.chromium; наблюдательные тесты в CI пока не запускаются (нужен браузер) — появятся с волной 1"
+
+[pilot-ledger]
+path = "docs/research/metalogos/pilot/gwdata2/ledger.jsonl"
+records = 74
+head_sha256 = "e32f363880ca1ba775572b2e08c4afb77743ec9aa487c447ff9aff3615c0b545"
+verify = "mlog ledger verify docs/research/metalogos/pilot/gwdata2/ledger.jsonl"

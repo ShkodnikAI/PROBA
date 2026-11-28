@@ -1,0 +1,7 @@
+profile capability { allow_carrier: "exec" }
+
+pattern Probe(dummy: String) -> String {
+  let out = exec("echo engine-ok")
+  return out
+}
+flow Main { input: String = "x" -> Probe -> output }

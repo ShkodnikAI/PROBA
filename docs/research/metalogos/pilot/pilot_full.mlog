@@ -1,0 +1,96 @@
+// ═══ Пилот S0.5: сквозной сценарий «цель → движок → контракт → измерения → якорь → отчёт» ═══
+// Правило Т1: вывод движка НЕ помечается недоверенным автоматически — метка ставится явно.
+profile capability { allow_carrier: "exec_argv" }
+
+entity engine: String = "/home/user/ml/ca/craft-anything-0.3.0-linux-x86_64/bin/craft-anything-cli"
+
+// Строгий контракт (strict=true по умолчанию): любое новое поле в ответе движка = провал теста.
+entity contract_strict: String = "{\"type\":\"object\",\"properties\":{\"result\":{\"type\":\"object\",\"properties\":{\"active_target\":{\"type\":\"null\"},\"analysis_mode\":{\"type\":\"string\"},\"clean_room\":{\"type\":\"boolean\"},\"evidence_not_loaded\":{\"type\":\"integer\"},\"evidence_records\":{\"type\":\"integer\"},\"host\":{\"type\":\"string\"},\"open\":{\"type\":\"boolean\"},\"project\":{\"type\":\"null\"},\"server\":{\"type\":\"object\"},\"targets\":{\"type\":\"array\"},\"unknowns\":{\"type\":\"integer\"}}}},\"required\":[\"result\"]}"
+
+// Мягкий контракт: только поля, от которых зависит наш код.
+entity contract_min: String = "{\"type\":\"object\",\"properties\":{\"result\":{\"type\":\"object\",\"properties\":{\"analysis_mode\":{\"type\":\"string\"},\"clean_room\":{\"type\":\"boolean\"},\"server\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"version\":{\"type\":\"string\"}},\"required\":[\"name\",\"version\"]}}}},\"required\":[\"result\"]}"
+
+template Report(mode: String, clean: String, records: String, unknowns: String, server: String, version: String,
+                sha: String, c_strict: String, c_min: String, head: String, keys: String, anchored: String) -> Html {
+  <!DOCTYPE html>
+  <html lang="ru"><head><meta charset="utf-8"><title>Проба — отчёт о наблюдении (пилот)</title>
+  <style>
+    body{font:14px/1.55 ui-sans-serif,system-ui,sans-serif;margin:0;padding:32px;color:#1b1f24;background:#fbfcfd}
+    h1{font-size:19px;margin:0 0 4px} .sub{color:#5b6673;font-size:12.5px;margin:0 0 20px}
+    h2{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:#5b6673;margin:22px 0 8px}
+    table{border-collapse:collapse;width:100%;background:#fff}
+    td,th{border:1px solid #dfe4ea;padding:7px 10px;text-align:left;vertical-align:top}
+    th{width:34%;font-weight:600;background:#f5f7f9}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all}
+    .ok{color:#0a7a3d;font-weight:600}
+    .badge{display:inline-block;border:1px solid #cfe6d8;background:#eef8f1;color:#0a7a3d;border-radius:99px;padding:2px 9px;font-size:11.5px}
+  </style></head>
+  <body>
+    <h1>Отчёт о наблюдении: состояние сессии движка</h1>
+    <p class="sub">Цель: craft-anything 0.3.0 · инструмент <span class="mono">core-session-show</span> · <span class="badge">clean room</span></p>
+
+    <h2>Измерения</h2>
+    <table>
+      <tr><th>Режим анализа</th><td>{{ mode }}</td></tr>
+      <tr><th>Чистая комната активна</th><td>{{ clean }}</td></tr>
+      <tr><th>Записей доказательств</th><td>{{ records }}</td></tr>
+      <tr><th>Открытых неизвестных</th><td>{{ unknowns }}</td></tr>
+      <tr><th>Сервер / версия</th><td>{{ server }} {{ version }}</td></tr>
+      <tr><th>sha256 ответа движка</th><td class="mono">{{ sha }}</td></tr>
+    </table>
+
+    <h2>Контрактные тесты (json_validate, без LLM)</h2>
+    <table>
+      <tr><th>Строгий (вся форма ответа)</th><td class="ok">{{ c_strict }}</td></tr>
+      <tr><th>Мягкий (только наши поля)</th><td class="ok">{{ c_min }}</td></tr>
+    </table>
+
+    <h2>Якорь подлинности (Action Ledger)</h2>
+    <table>
+      <tr><th>Головной хеш цепи</th><td class="mono">{{ head }}</td></tr>
+      <tr><th>Ключей подписи в цепи</th><td>{{ keys }}</td></tr>
+      <tr><th>Начало заякорено снапшотом</th><td>{{ anchored }}</td></tr>
+    </table>
+    <p class="mono">Внешняя проверка без рантайма: mlog ledger verify out/chain.jsonl --expect-head &lt;головной хеш&gt;</p>
+    <p class="sub">Уровень уверенности: measured. Ограничение метода: наблюдение не выполнялось — clean-room-режим не читает содержимое цели.</p>
+  </body></html>
+}
+
+// Шаг 1 — наблюдение: вызов движка без шелла, аргументы списком.
+pattern Observe(dummy: String) -> String {
+  return exec_argv(engine, make_list("core-session-show", "--output-format", "json"))
+}
+
+// Шаг 2 — измерения: raw помечен <public, untrusted> СОЗНАТЕЛЬНО (правило Т1),
+// иначе вывод внешнего процесса считается доверенным и гарантий языка на нём нет.
+pattern Measure(raw: String<public, untrusted>) -> String {
+  let ok_strict = json_get(json_validate(contract_strict, raw), "valid")
+  let ok_min = json_get(json_validate(contract_min, raw, false), "valid")
+  let obj = parse_json(raw)
+  let mode = json_get(obj, "result.analysis_mode")
+  let clean = json_get(obj, "result.clean_room")
+  let records = json_get(obj, "result.evidence_records")
+  let unknowns = json_get(obj, "result.unknowns")
+  let server = json_get(obj, "result.server.name")
+  let version = json_get(obj, "result.server.version")
+  let digest = sha256(raw)
+  let measure_line = "{\"tool\":\"core-session-show\",\"mode\":\"" + to_string(mode) + "\",\"clean_room\":" + to_string(clean)
+    + ",\"evidence_records\":" + to_string(records) + ",\"unknowns\":" + to_string(unknowns)
+    + ",\"server_version\":\"" + to_string(version) + "\",\"response_sha256\":\"" + digest + "\"}"
+  let _ = write_file("out/measures.jsonl", measure_line)
+  let new_key = ledger_rotate()
+  let anchor = ledger_snapshot()
+  let chain_path = ledger_export("out/chain.jsonl")
+  let _ = ledger_export_intoto("out/statement.json")
+  let verdict = ledger_verify("out/chain.jsonl")
+  let html = render("Report", to_string(mode), to_string(clean), to_string(records), to_string(unknowns),
+                    to_string(server), to_string(version), digest,
+                    "valid=" + to_string(ok_strict), "valid=" + to_string(ok_min),
+                    to_string(json_get(verdict, "head_hash")), to_string(json_get(verdict, "distinct_keys")),
+                    to_string(json_get(verdict, "anchored_start")))
+  let _ = write_file("out/report.html", to_string(html))
+  let _ = respond("200 OK", html)
+  return "head=" + to_string(json_get(verdict, "head_hash")) + " contract_strict=" + to_string(ok_strict) + " contract_min=" + to_string(ok_min)
+}
+
+flow Main { input: String = "" -> Observe -> Measure -> output }

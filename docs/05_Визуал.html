@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проба — первоначальный визуал (интерактивный прототип)</title>
+<style>
+:root{
+  --bg:#0a0c11; --bg2:#0f131a; --panel:#121821; --panel2:#161d28;
+  --line:#212c3a; --line2:#2b3849;
+  --ink:#e8eef6; --ink2:#a9b8cb; --ink3:#6f8098;
+  --brass:#d6a94a; --brass2:#f0c86a; --brass-dim:#4a3d1c;
+  --ok:#4ade80; --mid:#fbbf24; --no:#f87171; --info:#7fb0ff;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --r:10px; --r2:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14.5px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--info)}
+.app{display:grid;grid-template-columns:224px 1fr;grid-template-rows:52px 1fr;height:100vh;gap:0}
+/* ── верхняя панель ── */
+.top{grid-column:1/3;display:flex;align-items:center;gap:14px;padding:0 16px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.2px}
+.mark{width:24px;height:24px}
+.mode{display:inline-flex;align-items:center;gap:6px;font:600 11.5px/1 var(--mono);color:var(--ok);background:#12261a;border:1px solid #1d4429;padding:5px 9px;border-radius:99px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px #4ade8022}
+.spacer{flex:1}
+.top .mut{color:var(--ink3);font-size:12.4px}
+.btn{border:1px solid var(--line2);background:var(--panel);padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink2)}
+.btn:hover{border-color:#3b4c63;color:var(--ink)}
+.btn.pri{background:linear-gradient(180deg,var(--brass2),var(--brass));color:#241a04;border-color:#8d6d21}
+.btn.pri:hover{filter:brightness(1.06);color:#241a04}
+/* ── боковая панель ── */
+.side{background:var(--bg2);border-right:1px solid var(--line);padding:12px 10px;overflow:auto}
+.side h4{margin:8px 8px 6px;font:600 10.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink3)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;color:var(--ink2);font-size:13.6px;text-align:left;width:100%}
+.nav button:hover{background:var(--panel)}
+.nav button.on{background:#1a2231;color:var(--ink);box-shadow:inset 2px 0 0 var(--brass)}
+.nav .k{font:11px/1 var(--mono);color:var(--ink3);margin-left:auto}
+.ico{width:15px;height:15px;flex:0 0 15px;opacity:.85}
+/* ── основная область ── */
+.main{overflow:auto;padding:18px 20px 40px;background:
+  radial-gradient(900px 400px at 12% -8%,#151d2b 0%,transparent 60%),var(--bg)}
+.screen{display:none}
+.screen.on{display:block}
+h1{font-size:20px;margin:0 0 4px;letter-spacing:-.2px}
+.sub{color:var(--ink3);font-size:13px;margin:0 0 18px}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:16px;margin-bottom:14px}
+.c>h3{margin:0 0 12px;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.col{flex:1;min-width:260px}
+/* ── KPI ── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px}
+.kpi b{display:block;font-size:21px;letter-spacing:-.4px;margin-bottom:2px}
+.kpi span{color:var(--ink3);font-size:11.8px}
+.kpi.br b{color:var(--brass2)}
+/* ── таблицы ── */
+table{width:100%;border-collapse:collapse;font-size:13.1px}
+th{text-align:left;font:600 10.6px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);padding:7px 9px;border-bottom:1px solid var(--line2)}
+td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:hover{background:#151c27}
+td.ctr,th.ctr{text-align:center}
+.mut{color:var(--ink3)}
+.f{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+/* ── метки ── */
+.tag{display:inline-block;font:600 10.6px/1 var(--mono);padding:4px 7px;border-radius:5px;white-space:nowrap}
+.t-ok{background:#12261a;color:var(--ok);border:1px solid #1d4429}
+.t-mid{background:#2a2110;color:var(--mid);border:1px solid #4d3a15}
+.t-no{background:#2a1517;color:var(--no);border:1px solid #4d1f22}
+.t-info{background:#141f31;color:var(--info);border:1px solid #1f3557}
+.t-brass{background:var(--brass-dim);color:var(--brass2);border:1px solid #6b5522}
+.t-mut{background:#171e28;color:var(--ink3);border:1px solid var(--line2)}
+/* ── ячейки матрицы ── */
+.mx{width:26px;height:22px;border-radius:4px;display:inline-block;font:600 10.5px/22px var(--mono);text-align:center}
+.mx.has{background:#173522;color:var(--ok);border:1px solid #235535}
+.mx.part{background:#33290f;color:var(--mid);border:1px solid #55441a}
+.mx.none{background:#1a1f28;color:#4d5c70;border:1px solid var(--line2)}
+/* ── полосы уверенности ── */
+.bar{height:5px;background:#1a2230;border-radius:99px;overflow:hidden;min-width:56px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brass),var(--brass2))}
+.bar.cool i{background:linear-gradient(90deg,#3b6ea8,var(--info))}
+/* ── дифф ── */
+.diff{font-family:var(--mono);font-size:12.4px;line-height:1.75}
+.diff .add{color:var(--ok)}.diff .del{color:var(--no)}.diff .chg{color:var(--mid)}.diff .ctx{color:var(--ink3)}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--panel2);border-radius:99px;padding:4px 10px;font-size:12.3px;color:var(--ink2)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.chip.on{border-color:var(--brass);color:var(--brass2);background:var(--brass-dim)}
+/* ── доказательства ── */
+.ev{border-left:2px solid var(--brass);padding:8px 0 8px 12px;margin-bottom:10px}
+.ev .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:3px}
+.ev .id{font:600 11.4px/1 var(--mono);color:var(--brass2)}
+.sha{font-family:var(--mono);font-size:11.4px;color:var(--ink3);word-break:break-all}
+/* ── переосмысление ── */
+.var{border:1px solid var(--line);border-radius:var(--r);padding:11px 12px;margin-bottom:8px;background:var(--panel2)}
+.var.sel{border-color:var(--brass);background:#1c1a12}
+.var h5{margin:0 0 4px;font-size:13.4px;display:flex;gap:8px;align-items:center}
+.var p{margin:0;color:var(--ink2);font-size:12.8px}
+.score{display:flex;gap:10px;margin-top:7px;font:11.4px/1 var(--mono);color:var(--ink3);flex-wrap:wrap}
+.score b{color:var(--ink)}
+/* ── примечания ── */
+.note{border:1px solid #2b3a52;background:#111a26;border-radius:var(--r);padding:11px 13px;color:#c3d4ea;font-size:12.9px}
+.note.warn{border-color:#5a4318;background:#1d180e;color:#e8d9b4}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.2px;color:var(--ink3);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.foot{margin-top:26px;color:var(--ink3);font-size:12.2px;border-top:1px solid var(--line);padding-top:14px}
+.kbd{font:11px/1 var(--mono);border:1px solid var(--line2);border-bottom-width:2px;border-radius:4px;padding:2px 5px;color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-mx" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="5.4" height="5.4" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.1" y="1.5" width="5.4" height="5.4" rx="1" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".5"/><rect x="1.5" y="9.1" width="5.4" height="5.4" rx="1" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".5"/><rect x="9.1" y="9.1" width="5.4" height="5.4" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-diff" viewBox="0 0 16 16"><path d="M5 2v9M5 11l-2.4-2.4M5 11l2.4-2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M11 14V5M11 5l-2.4 2.4M11 5l2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/></symbol>
+  <symbol id="i-ev" viewBox="0 0 16 16"><path d="M3 1.8h7l3 3v9.4H3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M10 1.8v3h3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.4 8.6h5.2M5.4 11h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 16 16"><path d="M8 1.6l5.2 2v4.2c0 3.2-2.2 5.6-5.2 6.6-3-1-5.2-3.4-5.2-6.6V3.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5.9 8.1l1.6 1.6 2.8-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 16 16"><path d="M8 1.8a4.2 4.2 0 00-2.4 7.6c.5.4.8 1 .8 1.6h3.2c0-.6.3-1.2.8-1.6A4.2 4.2 0 008 1.8z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6.4 13.4h3.2M7 15h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16"><rect x="2.6" y="1.8" width="10.8" height="12.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 5.6h6M5 8h6M5 10.4h3.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-watch" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.8V8l2.2 1.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-bench" viewBox="0 0 16 16"><path d="M2 13.4h12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><rect x="3.2" y="8.4" width="2.4" height="5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="6.8" y="5.4" width="2.4" height="8" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="10.4" y="2.6" width="2.4" height="10.8" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 16 16"><path d="M1.8 3.6h4.4l1.4 1.8h6.6v7.4H1.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+
+<div class="app">
+
+  <div class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1.2" y="1.2" width="29.6" height="29.6" rx="7" fill="#151a24" stroke="#2b3849"/>
+        <path d="M9 22.6V9.4h6.4a4.1 4.1 0 010 8.2H9" fill="none" stroke="#d6a94a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="22.6" cy="21.4" r="2.6" fill="#f0c86a"/>
+        <path d="M22.6 15.2v3.6" stroke="#f0c86a" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Проба</span>
+      <span class="mut f" style="font-weight:400">v0.1 · проект «Привычки-2026»</span>
+    </div>
+    <div class="mode" title="Режим наблюдения: ничего внутри чужого продукта не читается"><span class="dot"></span>CLEAN ROOM</div>
+    <div class="spacer"></div>
+    <span class="mut">Движок: craft-anything 0.3.0 · 315 инструментов · MCP 2025-06-18</span>
+    <button class="btn">Экспорт</button>
+    <button class="btn pri">Новый прогон</button>
+  </div>
+
+  <aside class="side">
+    <h4>Проект</h4>
+    <nav class="nav" id="nav">
+      <button class="on" data-s="ov"><svg class="ico"><use href="#i-folder"/></svg>Обзор</button>
+      <button data-s="matrix"><svg class="ico"><use href="#i-mx"/></svg>Матрица разрывов<span class="k">64</span></button>
+      <button data-s="diff"><svg class="ico"><use href="#i-diff"/></svg>Что изменилось<span class="k">11</span></button>
+      <button data-s="ev"><svg class="ico"><use href="#i-ev"/></svg>Доказательства<span class="k">218</span></button>
+      <button data-s="ip"><svg class="ico"><use href="#i-shield"/></svg>IP-шлюз<span class="k">7</span></button>
+      <button data-s="ideas"><svg class="ico"><use href="#i-lamp"/></svg>Переосмысление<span class="k">5</span></button>
+      <button data-s="report"><svg class="ico"><use href="#i-doc"/></svg>Отчёт</button>
+      <button data-s="watch"><svg class="ico"><use href="#i-watch"/></svg>Наблюдение<span class="k">4</span></button>
+      <button data-s="bench"><svg class="ico"><use href="#i-bench"/></svg>Бенчмарк</button>
+    </nav>
+    <h4 style="margin-top:18px">Цели (6)</h4>
+    <nav class="nav">
+      <button style="font-size:12.8px">habitkit-clone · APK</button>
+      <button style="font-size:12.8px">streaks.app · сайт</button>
+      <button style="font-size:12.8px">loop-habits · APK</button>
+      <button style="font-size:12.8px">wayoflife · сайт</button>
+      <button style="font-size:12.8px">our-app · папка</button>
+      <button style="font-size:12.8px;color:var(--brass2)">+ добавить цель</button>
+    </nav>
+    <h4 style="margin-top:18px">Журнал</h4>
+    <div style="padding:0 10px;color:var(--ink3);font-size:12.2px;line-height:1.7">
+      14:20 эскиз до просмотра<br>
+      15:05 просмотр скриншотов<br>
+      15:41 IP-вердикт: допустимо<br>
+      16:02 отчёт собран
+    </div>
+  </aside>
+
+  <main class="main">
+
+  <!-- ════ ОБЗОР ════ -->
+  <section class="screen on" id="s-ov">
+    <h1>Обзор проекта «Привычки-2026»</h1>
+    <p class="sub">Категория: трекеры привычек · 6 целей · последний прогон 4 ноября 2026, 16:02 · режим clean room</p>
+
+    <div class="kpis">
+      <div class="kpi br"><b>64</b><span>фич в матрице</span></div>
+      <div class="kpi"><b>17</b><span>разрывов у нас</span></div>
+      <div class="kpi"><b>11</b><span>изменений за 90 дней</span></div>
+      <div class="kpi"><b>218</b><span>evidence-записей</span></div>
+      <div class="kpi"><b>0.78</b><span>медианная уверенность</span></div>
+      <div class="kpi"><b>0</b><span>нарушений IP-шлюза</span></div>
+    </div>
+
+    <div class="row">
+      <div class="c col" style="min-width:340px">
+        <h3><svg class="ico" style="width:16px;height:16px"><use href="#i-mx"/></svg>Топ-5 разрывов по приоритету</h3>
+        <table>
+          <thead><tr><th>Фича</th><th class="ctr">Есть у</th><th>Уверен.</th><th class="ctr">Уровень</th><th class="ctr">Приоритет</th></tr></thead>
+          <tbody>
+            <tr><td>Виджет главного экрана с серией</td><td class="ctr f">6/6</td><td><div class="bar"><i style="width:94%"></i></div></td><td class="ctr"><span class="tag t-ok">L1</span></td><td class="ctr"><span class="tag t-brass">9.1</span></td></tr>
+            <tr><td>Экспорт истории в CSV/JSON</td><td class="ctr f">5/6</td><td><div class="bar"><i style="width:88%"></i></div></td><td class="ctr"><span class="tag t-ok">L1</span></td><td class="ctr"><span class="tag t-brass">8.4</span></td></tr>
+            <tr><td>Гибкое расписание (не ежедневно)</td><td class="ctr f">4/6</td><td><div class="bar"><i style="width:81%"></i></div></td><td class="ctr"><span class="tag t-info">L2</span></td><td class="ctr"><span class="tag t-brass">7.9</span></td></tr>
+            <tr><td>Семейный / командный план</td><td class="ctr f">3/6</td><td><div class="bar cool"><i style="width:64%"></i></div></td><td class="ctr"><span class="tag t-info">L2</span></td><td class="ctr"><span class="tag t-mut">6.2</span></td></tr>
+            <tr><td>Напоминания по геозоне</td><td class="ctr f">2/6</td><td><div class="bar cool"><i style="width:52%"></i></div></td><td class="ctr"><span class="tag t-mid">требует переосмысления</span></td><td class="ctr"><span class="tag t-mut">5.1</span></td></tr>
+          </tbody>
+        </table>
+        <div class="legend">
+          <span><i class="mx has">✓</i> есть</span>
+          <span><i class="mx part">~</i> частично</span>
+          <span><i class="mx none">·</i> нет</span>
+          <span>Уверенность — доля evidence-записей, подтверждающих наблюдение</span>
+        </div>
+      </div>
+
+      <div class="c col" style="min-width:300px">
+        <h3><svg class="ico" style="width:16px;height:16px"><use href="#i-diff"/></svg>Что изменилось за 90 дней</h3>
+        <div class="chips">
+          <span class="chip on">Все 11</span><span class="chip">Новые 6</span><span class="chip">Изменённые 3</span><span class="chip">Удалённые 2</span>
+        </div>
+        <div class="diff">
+          <div><span class="add">+ streaks.app</span> <span class="ctx">добавлен годовой план со скидкой 40%</span> <span class="mut f">EV-00188</span></div>
+          <div><span class="add">+ habitkit-clone</span> <span class="ctx">появился виджет блокировки экрана</span> <span class="mut f">EV-00191</span></div>
+          <div><span class="add">+ loop-habits</span> <span class="ctx">новый экспورت в JSON с вложенными метаданными</span> <span class="mut f">EV-00197</span></div>
+          <div><span class="chg">~ wayoflife</span> <span class="ctx">изменена последовательность онбординга: 5 шагов → 3</span> <span class="mut f">EV-00201</span></div>
+          <div><span class="chg">~ streaks.app</span> <span class="ctx">палитра акцента сместилась с синего на латунный</span> <span class="mut f">EV-00204</span></div>
+          <div><span class="del">− habitkit-clone</span> <span class="ctx">удалён встроенный браузер статей</span> <span class="mut f">EV-00209</span></div>
+          <div><span class="del">− our-app</span> <span class="ctx">убран экспериментальный режим «фокус»</span> <span class="mut f">EV-00212</span></div>
+        </div>
+        <div class="note" style="margin-top:12px">Изменения получены сравнением контент-адресованных инвентарей двух версий каждого артефакта. Чужой код не читался: режим clean room.</div>
+      </div>
+    </div>
+
+    <div class="c">
+      <h3><svg class="ico" style="width:16px;height:16px"><use href="#i-shield"/></svg>Состояние IP-дисциплины</h3>
+      <div class="row">
+        <div class="col"><span class="tag t-ok">L0–L2</span> <b style="margin-left:6px">57 фич</b><div class="mut" style="font-size:12.4px;margin-top:4px">в бэклоге, все с записью переосмысления</div></div>
+        <div class="col"><span class="tag t-mid">требуют переосмысления</span> <b style="margin-left:6px">7 фич</b><div class="mut" style="font-size:12.4px;margin-top:4px">ожидает генерации 5 вариантов</div></div>
+        <div class="col"><span class="tag t-no">L3–L5</span> <b style="margin-left:6px">0</b><div class="mut" style="font-size:12.4px;margin-top:4px">запрещено политикой, блокируется шлюзом</div></div>
+        <div class="col"><span class="tag t-info">similarity-гейт</span> <b style="margin-left:6px">пройден</b><div class="mut" style="font-size:12.4px;margin-top:4px">палитра, сетка, шкала, граф переходов, n-gram, перцептивный хеш</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ МАТРИЦА ════ -->
+  <section class="screen" id="s-matrix">
+    <h1>Матрица разрывов</h1>
+    <p class="sub">Фича × цель. Значения выводятся из evidence-записей; серым — наблюдений недостаточно.</p>
+    <div class="chips" id="mx-filters">
+      <span class="chip on" data-f="all">Все 64</span>
+      <span class="chip" data-f="gap">Только наши разрывы 17</span>
+      <span class="chip" data-f="std">Есть у всех 9</span>
+      <span class="chip" data-f="diff">Отличающие 6</span>
+      <span class="chip" data-f="l2">Требуют переосмысления 7</span>
+    </div>
+    <div class="c" style="overflow:auto">
+      <table id="mx">
+        <thead><tr>
+          <th style="min-width:220px">Фича</th><th class="ctr">Таксон</th>
+          <th class="ctr">HabitKit</th><th class="ctr">Streaks</th><th class="ctr">Loop</th><th class="ctr">WayOfLife</th><th class="ctr">Ещё 2</th><th class="ctr" style="background:#1a2231">Мы</th>
+          <th class="ctr">Распростр.</th><th>Уверен.</th><th class="ctr">Ур.</th><th class="ctr">Приоритет</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="legend">
+        <span><i class="mx has">✓</i> есть</span><span><i class="mx part">~</i> частично / заявлено, но не подтверждено</span><span><i class="mx none">·</i> нет</span>
+        <span>Приоритет = эффект × распространённость ÷ трудоёмкость × отличие</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ ДИФФ ════ -->
+  <section class="screen" id="s-diff">
+    <h1>Что изменилось</h1>
+    <p class="sub">Цель: streaks.app · версии 4.2 → 4.5 · артефакты: публичная страница и APK · 90 дней</p>
+    <div class="c">
+      <h3>Сводка</h3>
+      <div class="kpis" style="margin-bottom:0">
+        <div class="kpi"><b>6</b><span>добавлено</span></div>
+        <div class="kpi"><b>3</b><span>изменено</span></div>
+        <div class="kpi"><b>2</b><span>удалено</span></div>
+        <div class="kpi"><b>41</b><span>без изменений</span></div>
+        <div class="kpi br"><b>0.86</b><span>уверенность сводки</span></div>
+      </div>
+    </div>
+    <div class="c">
+      <h3>Изменения с доказательствами</h3>
+      <table>
+        <thead><tr><th style="width:70px">Тип</th><th>Наблюдение</th><th>Метод</th><th class="ctr">Уверен.</th><th>Доказательство</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag t-ok">добавлено</span></td><td>Годовой план со скидкой 40% на странице тарифов</td><td class="mut">пассивное наблюдение страницы, измеренная раскладка</td><td class="ctr">0.96</td><td class="f">EV-00188</td></tr>
+          <tr><td><span class="tag t-ok">добавлено</span></td><td>Виджет блокировки экрана (Android 15+)</td><td class="mut">инвентарь APK: компоненты и разрешения</td><td class="ctr">0.91</td><td class="f">EV-00191</td></tr>
+          <tr><td><span class="tag t-mid">изменено</span></td><td>Онбординг сокращён с 5 шагов до 3</td><td class="mut">сравнение графа переходов</td><td class="ctr">0.83</td><td class="f">EV-00201</td></tr>
+          <tr><td><span class="tag t-mid">изменено</span></td><td>Акцентная палитра сместилась: ΔE ≈ 24 в Lab</td><td class="mut">измерение доминирующих цветов</td><td class="ctr">0.99</td><td class="f">EV-00204</td></tr>
+          <tr><td><span class="tag t-no">удалено</span></td><td>Встроенный браузер статей исчез из навигации</td><td class="mut">сравнение инвентарей и графа переходов</td><td class="ctr">0.78</td><td class="f">EV-00209</td></tr>
+          <tr><td><span class="tag t-mut">неизвестно</span></td><td>Появилась строка «AI-инсайты» в меню, содержимое недоступно без авторизации</td><td class="mut">запись неизвестного с условием разрешения</td><td class="ctr">0.30</td><td class="f">UNK-00014</td></tr>
+        </tbody>
+      </table>
+      <div class="note warn" style="margin-top:12px">«Неизвестное» — объект первого класса. Мы не догадываемся: записываем, что именно не удалось наблюдать и какое действие это разрешит. Авторизация в чужом продукте — в сером списке (§5 IP-политики), вручную и только в своём аккаунте.</div>
+    </div>
+  </section>
+
+  <!-- ════ ДОКАЗАТЕЛЬСТВА ════ -->
+  <section class="screen" id="s-ev">
+    <h1>Реестр доказательств</h1>
+    <p class="sub">218 записей · защищены от изменения · экспорт одним бандлом с проверкой целостности</p>
+    <div class="c">
+      <div class="ev">
+        <div class="h"><span class="id">EV-00188</span><span class="tag t-info">web-page-show</span><span class="tag t-ok">уверенность 0.96</span><span class="mut f">2026-11-04T15:12:07Z</span></div>
+        <div>Страница тарифов streaks.app содержит три предложения: месяц, год (−40%), семейный. Измерены раскладка, интервалы, размерная шкала.</div>
+        <div class="sha">sha256 9f2c41ab…e07d · цель: streaks.app/4.5 · режим: clean-room · ограничений метода: 1 (динамический контент не наблюдался)</div>
+      </div>
+      <div class="ev">
+        <div class="h"><span class="id">EV-00191</span><span class="tag t-info">android-app-graph-build</span><span class="tag t-ok">уверенность 0.91</span><span class="mut f">2026-11-04T15:19:44Z</span></div>
+        <div>Из публичного APK построен граф: манифест, 4 компонента виджетов, 9 разрешений. Декомпиляция не выполнялась.</div>
+        <div class="sha">sha256 44be09ff…1a2c · артефакт: app-4.5.apk (67.4 МБ) · режим: clean-room</div>
+      </div>
+      <div class="ev">
+        <div class="h"><span class="id">EV-00204</span><span class="tag t-info">page-screenshot + color-measure</span><span class="tag t-ok">уверенность 0.99</span><span class="mut f">2026-11-04T15:26:11Z</span></div>
+        <div>Доминирующие цвета акцента: #3B6EA8 → #D6A94A. ΔE(Lab) = 23.8. Изображение в проект не сохраняется — только измерения и хеш.</div>
+        <div class="sha">sha256 c17d55e2…90bf · хранение: измерения + хеш, кэш изображений удаляется после прогона</div>
+      </div>
+      <div class="ev" style="border-left-color:var(--mid)">
+        <div class="h"><span class="id">UNK-00014</span><span class="tag t-mid">неизвестное</span><span class="tag t-mut">статус: открыто</span><span class="mut f">2026-11-04T15:31:02Z</span></div>
+        <div>Пункт меню «AI-инсайты» присутствует, содержимое недоступно без учётной записи.</div>
+        <div class="sha">что разрешит: ручной просмотр в собственном аккаунте с фиксацией согласия с ToS (серый список, §5)</div>
+      </div>
+    </div>
+    <div class="note">Каждая запись содержит: инструмент, артефакт и его sha256, режим, ограничения метода, уровень уверенности. Изменение записи делает недействительными все ссылки на неё — повторный импорт бандла отклоняет подделанные записи.</div>
+  </section>
+
+  <!-- ════ IP-ШЛЮЗ ════ -->
+  <section class="screen" id="s-ip">
+    <h1>IP-шлюз</h1>
+    <p class="sub">В бэклог проходят только уровни L0–L2 и только после переосмысления. L3–L5 блокируются безусловно.</p>
+    <div class="c">
+      <h3>7 фич ожидают решения</h3>
+      <table>
+        <thead><tr><th>Фича</th><th class="ctr">Уровень</th><th class="ctr">Идея</th><th class="ctr">Выражение</th><th class="ctr">Образ</th><th class="ctr">Обозначение</th><th class="ctr">Патент</th><th>Вердикт</th></tr></thead>
+        <tbody>
+          <tr><td>Напоминания по геозоне</td><td class="ctr"><span class="tag t-mid">L2</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-mut">не исслед.</span></td><td class="mut">нужны 5 вариантов переосмысления</td></tr>
+          <tr><td>Семейный план</td><td class="ctr"><span class="tag t-info">L1</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-mut">не исслед.</span></td><td class="mut">переосмыслено 2026-11-03</td></tr>
+          <tr><td>Сетка серий «год одним взглядом»</td><td class="ctr"><span class="tag t-no">L4</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-mid">внимание</span></td><td class="ctr"><span class="tag t-no">block</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-mut">не исслед.</span></td><td><b style="color:var(--no)">заблокировано</b> <span class="mut">— узнаваемая композиция; делаем свою сетку с другой геометрией</span></td></tr>
+          <tr><td>Звук отметки выполнения</td><td class="ctr"><span class="tag t-no">L5</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-no">block</span></td><td class="ctr"><span class="tag t-mut">не исслед.</span></td><td><b style="color:var(--no)">заблокировано</b> <span class="mut">— чужой звук; синтезируем свой</span></td></tr>
+          <tr><td>Экспорт с вложенными метаданными</td><td class="ctr"><span class="tag t-info">L2</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-mut">не исслед.</span></td><td class="mut">переосмыслено: локальный API вместо файла</td></tr>
+          <tr><td>Виджет блокировки экрана</td><td class="ctr"><span class="tag t-info">L1</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-mid">внимание</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-mut">не исслед.</span></td><td class="mut">свой визуальный язык виджета</td></tr>
+          <tr><td>«AI-инсайты» по данным привычек</td><td class="ctr"><span class="tag t-mid">L2</span></td><td class="ctr"><span class="tag t-ok">pass</span></td><td class="ctr"><span class="tag t-mut">нет данных</span></td><td class="ctr"><span class="tag t-mut">нет данных</span></td><td class="ctr"><span class="tag t-mid">внимание</span></td><td class="ctr"><span class="tag t-mid">искать</span></td><td class="mut">содержимое не наблюдалось (UNK-00014); название не используем</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid2">
+      <div class="c">
+        <h3>Similarity-гейт (CI)</h3>
+        <table>
+          <thead><tr><th>Проверка</th><th class="ctr">Значение</th><th class="ctr">Порог</th><th class="ctr">Статус</th></tr></thead>
+          <tbody>
+            <tr><td>Палитра: совпадений ΔE&lt;10</td><td class="ctr f">1</td><td class="ctr f">≤2</td><td class="ctr"><span class="tag t-ok">pass</span></td></tr>
+            <tr><td>Структурное сходство сетки</td><td class="ctr f">0.61</td><td class="ctr f">&lt;0.85</td><td class="ctr"><span class="tag t-ok">pass</span></td></tr>
+            <tr><td>Совпадение типографской шкалы</td><td class="ctr f">нет</td><td class="ctr f">нет</td><td class="ctr"><span class="tag t-ok">pass</span></td></tr>
+            <tr><td>Изоморфизм графа переходов</td><td class="ctr f">0.44</td><td class="ctr f">&lt;0.80</td><td class="ctr"><span class="tag t-ok">pass</span></td></tr>
+            <tr><td>N-gram (n=5) совпадения строк</td><td class="ctr f">0</td><td class="ctr f">0</td><td class="ctr"><span class="tag t-ok">pass</span></td></tr>
+            <tr><td>Перцептивный хеш ассетов</td><td class="ctr f">0</td><td class="ctr f">0</td><td class="ctr"><span class="tag t-ok">pass</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c">
+        <h3>Оговорка в каждом отчёте</h3>
+        <div class="note">Этот документ — инженерная оценка риска сходства, а не юридическое заключение. Для решений с существенным риском обратитесь к юристу по интеллектуальной собственности в вашей юрисдикции.</div>
+        <h3 style="margin-top:14px">Что шлюз делает автоматически</h3>
+        <ul style="margin:0;padding-left:18px;color:var(--ink2);font-size:13.1px;line-height:1.8">
+          <li>присваивает уровень заимствования L0–L5;</li>
+          <li>блокирует L3–L5 и не даёт сохранить фичу в бэклог;</li>
+          <li>требует запись переосмысления для L1–L2;</li>
+          <li>проверяет метку времени «эскиз до просмотра чужих скриншотов»;</li>
+          <li>формирует пятислойный отчёт с цитируемыми принципами.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ ПЕРЕОСМЫСЛЕНИЕ ════ -->
+  <section class="screen" id="s-ideas">
+    <h1>Переосмысление: «экспорт данных»</h1>
+    <p class="sub">Уровень заимствования L1 (идея). Наблюдение: 5 из 6 целей дают выгрузку в CSV. Работа пользователя: перенести результаты в свой инструмент отчётности.</p>
+
+    <div class="c">
+      <h3>Пять вариантов, пять приёмов</h3>
+      <div class="var sel">
+        <h5><span class="tag t-brass">выбран</span> Локальный read-only API + публикуемая страница <span class="mut f" style="font-weight:400">приёмы: замена носителя, инверсия</span></h5>
+        <p>Вместо файла — поток: клиент подключается к локальному эндпоинту и берёт то, что нужно, а публичная страница отчёта становится артефактом со ссылкой на доказательства.</p>
+        <div class="score"><span>оригинальность <b>0.88</b></span><span>ценность <b>0.81</b></span><span>труд <b>5 ad</b></span><span>риск <b>L1</b></span><span>итог <b>8.4</b></span></div>
+      </div>
+      <div class="var">
+        <h5>Агент готовит выгрузку к еженедельному обзору <span class="mut f" style="font-weight:400">приём: смена субъекта</span></h5>
+        <p>Пользователь ничего не выгружает: к понедельнику в проекте лежит готовый обзор изменений и разрывов.</p>
+        <div class="score"><span>оригинальность <b>0.79</b></span><span>ценность <b>0.74</b></span><span>труд <b>6 ad</b></span><span>риск <b>L1</b></span><span>итог <b>7.1</b></span></div>
+      </div>
+      <div class="var">
+        <h5>Лабораторный журнал: запись с датой, методом и подписью <span class="mut f" style="font-weight:400">приём: перенос домена</span></h5>
+        <p>Экспорт как страница журнала наблюдений, а не как таблица: что наблюдали, чем, с какой уверенностью, что решили.</p>
+        <div class="score"><span>оригинальность <b>0.84</b></span><span>ценность <b>0.62</b></span><span>труд <b>4 ad</b></span><span>риск <b>L1</b></span><span>итог <b>6.9</b></span></div>
+      </div>
+      <div class="var">
+        <h5>Экспорт + журнал версий = «машина времени проекта» <span class="mut f" style="font-weight:400">приём: композиция</span></h5>
+        <p>Любое состояние матрицы разрывов можно открыть как в прошлом, сравнить с сегодняшним и показать команде траекторию.</p>
+        <div class="score"><span>оригинальность <b>0.91</b></span><span>ценность <b>0.58</b></span><span>труд <b>9 ad</b></span><span>риск <b>L2</b></span><span>итог <b>6.4</b></span></div>
+      </div>
+      <div class="var">
+        <h5>Один формат, одна кнопка, ноль настроек <span class="mut f" style="font-weight:400">приём: редукция</span></h5>
+        <p>Никакого выбора колонок и форматов: одна кнопка даёт один самодостаточный документ.</p>
+        <div class="score"><span>оригинальность <b>0.52</b></span><span>ценность <b>0.69</b></span><span>труд <b>2 ad</b></span><span>риск <b>L0</b></span><span>итог <b>6.1</b></span></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="c">
+        <h3>Запись в журнале (бумажный след)</h3>
+        <pre class="f" style="margin:0;white-space:pre-wrap;color:var(--ink2);font-size:12.1px;line-height:1.7">feature_id: GAP-0142
+observed: "5 из 6 целей дают выгрузку в CSV"
+evidence: [EV-00311, EV-00318, EV-00340]
+borrow_level: L1
+user_job: "перенести результаты в свой инструмент"
+variants_generated: 5
+techniques: [замена носителя, инверсия,
+             смена субъекта, перенос домена, редукция]
+chosen: "локальный API + публикуемая страница"
+sketch_before_review: 2026-11-08T14:20Z
+screens_reviewed_after: 2026-11-08T15:05Z
+ip_gate: {expression: pass, trade_dress: pass,
+          trademark: pass, patent: "низкая значимость"}
+decision: "в бэклог Волны 2, пункт 2.7"</pre>
+      </div>
+      <div class="c">
+        <h3>Критерий готовности (все четыре)</h3>
+        <table>
+          <tbody>
+            <tr><td><span class="tag t-ok">✓</span></td><td>Сформулирована через работу пользователя, без упоминания чужого продукта</td></tr>
+            <tr><td><span class="tag t-ok">✓</span></td><td>≥5 вариантов разными приёмами</td></tr>
+            <tr><td><span class="tag t-ok">✓</span></td><td>Выбранный вариант отличается на уровне L2 или ниже — и это записано</td></tr>
+            <tr><td><span class="tag t-ok">✓</span></td><td>Эскиз создан до просмотра чужих скриншотов; метки времени в журнале</td></tr>
+          </tbody>
+        </table>
+        <div class="note" style="margin-top:12px">Порядок работы развёрнут намеренно: наше выражение создаётся <b>до</b> контакта с чужим. Это превращает независимое создание из декларации в факт с меткой времени.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ ОТЧЁТ ════ -->
+  <section class="screen" id="s-report">
+    <h1>Отчёт</h1>
+    <p class="sub">Самодостаточный HTML (без внешних зависимостей), Markdown и CSV. Приложение — реестр доказательств.</p>
+    <div class="c">
+      <h3>Состав отчёта</h3>
+      <table>
+        <thead><tr><th>Раздел</th><th>Содержание</th><th class="ctr">Обязателен</th></tr></thead>
+        <tbody>
+          <tr><td>1. Резюме</td><td>Три абзаца: что наблюдали, что изменилось, что делать</td><td class="ctr"><span class="tag t-ok">да</span></td></tr>
+          <tr><td>2. Метод и границы</td><td>Режим clean room, инструменты, ограничения, чего мы не знаем</td><td class="ctr"><span class="tag t-ok">да</span></td></tr>
+          <tr><td>3. Что изменилось</td><td>Дифф по версиям с доказательствами</td><td class="ctr"><span class="tag t-ok">да</span></td></tr>
+          <tr><td>4. Матрица разрывов</td><td>Фича × цель, распространённость, уверенность, приоритет</td><td class="ctr"><span class="tag t-ok">да</span></td></tr>
+          <tr><td>5. Переосмысление</td><td>По каждой значимой фиче: 5 вариантов, выбранный, отличие</td><td class="ctr"><span class="tag t-ok">да</span></td></tr>
+          <tr><td>6. Отчёт о риске сходства</td><td>Пятислойный разбор + оговорка о юридическом характере</td><td class="ctr"><span class="tag t-ok">да</span></td></tr>
+          <tr><td>7. Приложение: реестр доказательств</td><td>Записи, sha256, инструменты, неизвестное</td><td class="ctr"><span class="tag t-ok">да</span></td></tr>
+          <tr><td>8. Бэклог</td><td>Экспорт в трекер задач (Волна 3)</td><td class="ctr"><span class="tag t-mut">опция</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="row">
+      <div class="c col">
+        <h3>Форматы</h3>
+        <div class="chips"><span class="chip on">HTML (самодостаточный)</span><span class="chip">Markdown</span><span class="chip">CSV</span><span class="chip">JSON</span><span class="chip">PDF (печать HTML)</span></div>
+        <div class="note">HTML-отчёт не грузит ничего из сети: стили и графика встроены. Его можно отправить по почте, открыть в самолёте и приложить к иску.</div>
+      </div>
+      <div class="c col">
+        <h3>Точка оплаты</h3>
+        <div class="note warn">Пейволл стоит <b>после</b> сгенерированного отчёта: пользователь уже увидел свои 7 разрывов и список переосмысленных идей. Закрыт не доступ к инструменту, а экспорт, watch-режим и бенчмарки. Паттерн перенесён из v1 (Royal Match: плата в момент «почти получилось») и переосмыслен: мы не прячем результат, мы продаём его продолжение.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ НАБЛЮДЕНИЕ ════ -->
+  <section class="screen" id="s-watch">
+    <h1>Наблюдение во времени</h1>
+    <p class="sub">Волна 2. Расписание повторных прогонов, дифф «с прошлого раза», уведомления только о значимом.</p>
+    <div class="c">
+      <table>
+        <thead><tr><th>Цель</th><th class="ctr">Расписание</th><th class="ctr">Последний прогон</th><th class="ctr">Изменений</th><th class="ctr">Шум</th><th>Правило алерта</th><th class="ctr">Статус</th></tr></thead>
+        <tbody>
+          <tr><td>streaks.app</td><td class="ctr f">пн, чт</td><td class="ctr f">4 ноя, 06:00</td><td class="ctr">3</td><td class="ctr">0</td><td class="mut">любая новая фича тарифов</td><td class="ctr"><span class="tag t-ok">активно</span></td></tr>
+          <tr><td>habitkit-clone · APK</td><td class="ctr f">1-е и 15-е</td><td class="ctr f">1 ноя, 06:00</td><td class="ctr">2</td><td class="ctr">1</td><td class="mut">новый компонент виджета</td><td class="ctr"><span class="tag t-ok">активно</span></td></tr>
+          <tr><td>loop-habits · APK</td><td class="ctr f">еженедельно</td><td class="ctr f">3 ноя, 06:00</td><td class="ctr">0</td><td class="ctr">0</td><td class="mut">изменение разрешений</td><td class="ctr"><span class="tag t-ok">активно</span></td></tr>
+          <tr><td>wayoflife</td><td class="ctr f">еженедельно</td><td class="ctr f">3 ноя, 06:00</td><td class="ctr">1</td><td class="ctr">4</td><td class="mut">сокращение онбординга</td><td class="ctr"><span class="tag t-mid">шум &gt; порога</span></td></tr>
+        </tbody>
+      </table>
+      <div class="legend"><span>«Шум» — изменения артефакта без изменения наблюдаемой поверхности (пересборка, метаданные). Подавляется правилами.</span></div>
+    </div>
+    <div class="note">Наблюдение выполняется локально, по расписанию машины клиента. Никаких наших серверов, никаких очередей, никакой платы за вычисления.</div>
+  </section>
+
+  <!-- ════ БЕНЧМАРК ════ -->
+  <section class="screen" id="s-bench">
+    <h1>Бенчмарк категории</h1>
+    <p class="sub">Волна 3. Opt-in, анонимизировано: без кода, без скриншотов, без названий целей. Только признаки.</p>
+    <div class="kpis">
+      <div class="kpi br"><b>12</b><span>категорий</span></div>
+      <div class="kpi"><b>25 480</b><span>evidence-признаков</span></div>
+      <div class="kpi"><b>318</b><span>проектов внесли вклад</span></div>
+      <div class="kpi"><b>27%</b><span>доля opt-in</span></div>
+    </div>
+    <div class="c">
+      <h3>Трекеры привычек: состояние категории</h3>
+      <table>
+        <thead><tr><th>Фича</th><th>Распространённость</th><th class="ctr">Медиана появления</th><th class="ctr">Тренд 12 мес</th><th class="ctr">У вас</th></tr></thead>
+        <tbody>
+          <tr><td>Виджет главного экрана</td><td><div class="bar"><i style="width:96%"></i></div></td><td class="ctr f">96%</td><td class="ctr"><span class="tag t-mut">насыщение</span></td><td class="ctr"><span class="tag t-no">нет</span></td></tr>
+          <tr><td>Гибкое расписание</td><td><div class="bar"><i style="width:71%"></i></div></td><td class="ctr f">71%</td><td class="ctr"><span class="tag t-ok">+12 п.п.</span></td><td class="ctr"><span class="tag t-mid">частично</span></td></tr>
+          <tr><td>Экспорт данных</td><td><div class="bar"><i style="width:68%"></i></div></td><td class="ctr f">68%</td><td class="ctr"><span class="tag t-mut">ровно</span></td><td class="ctr"><span class="tag t-no">нет</span></td></tr>
+          <tr><td>Семейный план</td><td><div class="bar cool"><i style="width:34%"></i></div></td><td class="ctr f">34%</td><td class="ctr"><span class="tag t-ok">+18 п.п.</span></td><td class="ctr"><span class="tag t-no">нет</span></td></tr>
+          <tr><td>Локальный API для агентов</td><td><div class="bar cool"><i style="width:6%"></i></div></td><td class="ctr f">6%</td><td class="ctr"><span class="tag t-ok">+6 п.п.</span></td><td class="ctr"><span class="tag t-mut">в разработке</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note" style="margin-top:12px">Низкая распространённость + растущий тренд = окно возможностей. Высокая + насыщение = гигиенический минимум, без которого приложение не рассматривают.</div>
+    </div>
+  </section>
+
+  <div class="foot">
+    Прототип «Проба» v0.1 · первоначальный визуал · все данные на экранах — демонстрационные, получены методом, описанным в <span class="f">04_План_реализации.md</span> §2 (отчёт-приманка).
+    · Дизайн-система и обоснование собственного образа: <span class="f">05_Визуал.md</span> · Политика заимствования: <span class="f">03_IP_политика.md</span>
+    <div style="margin-top:8px">Навигация: <span class="kbd">1</span>–<span class="kbd">9</span> — экраны · <span class="kbd">←</span> <span class="kbd">→</span> — по разделам</div>
+  </div>
+
+  </main>
+</div>
+
+<script>
+const MX=[
+ ["Виджет главного экрана с серией","habit.widget",["has","has","has","has","has","has"],"none",1.00,0.94,"L1",9.1],
+ ["Экспорт истории (CSV/JSON)","data.export",["has","has","has","has","part","none"],"none",0.83,0.88,"L1",8.4],
+ ["Гибкое расписание (не ежедневно)","sched.flex",["has","has","part","has","none","none"],"part",0.67,0.81,"L2",7.9],
+ ["Виджет блокировки экрана","habit.lockwidget",["has","has","none","none","none","none"],"none",0.33,0.91,"L1",7.4],
+ ["Семейный / командный план","pay.family",["has","has","none","has","none","none"],"none",0.50,0.64,"L2",6.2],
+ ["Локальный API для агентов","dev.api",["none","none","none","none","none","none"],"part",0.00,0.55,"L1",6.0],
+ ["Напоминания по геозоне","notif.geo",["has","none","has","none","none","none"],"none",0.33,0.52,"L2",5.1],
+ ["Сетка серий «год одним взглядом»","ui.grid",["has","has","has","none","none","none"],"none",0.50,0.87,"L4",0],
+ ["Годовой план со скидкой","pay.annual",["has","has","has","has","has","none"],"none",0.83,0.96,"L0",8.8],
+ ["Онбординг ≤3 шагов","ux.onboard",["part","has","none","has","none","part"],"has",0.50,0.83,"L2",4.4],
+ ["Синхронизация между устройствами","data.sync",["has","has","none","none","has","none"],"none",0.50,0.72,"L1",5.8],
+ ["Звук отметки выполнения","ui.sound",["has","has","none","has","none","none"],"none",0.50,0.79,"L5",0],
+ ["Темы оформления","ui.themes",["has","part","has","has","has","part"],"part",0.83,0.85,"L1",3.2],
+ ["Резервные копии локально","data.backup",["has","none","has","none","part","none"],"none",0.33,0.69,"L1",6.6],
+ ["Статистика лучших дней","stats.days",["has","has","part","has","none","none"],"part",0.50,0.74,"L1",5.2],
+ ["Публичная страница отчёта","share.page",["none","none","none","none","none","none"],"part",0.00,0.58,"L1",7.0]
+];
+const sym={has:["✓","has"],part:["~","part"],none:["·","none"]};
+function renderMx(f){
+ const tb=document.querySelector("#mx tbody");
+ const rows=MX.filter(r=>{
+  if(f==="gap")return r[3]==="none"||r[3]==="part";
+  if(f==="std")return r[7]>=0.8;
+  if(f==="diff")return r[7]<=0.34;
+  if(f==="l2")return r[9]==="L2"||r[9]==="L4"||r[9]==="L5";
+  return true;});
+ tb.innerHTML=rows.map(r=>{
+  const cells=r[2].map(v=>`<td class="ctr"><i class="mx ${sym[v][1]}">${sym[v][0]}</i></td>`).join("");
+  const mine=`<td class="ctr" style="background:#141a24"><i class="mx ${sym[r[3]][1]}">${sym[r[3]][0]}</i></td>`;
+  const lvl=r[9]==="L0"||r[9]==="L1"?"t-ok":r[9]==="L2"?"t-info":"t-no";
+  const pr=r[10]===0?'<span class="tag t-no">блок IP</span>':r[10]>=8?`<span class="tag t-brass">${r[10].toFixed(1)}</span>`:r[10]>=6?`<span class="tag t-mut">${r[10].toFixed(1)}</span>`:`<span class="mut">${r[10].toFixed(1)}</span>`;
+  return `<tr><td><b>${r[0]}</b></td><td class="ctr f">${r[1]}</td>${cells}${mine}
+   <td class="ctr f">${Math.round(r[7]*100)}%</td>
+   <td><div class="bar ${r[8]>=0.7?"":"cool"}"><i style="width:${Math.round(r[8]*100)}%"></i></div></td>
+   <td class="ctr"><span class="tag ${lvl}">${r[9]}</span></td><td class="ctr">${pr}</td></tr>`;}).join("");
+}
+const screens=["ov","matrix","diff","ev","ip","ideas","report","watch","bench"];
+function go(s){
+ document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
+ document.querySelectorAll("#nav button[data-s]").forEach(x=>x.classList.toggle("on",x.dataset.s===s));
+ const el=document.getElementById("s-"+s); if(el)el.classList.add("on");
+ document.querySelector(".main").scrollTop=0;
+}
+document.querySelectorAll("#nav button[data-s]").forEach(b=>b.onclick=()=>go(b.dataset.s));
+document.querySelectorAll("#mx-filters .chip").forEach(c=>c.onclick=()=>{
+ document.querySelectorAll("#mx-filters .chip").forEach(x=>x.classList.remove("on"));
+ c.classList.add("on"); renderMx(c.dataset.f);});
+document.addEventListener("keydown",e=>{
+ const i=screens.indexOf(document.querySelector(".screen.on").id.slice(2));
+ if(e.key==="ArrowRight"&&i<screens.length-1)go(screens[i+1]);
+ if(e.key==="ArrowLeft"&&i>0)go(screens[i-1]);
+ if(/^[1-9]$/.test(e.key)&&screens[+e.key-1])go(screens[+e.key-1]);});
+renderMx("all");
+</script>
+</body>
+</html>

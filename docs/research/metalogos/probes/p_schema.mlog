@@ -1,0 +1,6 @@
+pattern CheckContract(payload: String) -> String {
+  let schema = "{\"type\":\"object\",\"properties\":{\"tool\":{\"type\":\"string\"},\"n\":{\"type\":\"integer\"}},\"required\":[\"tool\",\"n\"]}"
+  let r = json_validate(schema, payload)
+  return to_string(json_get(r, "valid"))
+}
+flow Main { input: String = "{\"tool\":\"core_archive_show\",\"n\":3}" -> CheckContract -> output }

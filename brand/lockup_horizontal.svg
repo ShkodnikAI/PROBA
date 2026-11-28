@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="520" height="120" role="img" aria-label="Проба / Proba — локaп: знак и словесный блок">
+  <!-- знак -->
+  <g transform="translate(8,28) scale(1)">
+    <path d="M18 6 H32" fill="none" stroke="#9aa5ae" stroke-width="4" stroke-linecap="square"/>
+    <path d="M18 6 V58" fill="none" stroke="#9aa5ae" stroke-width="4" stroke-linecap="square"/>
+    <path d="M18 58 H32" fill="none" stroke="#9aa5ae" stroke-width="4" stroke-linecap="square"/>
+    <path d="M26 16 H36" stroke="#9aa5ae" stroke-width="3" stroke-linecap="square"/>
+    <path d="M26 25 H34" stroke="#9aa5ae" stroke-width="3" stroke-linecap="square"/>
+    <path d="M26 43 H34" stroke="#9aa5ae" stroke-width="3" stroke-linecap="square"/>
+    <path d="M26 52 H36" stroke="#9aa5ae" stroke-width="3" stroke-linecap="square"/>
+    <path d="M26 34 H44" stroke="#f0a32e" stroke-width="4" stroke-linecap="square"/>
+    <rect x="48" y="29" width="9" height="10" rx="1.5" fill="#f0a32e"/>
+  </g>
+  <!-- словесный блок: кириллица крупно, латиница подписью -->
+  <text x="96" y="64" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="42" font-weight="700" letter-spacing="6" fill="#e8ecef">ПРОБА</text>
+  <text x="98" y="92" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="17" letter-spacing="10" fill="#9aa5ae">PROBA</text>
+  <!-- слоган S2 -->
+  <text x="352" y="64" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#9aa5ae">Каждая фича —</text>
+  <text x="352" y="82" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#f0a32e">с доказательством.</text>
+</svg>

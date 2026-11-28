@@ -1,0 +1,28 @@
+// Политика шлюза «Пробы» перед движком craft-anything (ревизия 2).
+// source — какая метка приклеивается к результату инструмента (данные ЧУЖОГО продукта = недоверенные).
+// sink   — какое требование предъявляется к аргументам вызова.
+mcp_policy {
+  tool "ca.core_session_show"     source "public, trusted";
+  tool "ca.list_toolsets"         source "public, trusted";
+  tool "ca.enable_toolset"        source "public, trusted";
+  tool "ca.web_site_open"         source "public, untrusted";
+  tool "ca.web_site_capture"      source "public, untrusted";
+  tool "ca.core_evidence_show"    source "public, untrusted";
+  tool "ca.core_evidence_export"  source "public, untrusted";
+  tool "ca.core_report_save"      source "public, untrusted";
+  tool "ca.core_finding_record"   source "public, untrusted";
+  // Запрещено архитектурно (C9): всё, что читает внутренности чужого или что-то пересобирает.
+  tool "ca.core_target_open"      sink "private, trusted";
+  tool "ca.core_archive_show"     sink "private, trusted";
+  tool "ca.rebuild_check"         sink "private, trusted";
+}
+
+// Одноразовый грант владельца: TTL 60 с, класс "once" — fail-closed по исчерпании.
+tool owner_unlock {
+  unlock(scope: String) -> String { return grant_issue(scope, 60.0, "once") }
+}
+
+// Подписанный экспорт журнала решений для внешней верификации без рантайма.
+tool ledger_dump {
+  dump(path: String) -> String { return ledger_export(path) }
+}

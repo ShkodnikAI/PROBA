@@ -1,0 +1,7 @@
+pattern T(d: String) -> String {
+  let v = "{\"a\":null,\"b\":3,\"c\":\"x\",\"d\":[],\"e\":{},\"f\":true}"
+  let sa = "{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"null\"}},\"required\":[\"a\"]}"
+  let r1 = json_validate(sa, v, false)
+  return "null-type: valid=" + to_string(json_get(r1,"valid")) + " errors=" + to_string(json_get(r1,"errors"))
+}
+flow Main { input: String = "" -> T -> output }

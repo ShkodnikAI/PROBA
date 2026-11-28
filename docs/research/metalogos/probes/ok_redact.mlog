@@ -1,0 +1,5 @@
+pattern Send(data: String) -> String {
+  let _ = respond("200 OK", redact(env("MLOG_LEAK_SUITE_TOKEN"), "secrets"))
+  return "sent"
+}
+flow Main { input: String = data -> Send -> output }

@@ -1,0 +1,2 @@
+pattern Probe(dummy: String) -> String { return read_file("/home/user/ml/data.json") }
+flow Main { input: String = "x" -> Probe -> output }

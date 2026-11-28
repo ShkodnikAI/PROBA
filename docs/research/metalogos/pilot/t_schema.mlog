@@ -1,0 +1,10 @@
+profile capability { allow_carrier: "exec_argv" }
+entity engine: String = "/home/user/ml/ca/craft-anything-0.3.0-linux-x86_64/bin/craft-anything-cli"
+entity partial: String = "{\"type\":\"object\",\"properties\":{\"result\":{\"type\":\"object\",\"properties\":{\"analysis_mode\":{\"type\":\"string\"},\"clean_room\":{\"type\":\"boolean\"}}}},\"required\":[\"result\"]}"
+pattern T(d: String) -> String {
+  let raw = exec_argv(engine, make_list("core-session-show", "--output-format", "json"))
+  let a = json_validate(partial, raw)
+  let b = json_validate(partial, raw, false)
+  return "strict: valid=" + to_string(json_get(a,"valid")) + " errors=" + to_string(json_get(a,"errors")) + " || lenient: valid=" + to_string(json_get(b,"valid"))
+}
+flow Main { input: String = "" -> T -> output }

@@ -1,0 +1,7 @@
+profile capability { allow_carrier: "exec_argv" }
+
+pattern Probe(dummy: String) -> String {
+  let out = exec_argv("/bin/echo", make_list("craft-anything", "--version"))
+  return out
+}
+flow Main { input: String = "x" -> Probe -> output }

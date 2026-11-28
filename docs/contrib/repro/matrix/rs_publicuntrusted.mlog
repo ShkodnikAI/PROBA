@@ -1,0 +1,6 @@
+entity v: String<public, untrusted> = "data"
+pattern D(d: String) -> String {
+  return respond("200 OK", v)
+  return "ok"
+}
+flow Main { input: String = "" -> D -> output }

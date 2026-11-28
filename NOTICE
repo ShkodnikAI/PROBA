@@ -1,0 +1,16 @@
+Проба / Proba
+Copyright 2026 ShkodnikAI
+
+This product currently bundles no third-party code. It is designed to run on
+top of two external cores, pinned by version and sha256 in versions.toml,
+each used under its own license and NOT redistributed here:
+
+  - craft-anything 0.3.0 — https://github.com/storytold/craft-anything
+  - Metalogos (mlog) 0.40.1 — https://github.com/ShkodnikAI/Metalogos-
+
+Attribution requirements of those projects are honored; their licenses and
+notices remain with them.
+
+When first-party source code appears in this repository (Wave 1+), this
+NOTICE will additionally list any bundled third-party components and their
+required notices.

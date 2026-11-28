@@ -1,0 +1,13 @@
+entity secret_probe: String<private> = "KEY"
+pattern L(d: String) -> String {
+  let before = ledger_count()
+  let v = env("HOME")
+  let masked = redact(v, "secrets")
+  let _ = write_file("out/ledger_probe.txt", masked)
+  let mid = ledger_count()
+  let snap = ledger_snapshot()
+  let path = ledger_export("out/ledger.jsonl")
+  let ver = ledger_verify("out/ledger.jsonl")
+  return "before=" + to_string(before) + " mid=" + to_string(mid) + " after=" + to_string(ledger_count()) + " snap=" + substring(to_string(snap),0,12) + " path=" + to_string(path) + " verify_ok=" + to_string(json_get(ver,"ok")) + " records=" + to_string(json_get(ver,"records"))
+}
+flow Main { input: String = "" -> L -> output }

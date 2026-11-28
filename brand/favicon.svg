@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Проба / Proba — favicon: упрощённый знак, три деления, янтарная отметка">
+  <!-- упрощение для 16 px: скобка толще, делений меньше, квадрат крупнее -->
+  <rect x="0" y="0" width="64" height="64" fill="#0d1013"/>
+  <path d="M12 8 H30" fill="none" stroke="#e8ecef" stroke-width="8" stroke-linecap="square"/>
+  <path d="M12 8 V56" fill="none" stroke="#e8ecef" stroke-width="8" stroke-linecap="square"/>
+  <path d="M12 56 H30" fill="none" stroke="#e8ecef" stroke-width="8" stroke-linecap="square"/>
+  <path d="M28 20 H38" stroke="#e8ecef" stroke-width="6" stroke-linecap="square"/>
+  <path d="M28 46 H38" stroke="#e8ecef" stroke-width="6" stroke-linecap="square"/>
+  <path d="M28 33 H44" stroke="#f0a32e" stroke-width="7" stroke-linecap="square"/>
+  <rect x="46" y="26" width="12" height="14" rx="2" fill="#f0a32e"/>
+</svg>

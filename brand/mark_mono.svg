@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Проба / Proba — монохромный знак (печать, гравировка, одноцветные носители)">
+  <path d="M18 6 H32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/>
+  <path d="M18 6 V58" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/>
+  <path d="M18 58 H32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/>
+  <path d="M26 16 H36" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+  <path d="M26 25 H34" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+  <path d="M26 43 H34" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+  <path d="M26 52 H36" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+  <path d="M26 34 H44" stroke="currentColor" stroke-width="4" stroke-linecap="square"/>
+  <rect x="48" y="29" width="9" height="10" rx="1.5" fill="currentColor"/>
+</svg>

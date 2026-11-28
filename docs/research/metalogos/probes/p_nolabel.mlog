@@ -1,0 +1,7 @@
+profile capability { allow_carrier: "exec_argv" }
+
+pattern Report(dummy: String) -> String {
+  let raw = exec_argv("/bin/echo", make_list("engine-output"))
+  return respond("200 OK", "<html><body>" + raw + "</body></html>")
+}
+flow Main { input: String = "x" -> Report -> output }

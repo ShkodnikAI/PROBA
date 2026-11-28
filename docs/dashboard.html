@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>«Проба» — сводка проекта v3</title>
+<style>
+:root{--bg:#0a0c11;--bg2:#0f131a;--p:#121821;--p2:#161d28;--l:#212c3a;--l2:#2b3849;
+--t:#e8eef6;--t2:#a9b8cb;--t3:#6f8098;--brass:#d6a94a;--brass2:#f0c86a;--ok:#4ade80;
+--mid:#fbbf24;--no:#f87171;--info:#7fb0ff;--mono:"SFMono-Regular",Consolas,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1000px 460px at 10% -10%,#151d2b 0%,transparent 62%),var(--bg);
+color:var(--t);font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:1240px;margin:0 auto;padding:38px 20px 70px}
+h1{font-size:31px;margin:0 0 6px;letter-spacing:-.6px}
+h2{font-size:19px;margin:34px 0 12px;letter-spacing:-.2px;padding-bottom:8px;border-bottom:1px solid var(--l)}
+h3{font-size:15px;margin:0 0 10px}
+p{margin:0 0 12px}
+.lead{color:var(--t2);font-size:15.6px;max-width:86ch}
+.pill{display:inline-flex;align-items:center;gap:7px;font:600 11.6px/1 var(--mono);padding:6px 11px;border-radius:99px;margin:0 8px 8px 0}
+.p-ok{background:#12261a;color:var(--ok);border:1px solid #1d4429}
+.p-br{background:#2b2413;color:var(--brass2);border:1px solid #6b5522}
+.p-in{background:#141f31;color:var(--info);border:1px solid #1f3557}
+.p-mut{background:#171e28;color:var(--t3);border:1px solid var(--l2)}
+.p-no{background:#2a1517;color:var(--no);border:1px solid #4d1f22}
+.c{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:17px 18px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:11px;margin:18px 0 6px}
+.kpi{background:var(--p);border:1px solid var(--l);border-radius:11px;padding:13px 14px}
+.kpi b{display:block;font-size:24px;letter-spacing:-.6px;line-height:1.15}
+.kpi span{color:var(--t3);font-size:12px}
+.kpi.br b{color:var(--brass2)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:13.2px}
+th{text-align:left;font:600 10.6px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;
+color:var(--t3);padding:8px 9px;border-bottom:1px solid var(--l2);white-space:nowrap}
+td{padding:8px 9px;border-bottom:1px solid var(--l);vertical-align:top}
+tbody tr:hover{background:#151c27}
+.ctr{text-align:center}
+.mut{color:var(--t3)}
+.f{font-family:var(--mono);font-size:12.1px;color:var(--t2)}
+.tag{display:inline-block;font:600 10.6px/1 var(--mono);padding:4px 7px;border-radius:5px;white-space:nowrap}
+.t-ok{background:#12261a;color:var(--ok);border:1px solid #1d4429}
+.t-mid{background:#2a2110;color:var(--mid);border:1px solid #4d3a15}
+.t-no{background:#2a1517;color:var(--no);border:1px solid #4d1f22}
+.t-in{background:#141f31;color:var(--info);border:1px solid #1f3557}
+.t-br{background:#2b2413;color:var(--brass2);border:1px solid #6b5522}
+.t-mut{background:#171e28;color:var(--t3);border:1px solid var(--l2)}
+.bar{height:6px;background:#1a2230;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brass),var(--brass2))}
+.bar.c i{background:linear-gradient(90deg,#3b6ea8,var(--info))}
+.bar.g i{background:linear-gradient(90deg,#2f7d4f,var(--ok))}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--l2);background:var(--p2);
+border-radius:99px;padding:5px 11px;font-size:12.6px;color:var(--t2);cursor:pointer;user-select:none;margin:0 6px 8px 0}
+.chip:hover{border-color:#3b4c63;color:var(--t)}
+.chip.on{border-color:var(--brass);color:var(--brass2);background:#2b2413}
+.note{border:1px solid #2b3a52;background:#111a26;border-radius:11px;padding:12px 14px;color:#c3d4ea;font-size:13.1px}
+.note.warn{border-color:#5a4318;background:#1d180e;color:#e8d9b4}
+.note.no{border-color:#5a2024;background:#1d1113;color:#f0c9cc}
+ol,ul{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:5px}
+code,.kbd{font-family:var(--mono);font-size:12.2px;background:#182032;padding:1px 6px;border-radius:5px;color:#b9d0ff}
+.kbd{border:1px solid var(--l2);border-bottom-width:2px;background:var(--p2);color:var(--t2);padding:2px 6px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 14px}
+.step{background:var(--p2);border:1px solid var(--l2);border-radius:10px;padding:9px 13px;font-size:13.1px}
+.step b{display:block;font-size:12px;color:var(--brass2);font-family:var(--mono);letter-spacing:.04em}
+.arr{color:var(--t3);font-size:16px}
+.lvl{display:grid;grid-template-columns:74px 1fr 92px;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid var(--l)}
+.lvl:last-child{border-bottom:0}
+a{color:var(--info)}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--l);color:var(--t3);font-size:12.6px}
+@media(max-width:720px){h1{font-size:25px}.lvl{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="w">
+
+<div class="pill p-br">ВЕРСИЯ 3 · 4 ноября 2026</div>
+<div class="pill p-ok">ДВИЖОК ПРОВЕРЕН ЗАПУСКОМ · v0.3.0 · CLEAN ROOM</div>
+<div class="pill p-in">БЮДЖЕТ $0 · COGS ≈ $0</div>
+
+<h1>«Проба» — доказательная продуктовая разведка</h1>
+<p class="lead">Один продукт вместо шести архетипов. Идея: локальный инструмент, который отвечает на три вопроса
+без бюджета — <b>что изменилось у конкурентов</b>, <b>чего не хватает нам</b> и <b>что из этого можно взять, не
+скопировав</b>. Ядро наблюдения — открытый движок <span class="f">craft-anything</span> (MIT/Apache-2.0, 315 инструментов);
+наша ценность — таксономия, матрица разрывов, переосмысление идей и IP-шлюз.</p>
+
+<div class="kpis">
+<div class="kpi br"><b>1</b><span>продукт вместо 6 архетипов</span></div>
+<div class="kpi" style="border-color:#cfe6d8"><b style="color:#0a7a3d">✓</b><span>блокер закрыт решением: H2 переформулирован, 350 → ~346 ad</span></div>
+<div class="kpi br"><b>3</b><span>волны обогащения (спираль)</span></div>
+<div class="kpi"><b>50</b><span>пунктов обогащения</span></div>
+<div class="kpi"><b>~346</b><span>агенто-дней (349 − архивные пункты + сбор источников − экономия пилота)</span></div>
+<div class="kpi"><b>227</b><span>агенто-дней обязательного ядра (P0)</span></div>
+<div class="kpi"><b>33 / 315</b><span>инструментов движка в белом списке</span></div>
+<div class="kpi"><b>121</b><span>заблокировано политикой структурно</span></div>
+<div class="kpi br"><b>$0.83</b><span>расходов в месяц до выручки</span></div>
+</div>
+
+<h2>1. Формула заимствования (задана владельцем проекта)</h2>
+<div class="c">
+<div class="flow">
+<div class="step"><b>ШАГ 1</b>наблюдаем идею и фичу</div><span class="arr">→</span>
+<div class="step"><b>ШАГ 2</b>переосмысляем письменно</div><span class="arr">→</span>
+<div class="step"><b>ШАГ 3</b>обогащаем трижды</div><span class="arr">→</span>
+<div class="step"><b>ШАГ 4</b>выпускаем своё</div>
+</div>
+<p class="mut" style="margin-bottom:0">Сходство допустимо <b>только на уровне идей и функциональности</b> — того, что не охраняется
+авторским правом. Выражение, композиция, образ продукта и обозначения не заимствуются никогда. Порядок работы развёрнут
+так, что наш эскиз создаётся <b>до</b> просмотра чужих экранов, и это фиксируется меткой времени.</p>
+</div>
+
+<div class="grid g2">
+<div class="c">
+<h3>Шкала заимствования: что проходит в бэклог</h3>
+<div class="lvl"><span class="tag t-ok">L0 Факт</span><span>Существование функции в категории</span><span class="ctr"><span class="tag t-ok">можно</span></span></div>
+<div class="lvl"><span class="tag t-ok">L1 Идея</span><span>Назначение и принцип работы</span><span class="ctr"><span class="tag t-ok">можно + переосмысление</span></span></div>
+<div class="lvl"><span class="tag t-in">L2 Поведение</span><span>Логика взаимодействия, шаги</span><span class="ctr"><span class="tag t-in">можно + переосмысление</span></span></div>
+<div class="lvl"><span class="tag t-no">L3 Выражение</span><span>Композиция экрана, формулировки</span><span class="ctr"><span class="tag t-no">запрещено</span></span></div>
+<div class="lvl"><span class="tag t-no">L4 Образ</span><span>Палитра + типографика + раскладка + порядок экранов</span><span class="ctr"><span class="tag t-no">запрещено</span></span></div>
+<div class="lvl"><span class="tag t-no">L5 Обозначение</span><span>Название, логотип, иконка, звук, персонаж</span><span class="ctr"><span class="tag t-no">запрещено</span></span></div>
+</div>
+<div class="c">
+<h3>Чем цепляем (наш крючок, не чужой)</h3>
+<table><tbody>
+<tr><td><span class="tag t-br">H1</span></td><td>Каждое утверждение — с доказательством: инструмент, артефакт, sha256, ограничения метода, уверенность</td></tr>
+<tr><td><span class="tag t-br">H2</span></td><td>Diff двух публичных версий чужого приложения = «changelog конкурента», которого он не публикует</td></tr>
+<tr><td><span class="tag t-br">H3</span></td><td>IP-шлюз на входе в бэклог: продаём не разведку, а <b>безопасное заимствование</b></td></tr>
+<tr><td><span class="tag t-br">H4</span></td><td>Локальность: чужой код и трафик не покидают машину клиента</td></tr>
+<tr><td><span class="tag t-br">H5</span></td><td>COGS ≈ 0: движок без AI, LLM — ключ клиента или локальная модель</td></tr>
+<tr><td><span class="tag t-br">H6</span></td><td>Открытое ядро + закрытая надстройка: монетизируем суждение, а не анализ</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<h2>2. Три волны обогащения: 50 пунктов, ~346 агенто-дней</h2>
+<div class="c">
+<div class="grid g3" style="margin-bottom:14px">
+<div><h3>Волна 1 — Ядро и доказательство</h3><div class="bar"><i style="width:32%"></i></div>
+<p class="mut" style="font-size:12.6px;margin:7px 0 0">14 пунктов · 111 ad · релиз 0.1<br>Наблюдение, матрица разрывов, дифф, реестр доказательств, отчёт, IP-шлюз v1, оболочка и CLI</p></div>
+<div><h3>Волна 2 — Переосмысление и деньги</h3><div class="bar"><i style="width:31%"></i></div>
+<p class="mut" style="font-size:12.6px;margin:7px 0 0">19 пунктов · 107 ad · релиз 0.9<br>Watch-режим, отчёт о риске сходства, свёртка категории, лицензии и платежи, экспорт, MCP наружу, локализация</p></div>
+<div><h3>Волна 3 — Ров и масштаб</h3><div class="bar"><i style="width:37%"></i></div>
+<p class="mut" style="font-size:12.6px;margin:7px 0 0">17 пунктов · 131 ad · релиз 1.0<br>Бенчмарки категорий, публичная база гэпов, агентное исследование, портфельный мониторинг, роадмап-адвайзер</p></div>
+</div>
+
+<div id="filters">
+<span class="chip on" data-k="w" data-v="all">Все волны · 50</span>
+<span class="chip" data-k="w" data-v="1">Волна 1</span>
+<span class="chip" data-k="w" data-v="2">Волна 2</span>
+<span class="chip" data-k="w" data-v="3">Волна 3</span>
+<span class="chip" data-k="t" data-v="all">Все треки</span>
+<span class="chip" data-k="t" data-v="F">F · фичи</span>
+<span class="chip" data-k="t" data-v="D">D · углубление</span>
+<span class="chip" data-k="t" data-v="M">M · ров</span>
+<span class="chip" data-k="p" data-v="all">Любой приоритет</span>
+<span class="chip" data-k="p" data-v="P0">P0</span>
+<span class="chip" data-k="p" data-v="P1">P1</span>
+<span class="chip" data-k="p" data-v="P2">P2</span>
+</div>
+<p class="f" id="st" style="margin:2px 0 10px"></p>
+<div style="overflow:auto">
+<table id="wt"><thead><tr>
+<th>Пункт</th><th class="ctr">Волна</th><th class="ctr">Трек</th><th>Идея</th><th>Суть</th><th>Эффект</th>
+<th class="ctr">ad</th><th class="ctr">Приоритет</th></tr></thead><tbody></tbody></table>
+</div>
+</div>
+
+<h2>3. Движок: что берём, что блокируем</h2>
+<div class="grid g2">
+<div class="c">
+<h3>Политика адаптера по 315 инструментам</h3>
+<table><tbody>
+<tr><td><span class="tag t-ok">whitelist</span></td><td class="ctr"><b>33</b></td><td class="mut">core 14 · application 12 · browser 6 · formats 1</td></tr>
+<tr><td><span class="tag t-no">blocked</span></td><td class="ctr"><b>121</b></td><td class="mut">rebuild, build, native, frida, managed, java, radio, setup, assets_key, всё декомпилирующее</td></tr>
+<tr><td><span class="tag t-mut">not-used</span></td><td class="ctr"><b>161</b></td><td class="mut">специфичные форматы, устройства, прошивки</td></tr>
+</tbody></table>
+<div class="note" style="margin-top:12px">Запрет Deep-режима и пересборки — <b>не соглашение, а код</b>: белый список в адаптере, всё остальное возвращает
+<span class="f">NotPermittedByPolicy</span> до вызова процесса. Флаг <span class="f">--deep</span> не передаётся никогда.</div>
+</div>
+<div class="c">
+<h3>Проверено запуском в нашей среде</h3>
+<table><tbody>
+<tr><td class="f">--version</td><td>craft-anything-cli 0.3.0</td></tr>
+<tr><td class="f">doctor</td><td>binary ok · MCP self-test ok (protocol 2025-06-18) · <b>healthy: true</b></td></tr>
+<tr><td class="f">capabilities</td><td><b>analysis_mode: "clean-room"</b></td></tr>
+<tr><td class="f">commands</td><td>315 инструментов, 17 toolset'ов</td></tr>
+<tr><td class="f">releases</td><td>v0.3.0 от 02.11.2026, 28 артефактов, 2.7–127.9 МБ, SHA256SUMS.txt</td></tr>
+<tr><td class="f">лицензия</td><td>MIT OR Apache-2.0 → выбираем Apache-2.0 (патентная оговорка)</td></tr>
+<tr><td class="f">движки</td><td>Ghidra, adb, JADX, Apktool, Chromium, Frida, GDB, LLDB, mitmproxy, tshark… — опциональны; нужен только Chromium-совместимый браузер для живых сайтов</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<div class="c">
+<h3>Ключевые инструменты ядра, на которых стоит продукт</h3>
+<div style="overflow:auto">
+<table><thead><tr><th>Задача</th><th>Инструменты</th><th>Что даёт нам</th></tr></thead><tbody>
+<tr><td>Наблюдение сайта</td><td class="f">web-page-show · web-page-watch · web-page-screenshot-take · web-pages-list · web-mcp-tools-list</td><td>Пассивно, без навигации и выполнения кода; значения cookie и авторизации не сохраняются</td></tr>
+<tr><td>Публичный артефакт</td><td class="f">core-archive-show · core-archives-compare</td><td>Контент-адресованный инвентарь APK/IPA/JAR/ASAR и пофайловый diff двух версий</td></tr>
+<tr><td>Граф приложения</td><td class="f">android-app-graph-build · apple-app-graph-build · harmony-app-graph-build</td><td>Манифест, разрешения, компоненты — поверхность продукта без декомпиляции</td></tr>
+<tr><td>Ожидания и покрытие</td><td class="f">app-ledger-build · app-coverage-evaluate · app-rebuild-claim-check</td><td>Каркас матрицы фич, доля доказанного, требование цитировать целое доказательство</td></tr>
+<tr><td>Сводка изменений</td><td class="f">app-changes-summarize · app-graphs-compare · core-evidence-exports-compare</td><td>Один документ «что изменилось» из нескольких сравнений</td></tr>
+<tr><td>Доказательства</td><td class="f">core-evidence-show / export / import</td><td>Реестр с sha256; импорт отклоняет подделанные записи</td></tr>
+<tr><td>Неизвестное</td><td class="f">core-unknown-add / edit / verify / show</td><td>«Мы не знаем» как объект первого класса с условием разрешения и ревизиями</td></tr>
+<tr><td>Отчёт</td><td class="f">report --html · triage · --format json/csv/md</td><td>Самодостаточная страница + приложение реестра; используется на стадии S0</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<h2>4. Путь от $0 к выручке</h2>
+<div class="grid g2">
+<div class="c">
+<h3>Стадия S0 — проверка боли (2 недели, $0, без кода)</h3>
+<table><tbody>
+<tr><td>A1</td><td><b>Отчёт-приманка</b> по живой категории, собранный движком вручную</td><td class="ctr">4 ad</td></tr>
+<tr><td>A2</td><td><b>Лендинг-заглушка</b> с формой подписки</td><td class="ctr">1 ad</td></tr>
+<tr><td>A3</td><td><b>15 интервью боли</b> в сообществах инди</td><td class="ctr">3 ad</td></tr>
+</tbody></table>
+<div class="note warn" style="margin-top:12px"><b>Ворота W0 (нужны все четыре):</b> ≥40 подписок · ≥15 цитат боли (из них ≥5 «трачу на это часы») ·
+≥1500 просмотров или ≥40 содержательных откликов на отчёт · ≥5 человек спросили «как купить».</div>
+</div>
+<div class="c">
+<h3>Ворота волн</h3>
+<table><thead><tr><th>Ворота</th><th>Условия</th></tr></thead><tbody>
+<tr><td><span class="tag t-br">W0</span></td><td>Боль подтверждена четырьмя сигналами → начинаем Волну 1</td></tr>
+<tr><td><span class="tag t-br">W1</span></td><td>≥4 из 5 прогонов без ручных правок · «цель → отчёт» ≤15 мин · ≥60% фич с уверенностью ≥0.7 · 3 внешних читателя понимают отчёт · 100% фич с записью IP-шлюза</td></tr>
+<tr><td><span class="tag t-br">W2</span></td><td><b>≥10 реальных платежей</b> · MRR ≥$300 · лендинг→trial ≥8% · trial→paid ≥5% · точность сопоставления ≥0.85 · watch 4 недели с шумом ≤20%</td></tr>
+<tr><td><span class="tag t-br">W3</span></td><td><b>MRR $500–1500</b> · ≥25 000 evidence-признаков в бенчмарке · ≥12 категорий · opt-in ≥25% · churn Team ≤4%/мес · ≥50 публичных страниц</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<div class="c">
+<h3>Календарь 12 месяцев</h3>
+<div style="overflow:auto">
+<table><thead><tr><th>Месяц</th><th>Стадия</th><th>Ключевой результат</th><th>Метрика месяца</th></tr></thead><tbody id="cal"></tbody></table>
+</div>
+</div>
+
+<h2>5. Экономика</h2>
+<div class="grid g2">
+<div class="c">
+<h3>Тарифы и юнит-экономика</h3>
+<table><thead><tr><th>Тариф</th><th class="ctr">Цена</th><th>Содержание</th></tr></thead><tbody>
+<tr><td>Free</td><td class="ctr f">$0</td><td>1 проект, ≤3 целей, полный журнал доказательств, отчёт с водяным знаком</td></tr>
+<tr><td><b>Pro</b></td><td class="ctr f"><b>$79</b> разово</td><td>Безлимит целей, экспорт, отчёты без знака, обновления 12 мес</td></tr>
+<tr><td><b>Team</b></td><td class="ctr f"><b>$29</b>/мес · $249/год</td><td>3 места, watch, бенчмарк, портфельный мониторинг</td></tr>
+<tr><td>Отчёт</td><td class="ctr f">$49</td><td>Разовый due-diligence отчёт с приложением доказательств</td></tr>
+<tr><td>Пакет целей</td><td class="ctr f">$19 / 10</td><td>Расходник сверх тарифа</td></tr>
+</tbody></table>
+<p class="mut" style="font-size:12.6px;margin:10px 0 0">COGS ≈ $0 · комиссия MoR ~5% · точка безубыточности ~2 продажи Pro в месяц ·
+LTV Pro $140 за 24 мес · LTV Team ≈ $406</p>
+</div>
+<div class="c">
+<h3>Расходы по стадиям</h3>
+<table><thead><tr><th>Стадия</th><th class="ctr">В месяц</th><th>Что добавляется</th></tr></thead><tbody>
+<tr><td>До выручки</td><td class="ctr f"><b>$0.83</b></td><td>Домен ≈$10/год; статический хостинг бесплатный</td></tr>
+<tr><td>$500 MRR</td><td class="ctr f">~$10 + 5%</td><td>Комиссия merchant of record</td></tr>
+<tr><td>$2 000 MRR</td><td class="ctr f">~$20</td><td>Apple Developer $99/год (нотаризация macOS)</td></tr>
+<tr><td>$5 000 MRR</td><td class="ctr f">~$40</td><td>CDN для публичных отчётов</td></tr>
+<tr><td>$15 000 MRR</td><td class="ctr f">~$120</td><td>Код-подпись Windows (EV)</td></tr>
+</tbody></table>
+<div class="note" style="margin-top:12px">Правило: расходы растут только после выручки и никогда не превышают <b>3% MRR</b>.
+Потолок расходов до первой выручки — <b>$10</b>.</div>
+</div>
+</div>
+
+<h2>6. Дистрибуция без бюджета и без видео</h2>
+<div class="grid g2">
+<div class="c">
+<table><thead><tr><th>Канал</th><th>Механика</th><th>Цель за 6 мес</th></tr></thead><tbody>
+<tr><td><span class="tag t-br">S1</span> Публичные отчёты</td><td>Каждые 2 недели бесплатный самодостаточный HTML-отчёт по живой категории на нашем домене</td><td>20 страниц → 3–8K визитов/мес</td></tr>
+<tr><td><span class="tag t-br">S2</span> Сообщества</td><td>Показываем метод, а не продукт: «как я доказал, чего не хватает моему приложению»</td><td>2 поста/мес, 100+ переходов</td></tr>
+<tr><td><span class="tag t-br">S3</span> MCP и агенты</td><td>Наш MCP-сервер: любой агент может спросить про гэпы в категории</td><td>3 каталога, 500+ установок</td></tr>
+<tr><td><span class="tag t-br">S4</span> Вклады в ядро</td><td>Багфиксы и документация в craft-anything → видимость в экосистеме</td><td>5 принятых PR</td></tr>
+</tbody></table>
+<div class="note no" style="margin-top:12px"><b>Запрещено:</b> платный UA (CPI $4.70 против RPI $0.34 к D60), скрапинг и рассылки, накрутка, отзывы за вознаграждение.</div>
+</div>
+<div class="c">
+<h3>Риски и митигция</h3>
+<table><thead><tr><th>Риск</th><th class="ctr">Вер.</th><th>Митигция</th></tr></thead><tbody>
+<tr><td>R1 Боль недостаточна</td><td class="ctr"><span class="tag t-no">выс.</span></td><td>S0 до кода; отчёт-приманка как проверка ценности</td></tr>
+<tr><td>R2 Ядро в alpha ломает адаптер</td><td class="ctr"><span class="tag t-no">выс.</span></td><td>Пиннинг версии, контрактные тесты против 3 версий, 33 инструмента из 315</td></tr>
+<tr><td>R3 Претензия по IP</td><td class="ctr"><span class="tag t-mid">низ.</span></td><td>Чистый режим, similarity-гейт в CI, переосмысление до кода</td></tr>
+<tr><td>R4 Ядро выпустит свою надстройку</td><td class="ctr"><span class="tag t-mid">сред.</span></td><td>Ценность в таксономии, IP-шлюзе и бенчмарках, а не в анализе</td></tr>
+<tr><td>R5 ToS площадок</td><td class="ctr"><span class="tag t-mid">сред.</span></td><td>Только публичные артефакты, пассивное наблюдение, разумная частота</td></tr>
+<tr><td>R6 Выгорание на 350 ad</td><td class="ctr"><span class="tag t-mid">сред.</span></td><td>Ворота между волнами, одна волна в работе, выходные обязательны</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<h2>7. Стек и документы</h2>
+<div class="grid g2">
+<div class="c">
+<h3>Решение по стеку (принято в техспецификации)</h3>
+<div class="flow">
+<div class="step"><b>L0</b>craft-anything (sidecar)</div><span class="arr">→</span>
+<div class="step"><b>L1</b>proba-adapter (Rust)</div><span class="arr">→</span>
+<div class="step"><b>L2–L3</b>таксономия, матрица, IP-шлюз</div><span class="arr">→</span>
+<div class="step"><b>L4</b>Tauri 2 + Svelte · CLI · MCP</div>
+</div>
+<p class="mut" style="font-size:12.8px">Рассмотрены и отклонены: Flutter desktop (плотные таблицы и HTML-отчёт чужеродны), чистый Rust + egui (дорогая типографика отчёта, нет пути в мобайл), Electron (200+ МБ поверх 60–130 МБ движка).
+Fallback Волны 1 — <b>вариант B: CLI + локальный HTML</b>, он же остаётся постоянным вторым интерфейсом.</p>
+<table><tbody>
+<tr><td>Ядро</td><td class="f">Rust · tokio · serde · rusqlite · sha2/blake3 · ed25519-dalek</td></tr>
+<tr><td>Оболочка</td><td class="f">Tauri 2 · SvelteKit · TypeScript</td></tr>
+<tr><td>Хранилище</td><td class="f">SQLite + контент-адресованная папка (всё в папке проекта)</td></tr>
+<tr><td>Отчёты</td><td class="f">HTML-шаблоны со встроенным CSS, без внешних зависимостей</td></tr>
+<tr><td>Платежи</td><td class="f">Paddle / LemonSqueezy (merchant of record)</td></tr>
+<tr><td>Лицензии</td><td class="f">офлайн-валидация подписи Ed25519, без лицензионного сервера</td></tr>
+</tbody></table>
+</div>
+<div class="c">
+<h3>Состав поставки v3</h3>
+<table><thead><tr><th>Этап</th><th>Файл</th></tr></thead><tbody>
+<tr><td>Резюме</td><td class="f">README.md</td></tr>
+<tr><td>1. Стратегия</td><td class="f">01_Стратегия.md</td></tr>
+<tr><td>2. Три волны</td><td class="f">02_Волны_обогащения.md</td></tr>
+<tr><td>3. IP-политика</td><td class="f">03_IP_политика.md</td></tr>
+<tr><td>4. План реализации</td><td class="f">04_План_реализации.md</td></tr>
+<tr><td>5. Первоначальный визуал</td><td class="f">05_Визуал.html · 05_Визуал.md</td></tr>
+<tr><td>6. Техническая часть</td><td class="f">06_Техспецификация.md</td></tr>
+<tr><td>7. Тест</td><td class="f">07_Тестирование.md</td></tr>
+<tr><td>8. Продакшен</td><td class="f">08_Продакшен.md</td></tr>
+<tr><td>Справочник движка</td><td class="f">09_Движок_инвентаризация.md</td></tr>
+<tr><td>Источники</td><td class="f">10_Источники.md</td></tr>
+<tr><td><b>9. Проверка Металогоса</b></td><td class="f"><b>11_Металогос_проверка.md</b> · research/metalogos/probes/ (18 проб)</td></tr>
+<tr><td><b>9.1 Пилот S0.5</b></td><td class="f"><b>research/metalogos/12_Пилот_S0.5.md</b> · pilot/ (25 файлов)</td></tr>
+<tr><td><b>10. Блокер и его закрытие</b></td><td class="f"><b>12_Блокер_движок_в_чистой_комнате.md</b> (§8 — решения Д1–Д3)</td></tr>
+<tr><td><b>11. Вклады в ядра</b></td><td class="f">contrib/craft-anything_C1.md · contrib/metalogos_M1.md · contrib/repro/</td></tr>
+<tr><td><b>12. Зависимости и выход</b></td><td class="f"><b>13_Зависимости_и_критерии_выхода.md</b></td></tr>
+<tr><td>Данные</td><td class="f">data/waves_matrix.csv · data/engine_tool_inventory.csv</td></tr>
+</tbody></table>
+<div class="note" style="margin-top:12px;border-color:#cfe6d8"><b style="color:#0a7a3d">Блокер продукта найден и закрыт (28.11.2026).</b> Полная классификация 315 команд движка запуском показала: чистая комната отклоняет 133 инструмента, в том числе <b>21 из наших 33</b> белого списка — всё, на чём строился крючок H2 (инвентарь и diff архивов, графы приложений, сводка изменений, чтение DOM и JS). Доступными остались 10 инструментов журнала доказательств. При этом наблюдение публичной веб-поверхности работает и даёт больше, чем мы закладывали: 25 заголовков, 45 ссылок, 9 групп дизайн-токенов, раскладка с координатами, показатели доступности и маска динамического шума — при <code>carries_target_content: false</code> и явных кодах ограничений в каждой записи. Три варианта решения и вопросы Д1–Д3 — <span class="f">12_Блокер_движок_в_чистой_комнате.md</span>. <b>Решение принято:</b> Д1 — вариант A (только публичная поверхность) сейчас, вариант B (Deep на своей или разрешённой цели) как платное расширение; Д2 — вопрос о снятии запрета C9 отложен до Волны 2 и выносится на S0-интервью; Д3 — H2 переформулирован в «diff публичной поверхности во времени». Оценка 350 → ~346 ad. Решения и план доводки — <span class="f">12_Блокер_движок_в_чистой_комнате.md</span> §8.</div>
+<div class="note" style="margin-top:12px"><b>Мы не ждём доработки ядер (28.11.2026).</b> Металогос выпустил 12 версий за 24 дня, оба ядра пушились сегодня, в очереди 28 и 473 задачи. Ждать — значит привязать свой график к чужому. Вместо этого: версии зафиксированы с sha256 (<span class="f">mlog 0.40.1</span>, <span class="f">craft-anything 0.3.0</span>), каждый из 9 известных дефектов обойден своей мерой, а момент, когда обход становится не нужен, определяется тестом — ворота G9.1–G9.7, а не чтением чужого CHANGELOG. Стоимость владения обходами — 6.5 ad. Гибрид обратим: уход на чистый Rust стоит 25–30 ad, и на него заданы 5 явных критериев (E1–E5). Подробности — <span class="f">13_Зависимости_и_критерии_выхода.md</span>.</div>
+<div class="note" style="margin-top:12px"><b>Редакция 1.1 (27–28.11.2026).</b> Ядро политик проверено запуском на <span class="f">mlog 0.40.1</span>: 24 пробы, вердикт — гибрид (оболочка Rust/Tauri + слой политик на Металогосе), 10 обязательных мер, пилот S0.5 до Волны 1. Подтверждена одна дыра языка (<span class="f">write_file</span> вне таблицы clearance) и одна граница (вывод внешних процессов не помечается недоверенным автоматически) — обе закрыты нашими мерами M1 и M9 (правило Т1). Прямое MCP-соединение с движком пока невозможно: несовпадение ревизий протокола (<span class="f">2025-06-18</span> против <span class="f">2024-11-05 / 2025-03-26 / 2025-11-25</span>) — поэтому вызов через CLI.</div>
+<div class="note" style="margin-top:12px">Живой прототип интерфейса с девятью экранами — <span class="f">05_Визуал.html</span>. Навигация клавишами
+<span class="kbd">1</span>–<span class="kbd">9</span> и <span class="kbd">←</span> <span class="kbd">→</span>; все стили и графика встроены, внешних зависимостей нет.</div>
+</div>
+</div>
+
+<h2>8. Восемь выводов</h2>
+<div class="c">
+<ol style="margin-bottom:0">
+<li><b>Помощник не меняет продукт — он меняет границу того, что мы пишем сами.</b> 315 инструментов наблюдения, реестр доказательств с защитой от подделки, diff архивов и графы приложений достаются нам бесплатно. Наша работа — таксономия, суждение и юридическая обвязка: 33 инструмента из 315 и тонкий адаптер.</li>
+<li><b>Запрет клонирования — это архитектура, а не намерение.</b> Белый список в адаптере, отсутствие флага <span class="f">--deep</span>, отсутствие ветки <span class="f">rebuild</span>. Нарушить политику нельзя, потому что её нельзя выразить в коде.</li>
+<li><b>Ценность продукта — в переосмыслении, а не в наблюдении.</b> Наблюдение уже commoditized открытым ядром. Платят за ответ «что из этого наше и как это сделать своим».</li>
+<li><b>IP-отчёт — самостоятельный товар.</b> Споры вокруг clean room в 2026 (Malus, chardet, GEMA v. OpenAI) создали спрос на доказуемую чистоту. Пятислойная оценка риска с бумажным следом продаётся за $49 отдельным артикулом.</li>
+<li><b>COGS ≈ 0 — структурное преимущество.</b> Движок детерминированный, LLM подключается ключом клиента или локальной моделью. Мы не можем разориться на бесплатных пользователях, в отличие от AI-обёрток из v2.</li>
+<li><b>Ниша пуста не потому, что её не заметили.</b> Enterprise-CI продаёт сейлз-аргументы за $30K+/год, SEO-платформы — трафик за $130/место. Поверхность продукта для инди не обслуживал никто, потому что до открытого движка наблюдения её было дорого анализировать.</li>
+<li><b>~346 агенто-дней — это 6.5–12 месяцев, а не «месяц работы».</b> Обязательное ядро — 227 ad (P0). Всё остальное переносится на следующий виток спирали без потери релиза.</li>
+<li><b>Первое действие — не код.</b> Отчёт-приманка, лендинг и 15 интервью за 2 недели и $0. Если четыре сигнала W0 не сошлись — меняем категорию, а не продукт.</li>
+</ol>
+</div>
+
+<div class="foot">
+Сводка проекта v3 · «Проба» (рабочее название) · данные встроены в страницу из <span class="f">data/waves_matrix.csv</span> и <span class="f">data/engine_tool_inventory.csv</span>.
+Материалы v1 (<span class="f">../top6_apps/</span>) и v2 (<span class="f">../solo6/</span>) сохранены как источник паттернов монетизации и рыночной фактуры.
+Проверка движка выполнена 4 ноября 2026 в рабочей среде проекта; юридические выводы — инженерная оценка, а не юридическая консультация.
+</div>
+
+</div>
+<script>
+const WAVES=[{"id": "1.1", "wave": 1, "track": "F", "name": "Оркестратор движка (адаптер L1)", "essence": "Вызов craft-anything CLI как внешнего процесса, контракт по JSON-схемам, ретраи, таймауты, версионный пиннинг", "effect": "Изолирует нас от ломающих изменений ядра (риск R2)", "agent_days": 6, "priority": "P0"}, {"id": "1.2", "wave": 1, "track": "F", "name": "Хранилище доказательств", "essence": "Контент-адресованные записи + sha256, импорт/экспорт бандлов с проверкой целостности, «неизвестное» как объект первого класса", "effect": "Основа H1: каждое утверждение проверяемо; отчёты нельзя подделать задним числом", "agent_days": 8, "priority": "P0"}, {"id": "1.3", "wave": 1, "track": "F", "name": "Онбординг цели", "essence": "URL сайта, публичный APK/IPA, локальная папка, HAR-запись, свой бинарник. Мастер из 4 шагов с явным подтверждением режима clean room", "effect": "Время до первого результата ≤15 мин", "agent_days": 5, "priority": "P0"}, {"id": "1.4", "wave": 1, "track": "F", "name": "Экстрактор фич", "essence": "Перевод графа приложения и «ожиданий» движка в нормализованные фичи с уровнем уверенности и источником", "effect": "Из «сырого» анализа получается список, который можно сравнивать", "agent_days": 12, "priority": "P0"}, {"id": "1.5", "wave": 1, "track": "F", "name": "Дифференциальный движок", "essence": "Сравнение двух версий одной цели: добавлено / удалено / изменено / перемещено; сводка изменений одним документом", "effect": "Крючок H2: «changelog конкурента», которого конкурент не публикует", "agent_days": 10, "priority": "P0"}, {"id": "1.6", "wave": 1, "track": "F", "name": "Матрица разрывов", "essence": "Таблица: фича × цели (есть/нет/частично) × распространённость × уверенность × оценка трудоёмкости × приоритет", "effect": "Крючок H1/H2 превращается в решение «что делать следующим»", "agent_days": 10, "priority": "P0"}, {"id": "1.7", "wave": 1, "track": "F", "name": "Генератор отчёта", "essence": "Самодостаточный HTML (наш бренд, наши шаблоны) + Markdown + CSV; приложение с реестром доказательств", "effect": "Артефакт, который можно показать команде, клиенту, инвестору", "agent_days": 8, "priority": "P0"}, {"id": "1.8", "wave": 1, "track": "F", "name": "IP-шлюз v1", "essence": "Для каждой фичи: уровень заимствования (идея / поведение / выражение / образ / обозначение), риск 0–3, обязательное поле «переосмысление»", "effect": "Крючок H3; блокирует попадание спорного в бэклог", "agent_days": 8, "priority": "P0"}, {"id": "1.9", "wave": 1, "track": "F", "name": "Модель проекта", "essence": "Папка проекта: цели, прогоны, отчёты, журнал решений, входящие вопросы. Полностью офлайн", "effect": "Повторяемость и аудит; база для командной работы в Волне 2", "agent_days": 6, "priority": "P0"}, {"id": "1.10", "wave": 1, "track": "F", "name": "Наш собственный CLI", "essence": "Все действия доступны из терминала и из MCP; человек может вообще не открывать UI", "effect": "Канал S3 (агентные экосистемы) и удобство для нашей ЦА", "agent_days": 6, "priority": "P1"}, {"id": "1.11", "wave": 1, "track": "F", "name": "Визуальная оболочка", "essence": "Приложение дизайн-системы (`05_Визуал.md`): матрица, дифф, отчёт, журнал", "effect": "Собственный trade dress с первого дня — защита от R3", "agent_days": 10, "priority": "P0"}, {"id": "1.12", "wave": 1, "track": "F", "name": "Таксономия v1", "essence": "Справочник фич для 3 категорий (продуктивность, привычки/трекеры, инструменты разработчика), иерархия, синонимы, правила нормализации", "effect": "Слой L2 — это и есть продукт; без него движок даёт шум", "agent_days": 8, "priority": "P0"}, {"id": "1.13", "wave": 1, "track": "F", "name": "Золотые фикстуры", "essence": "Записанные наборы целей и ожидаемых матриц; прогон в CI; проверка целостности доказательств", "effect": "Регрессии ловятся до релиза; доверие к цифрам", "agent_days": 4, "priority": "P0"}, {"id": "1.14", "wave": 1, "track": "F", "name": "Генератор оригинальности v1", "essence": "6 приёмов переосмысления (замена носителя, инверсия, композиция, редукция, перенос домена, смена субъекта) → 5 вариантов на фичу + дифференцирующий скоринг", "effect": "Превращает «у них есть X» в «у нас будет X′»", "agent_days": 10, "priority": "P1"}, {"id": "2.1", "wave": 2, "track": "F", "name": "Watch-режим", "essence": "Расписание повторных прогонов цели, дифф «с прошлого раза», уведомления только о значимом", "effect": "Единственная фича, за которую логично платить **ежемесячно**", "agent_days": 8, "priority": "P0"}, {"id": "2.2", "wave": 2, "track": "F", "name": "Отчёт о риске сходства", "essence": "Пятислойный разбор (идея / выражение / trade dress / trademark / patent) + шаблон переосмысления + цитируемые принципы", "effect": "Продаётся отдельно ($49); главный аргумент для студий с юристом", "agent_days": 6, "priority": "P0"}, {"id": "2.3", "wave": 2, "track": "F", "name": "Кросс-платформенные графы", "essence": "Публичные APK / IPA / HarmonyOS → граф приложения: манифест, разрешения, компоненты, возможности", "effect": "Мобильные категории становятся доступны без Deep-режима", "agent_days": 6, "priority": "P1"}, {"id": "2.4", "wave": 2, "track": "F", "name": "Корреляция с листингом стора", "essence": "Сопоставление того, что заявлено в скриншотах и тексте листинга, с фактической поверхностью продукта", "effect": "Находим «заявлено, но не работает» — сильнейший контент для S1", "agent_days": 6, "priority": "P1"}, {"id": "2.5", "wave": 2, "track": "F", "name": "Мультицель и свёртка категории", "essence": "Один проект → много целей; распространённость фичи по категории, медиана, выбросы", "effect": "Матрица разрывов становится статистикой, а не мнением", "agent_days": 8, "priority": "P0"}, {"id": "2.6", "wave": 2, "track": "F", "name": "Наш MCP-сервер наружу", "essence": "Публикуем матрицу разрывов и IP-шлюз как инструменты для чужих агентов", "effect": "Канал S3: дистрибуция через экосистему агентов", "agent_days": 6, "priority": "P1"}, {"id": "2.7", "wave": 2, "track": "F", "name": "Экспорт и локальный API", "essence": "CSV / JSON / Markdown, read-only HTTP на localhost, вебхук о значимом диффе", "effect": "Интеграция в чужие процессы → выше удержание", "agent_days": 5, "priority": "P1"}, {"id": "2.8", "wave": 2, "track": "F", "name": "White-label отчётов", "essence": "Логотип и цвета агентства в отчёте, свой домен для публичных страниц", "effect": "Сегмент «агентство» с чеком $99/мес", "agent_days": 5, "priority": "P2"}, {"id": "2.9", "wave": 2, "track": "F", "name": "Лицензии и платежи", "essence": "Офлайн-валидация ключа, merchant of record (Paddle/LemonSqueezy), возвраты, чеки", "effect": "Деньги без сервера и без бухгалтерии VAT/GST", "agent_days": 6, "priority": "P0"}, {"id": "2.10", "wave": 2, "track": "F", "name": "Пейволл в момент ценности", "essence": "Точка оплаты — после сгенерированного отчёта, в момент «вот ваши 7 разрывов», а не на входе", "effect": "Конверсия в 2–3 раза выше, чем на входе (паттерн Royal Match из v1)", "agent_days": 3, "priority": "P0"}, {"id": "2.11", "wave": 2, "track": "F", "name": "Онбординг «первый отчёт за 10 минут»", "essence": "Демо-цель в комплекте, один клик до отчёта, без чтения документации", "effect": "Trial → paid растёт; снижается нагрузка на поддержку", "agent_days": 4, "priority": "P0"}, {"id": "2.12", "wave": 2, "track": "F", "name": "Локализация", "essence": "UI и отчёты: EN, RU, ES, DE, JA. Переводы генерирует агент, человек вычитывает", "effect": "ASO/SEO-охват без затрат на маркетинг", "agent_days": 6, "priority": "P1"}, {"id": "2.13", "wave": 2, "track": "D", "name": "Таксономия ×12 категорий", "essence": "Расширение справочника, правила слияния и разделения фич, версионирование таксономии", "effect": "Сопоставимость отчётов между собой; база для бенчмарков Волны 3", "agent_days": 8, "priority": "P0"}, {"id": "2.14", "wave": 2, "track": "D", "name": "Точность сопоставления", "essence": "Метрики precision/recall на размеченной выборке, разбор ложных срабатываний, правила переосмысления имён", "effect": "Доверие к цифрам; снижает ручную проверку", "agent_days": 6, "priority": "P0"}, {"id": "2.15", "wave": 2, "track": "D", "name": "Производительность", "essence": "Кэш наблюдений, инкрементальный дифф, параллельные цели, бюджет времени на прогон", "effect": "Отчёт за 8 мин вместо 15; watch-режим не разоряет по времени", "agent_days": 6, "priority": "P1"}, {"id": "2.16", "wave": 2, "track": "D", "name": "Пирамида тестов", "essence": "Юнит на таксономию и сопоставление, контрактные на JSON движка, интеграционные на golden-целях, e2e на отчёт", "effect": "Риск R2 (ломающие изменения ядра) закрыт автоматически", "agent_days": 5, "priority": "P0"}, {"id": "2.17", "wave": 2, "track": "D", "name": "UX пустых и ошибочных состояний", "essence": "Нет браузера → понятная инструкция; цель недоступна → что делать; доказательств мало → честное «не знаем»", "effect": "Продукт не выглядит сломанным в первый же час", "agent_days": 4, "priority": "P0"}, {"id": "2.18", "wave": 2, "track": "D", "name": "Доступность и клавиатура", "essence": "Навигация без мыши, контраст, читаемый размер, экспорт в текст", "effect": "Аудитория разработчиков этого ожидает", "agent_days": 3, "priority": "P2"}, {"id": "2.19", "wave": 2, "track": "M", "name": "Публичная методология и стандарт доказательности", "essence": "Открытая страница «как мы наблюдаем и что считаем доказательством» + схема evidence-записи, которую может реализовать кто угодно", "effect": "Бренд = стандарт категории; SEO-актив; доверие вместо рекламы", "agent_days": 6, "priority": "P0"}, {"id": "3.1", "wave": 3, "track": "F", "name": "Библиотека бенчмарков", "essence": "Opt-in анонимизированные признаки (категория, распространённость фич, медианы) без кода, без скриншотов, без названий", "effect": "Настоящий ров: у нового пользователя ценность с первого дня", "agent_days": 12, "priority": "P0"}, {"id": "3.2", "wave": 3, "track": "F", "name": "Веб-дашборд бенчмарков", "essence": "Публичная страница «состояние категории»: тренды фич, скорость появления, концентрация", "effect": "SEO-магнит и витрина продукта", "agent_days": 8, "priority": "P1"}, {"id": "3.3", "wave": 3, "track": "F", "name": "Публичная база гэпов", "essence": "Каталог «в категории X не хватает Y» с доказательной ссылкой; каждая страница — SEO-лендинг", "effect": "Канал S1 масштабируется без нашей ручной работы", "agent_days": 8, "priority": "P1"}, {"id": "3.4", "wave": 3, "track": "F", "name": "Офлайн-режим на локальной модели", "essence": "Подключаем локальную LLM (через открытый OpenAI-совместимый эндпоинт) для переосмысления без облака", "effect": "Аргумент для студий с NDA и для параноиков (наша ЦА)", "agent_days": 6, "priority": "P1"}, {"id": "3.5", "wave": 3, "track": "F", "name": "Агентное исследование", "essence": "Агент по нашему заданию собирает публичные данные, прогоняет наблюдения, формирует черновик матрицы; человек утверждает", "effect": "Экономит 60–70% времени на прогон; «исследование как код»", "agent_days": 12, "priority": "P0"}, {"id": "3.6", "wave": 3, "track": "F", "name": "Портфельный мониторинг", "essence": "Много целей, один дашборд, алерты по правилам («если у любого из 5 конкурентов появится семейный тариф — скажи»)", "effect": "Командный тариф $29/мес становится оправданным", "agent_days": 10, "priority": "P0"}, {"id": "3.7", "wave": 3, "track": "F", "name": "Роадмап-адвайзер", "essence": "Ранжирование разрывов: эффект × трудоёмкость × риск × наше отличие → готовый бэклог с обоснованием", "effect": "Закрывает последнюю милю «и что мне с этим делать»", "agent_days": 8, "priority": "P0"}, {"id": "3.8", "wave": 3, "track": "F", "name": "Экспорт в инструменты разработки", "essence": "Issues в трекер, JSON для агентов, Markdown для спеки", "effect": "Продукт встраивается в рабочий процесс, а не живёт рядом", "agent_days": 6, "priority": "P1"}, {"id": "3.9", "wave": 3, "track": "D", "name": "Качество диффа", "essence": "Сопоставление переименованного и перемещённого, игнорирование шума сборки, стабильные идентификаторы фич между версиями", "effect": "Меньше ложных «изменений» → выше доверие к watch-режиму", "agent_days": 8, "priority": "P0"}, {"id": "3.10", "wave": 3, "track": "D", "name": "Уверенность как первоклассная метрика", "essence": "Калибровка: заявленная уверенность соответствует частоте подтверждений; отчёт о покрытии и границах метода", "effect": "Честность становится измеримой, а не декларируемой", "agent_days": 6, "priority": "P0"}, {"id": "3.11", "wave": 3, "track": "D", "name": "Надёжность и восстановление", "essence": "Атомарные записи, восстановление прерванного прогона, деградация при недоступности цели, бюджет времени", "effect": "Продукт для ежедневной работы, а не для демонстрации", "agent_days": 6, "priority": "P0"}, {"id": "3.12", "wave": 3, "track": "D", "name": "Производительность на больших категориях", "essence": "50+ целей в проекте, индексация, ленивая загрузка, отчёт без подвисаний", "effect": "Командный и агентский сегменты", "agent_days": 6, "priority": "P1"}, {"id": "3.13", "wave": 3, "track": "M", "name": "Открытая таксономия с вкладом сообщества", "essence": "Формат описания категории открыт; вклады принимаются через PR; авторство указывается", "effect": "Сетевой эффект: каждая новая категория делает продукт ценнее для всех", "agent_days": 8, "priority": "P1"}, {"id": "3.14", "wave": 3, "track": "M", "name": "Вклады в ядро", "essence": "Плановые PR в craft-anything: исправления, документация, недостающие проверки", "effect": "Видимость в экосистеме (канал S4) + влияние на roadmap ядра (снижает R4)", "agent_days": 10, "priority": "P2"}, {"id": "3.15", "wave": 3, "track": "M", "name": "Шаблоны due-diligence", "essence": "Готовые профили проверок для инвестора, для агентства, для студии перед релизом", "effect": "Высокий чек ($49–99) без дополнительной разработки", "agent_days": 5, "priority": "P1"}, {"id": "3.16", "wave": 3, "track": "M", "name": "Партнёрские шаблоны отчётов", "essence": "Совместные публичные отчёты с авторами-разработчиками (их аудитория ↔ наш метод)", "effect": "Дистрибуция без бюджета и без видео", "agent_days": 6, "priority": "P2"}, {"id": "3.17", "wave": 3, "track": "M", "name": "Управление открытым ядром", "essence": "Политика версионирования адаптера, контрактные тесты против нескольких версий ядра, план миграции", "effect": "Защита от R2/R4 на годы вперёд", "agent_days": 6, "priority": "P0"}];
+const CAL=[{"m": "1", "s": "S0 + проектирование волн", "k": "Отчёт-приманка, лендинг, 15 интервью, все 3 волны спроектированы", "t": "40 подписок, 15 цитат боли"}, {"m": "2", "s": "Волна 1 · каркас", "k": "Адаптер, проект, фикстуры, CI", "t": "CI зелёный, 2 цели в проекте"}, {"m": "3", "s": "Волна 1 · анализ", "k": "Экстрактор фич, таксономия v1, дифф-движок", "t": "Первый дифф двух версий"}, {"m": "4", "s": "Волна 1 · решение и релиз", "k": "Матрица, IP-шлюз, генератор оригинальности, отчёт, оболочка", "t": "Релиз 0.1 + 5 публичных отчётов"}, {"m": "5", "s": "Ретро + Волна 2 · время", "k": "Watch-режим, качество диффа", "t": "4 недели наблюдения без шума"}, {"m": "6", "s": "Волна 2 · точность", "k": "Таксономия ×12 категорий, метрики precision/recall", "t": "precision ≥0.85"}, {"m": "7", "s": "Волна 2 · юридическая ценность", "k": "Свёртка категории, отчёт о риске сходства, similarity-гейт в CI", "t": "Первый платный отчёт $49"}, {"m": "8", "s": "Волна 2 · деньги", "k": "Лицензии, платежи, пейволл в момент ценности, экспорт, MCP наружу", "t": "Первые 10 платежей, MRR ≥$300"}, {"m": "9", "s": "Волна 2 · запуск", "k": "Онбординг, методология, лендинг 2.0, Show HN, Product Hunt", "t": "1500 визитов за неделю запуска"}, {"m": "10", "s": "Волна 2 · охват + ретро", "k": "Локализация, кросс-платформенные графы, корреляция с листингом", "t": "MRR ≥$700, 3 языка"}, {"m": "11", "s": "Волна 3 · данные", "k": "Библиотека бенчмарков, уверенность как метрика", "t": "12 категорий в бенчмарке"}, {"m": "12", "s": "Волна 3 · публичная поверхность", "k": "Веб-дашборд бенчмарков, публичная база гэпов", "t": "MRR $1500–4000, 50+ страниц"}];
+const F={w:"all",t:"all",p:"all"};
+function render(){
+ const f=WAVES.filter(r=>(F.w==="all"||String(r.wave)===F.w)&&(F.t==="all"||r.track===F.t)&&(F.p==="all"||r.priority===F.p));
+ const ad=f.reduce((s,r)=>s+r.agent_days,0);
+ const p0=f.filter(r=>r.priority==="P0").length;
+ document.getElementById("st").innerHTML=`Показано <b style="color:var(--t)">${f.length}</b> из ${WAVES.length} пунктов · `+
+  `суммарно <b style="color:var(--t)">${ad}</b> агенто-дней · P0: ${p0}`;
+ const tg={F:"t-br",D:"t-in",M:"t-ok"};
+ const tn={F:"F · фича",D:"D · углубление",M:"M · ров"};
+ document.querySelector("#wt tbody").innerHTML=f.map(r=>{
+  const pr=r.priority==="P0"?"t-no":r.priority==="P1"?"t-mid":"t-mut";
+  return `<tr><td class="f">${r.id}</td><td class="ctr">${r.wave}</td>`+
+   `<td class="ctr"><span class="tag ${tg[r.track]}">${tn[r.track]}</span></td>`+
+   `<td><b>${r.name}</b></td><td class="mut">${r.essence}</td><td>${r.effect}</td>`+
+   `<td class="ctr f">${r.agent_days}</td><td class="ctr"><span class="tag ${pr}">${r.priority}</span></td></tr>`;}).join("");
+}
+document.querySelectorAll("#filters .chip").forEach(c=>{
+ c.onclick=()=>{
+  const k=c.dataset.k;
+  document.querySelectorAll(`#filters .chip[data-k="${k}"]`).forEach(x=>x.classList.remove("on"));
+  c.classList.add("on"); F[k]=c.dataset.v; render();
+ };});
+document.getElementById("cal").innerHTML=CAL.map(r=>
+ `<tr><td class="ctr f">${r.m}</td><td>${r.s}</td><td>${r.k}</td><td class="mut">${r.t}</td></tr>`).join("");
+render();
+</script>
+</body></html>

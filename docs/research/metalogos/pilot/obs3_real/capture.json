@@ -1,0 +1,4108 @@
+{
+  "a11y": {
+    "images_without_alt": 0,
+    "landmarks": {
+      "banner": 1,
+      "contentinfo": 1,
+      "main": 1,
+      "navigation": 2
+    },
+    "lang": "en",
+    "unnamed_controls": 0,
+    "unnamed_examples": []
+  },
+  "assets": {
+    "images": [
+      {
+        "h": 128,
+        "w": 128
+      },
+      {
+        "h": 101,
+        "w": 300
+      },
+      {
+        "h": 86,
+        "w": 300
+      },
+      {
+        "h": 640,
+        "w": 640
+      },
+      {
+        "h": 640,
+        "w": 640
+      },
+      {
+        "h": 562,
+        "w": 1000
+      },
+      {
+        "h": 84,
+        "w": 289
+      },
+      {
+        "h": 72,
+        "w": 65
+      },
+      {
+        "h": 84,
+        "w": 277
+      },
+      {
+        "h": 72,
+        "w": 612
+      },
+      {
+        "h": 55,
+        "w": 56
+      },
+      {
+        "h": 1402,
+        "w": 680
+      },
+      {
+        "h": 1402,
+        "w": 680
+      },
+      {
+        "h": 1402,
+        "w": 680
+      },
+      {
+        "h": 1402,
+        "w": 680
+      },
+      {
+        "h": 1402,
+        "w": 680
+      },
+      {
+        "h": 1402,
+        "w": 680
+      },
+      {
+        "h": 1402,
+        "w": 680
+      },
+      {
+        "h": 1402,
+        "w": 680
+      },
+      {
+        "h": 208,
+        "w": 370
+      },
+      {
+        "h": 208,
+        "w": 370
+      },
+      {
+        "h": 208,
+        "w": 370
+      },
+      {
+        "h": 101,
+        "w": 300
+      },
+      {
+        "h": 86,
+        "w": 300
+      },
+      {
+        "h": 640,
+        "w": 640
+      },
+      {
+        "h": 640,
+        "w": 640
+      },
+      {
+        "h": 128,
+        "w": 128
+      }
+    ]
+  },
+  "design": {
+    "backgrounds": [
+      {
+        "count": 55,
+        "value": "#3ed3f088"
+      },
+      {
+        "count": 44,
+        "value": "#3ed3f0dd"
+      },
+      {
+        "count": 41,
+        "value": "#ffffff0f"
+      },
+      {
+        "count": 36,
+        "value": "#111114"
+      },
+      {
+        "count": 30,
+        "value": "#3ed3f044"
+      },
+      {
+        "count": 24,
+        "value": "#57d29add"
+      },
+      {
+        "count": 20,
+        "value": "#57d29a88"
+      },
+      {
+        "count": 20,
+        "value": "#57d29a44"
+      },
+      {
+        "count": 8,
+        "value": "#ffffff1f"
+      },
+      {
+        "count": 8,
+        "value": "#3ed3f024"
+      },
+      {
+        "count": 4,
+        "value": "#ffffff0d"
+      },
+      {
+        "count": 4,
+        "value": "#f9706624"
+      },
+      {
+        "count": 4,
+        "value": "#4ade8024"
+      },
+      {
+        "count": 4,
+        "value": "#fbbf2424"
+      },
+      {
+        "count": 4,
+        "value": "#c084fc24"
+      },
+      {
+        "count": 3,
+        "value": "#3ad6f71f"
+      }
+    ],
+    "font_sizes": [
+      {
+        "count": 51,
+        "value": "13px"
+      },
+      {
+        "count": 34,
+        "value": "11px"
+      },
+      {
+        "count": 26,
+        "value": "10px"
+      },
+      {
+        "count": 25,
+        "value": "14px"
+      },
+      {
+        "count": 12,
+        "value": "13.5px"
+      },
+      {
+        "count": 8,
+        "value": "16.5px"
+      },
+      {
+        "count": 6,
+        "value": "12px"
+      },
+      {
+        "count": 6,
+        "value": "44px"
+      },
+      {
+        "count": 6,
+        "value": "15px"
+      },
+      {
+        "count": 4,
+        "value": "18px"
+      },
+      {
+        "count": 4,
+        "value": "14.5px"
+      },
+      {
+        "count": 3,
+        "value": "17px"
+      },
+      {
+        "count": 3,
+        "value": "10.5px"
+      },
+      {
+        "count": 3,
+        "value": "16px"
+      },
+      {
+        "count": 2,
+        "value": "19px"
+      },
+      {
+        "count": 2,
+        "value": "40px"
+      }
+    ],
+    "font_weights": [
+      {
+        "count": 113,
+        "value": "400"
+      },
+      {
+        "count": 40,
+        "value": "700"
+      },
+      {
+        "count": 26,
+        "value": "600"
+      },
+      {
+        "count": 16,
+        "value": "800"
+      },
+      {
+        "count": 3,
+        "value": "500"
+      }
+    ],
+    "fonts": [
+      {
+        "count": 121,
+        "value": "\"Instrument Sans\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+        "count": 45,
+        "value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+      },
+      {
+        "count": 32,
+        "value": "Nunito, \"Instrument Sans\", ui-sans-serif, system-ui, sans-serif"
+      }
+    ],
+    "max_widths": [
+      {
+        "count": 4,
+        "value": "520px"
+      },
+      {
+        "count": 4,
+        "value": "620px"
+      },
+      {
+        "count": 3,
+        "value": "1000px"
+      },
+      {
+        "count": 2,
+        "value": "900px"
+      },
+      {
+        "count": 1,
+        "value": "1200px"
+      },
+      {
+        "count": 1,
+        "value": "768px"
+      },
+      {
+        "count": 1,
+        "value": "800px"
+      },
+      {
+        "count": 1,
+        "value": "1020px"
+      }
+    ],
+    "radii": [
+      {
+        "count": 234,
+        "value": "3px"
+      },
+      {
+        "count": 29,
+        "value": "9999px"
+      },
+      {
+        "count": 24,
+        "value": "18px"
+      },
+      {
+        "count": 20,
+        "value": "16px"
+      },
+      {
+        "count": 9,
+        "value": "999px"
+      },
+      {
+        "count": 6,
+        "value": "8px"
+      },
+      {
+        "count": 1,
+        "value": "9px"
+      },
+      {
+        "count": 1,
+        "value": "10px"
+      },
+      {
+        "count": 1,
+        "value": "28%"
+      },
+      {
+        "count": 1,
+        "value": "6px"
+      }
+    ],
+    "shadows": [
+      {
+        "count": 1,
+        "value": "rgba(0, 0, 0, 0.45) 0px 16px 34px 0px"
+      },
+      {
+        "count": 1,
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(62, 211, 240, 0.1) 0px 0px 35px 0px"
+      }
+    ],
+    "spacing": [
+      {
+        "count": 96,
+        "value": "22px"
+      },
+      {
+        "count": 70,
+        "value": "10px"
+      },
+      {
+        "count": 58,
+        "value": "14px"
+      },
+      {
+        "count": 46,
+        "value": "20px"
+      },
+      {
+        "count": 34,
+        "value": "8px"
+      },
+      {
+        "count": 29,
+        "value": "12px"
+      },
+      {
+        "count": 23,
+        "value": "32px"
+      },
+      {
+        "count": 13,
+        "value": "16px"
+      },
+      {
+        "count": 12,
+        "value": "21.6875px"
+      },
+      {
+        "count": 11,
+        "value": "4px"
+      },
+      {
+        "count": 11,
+        "value": "40px"
+      },
+      {
+        "count": 8,
+        "value": "7px"
+      },
+      {
+        "count": 8,
+        "value": "24px"
+      },
+      {
+        "count": 8,
+        "value": "6px"
+      },
+      {
+        "count": 8,
+        "value": "43.375px"
+      },
+      {
+        "count": 6,
+        "value": "2px"
+      },
+      {
+        "count": 4,
+        "value": "48px"
+      },
+      {
+        "count": 3,
+        "value": "72px"
+      },
+      {
+        "count": 3,
+        "value": "18px"
+      },
+      {
+        "count": 2,
+        "value": "56px"
+      },
+      {
+        "count": 2,
+        "value": "44px"
+      },
+      {
+        "count": 2,
+        "value": "88px"
+      },
+      {
+        "count": 2,
+        "value": "110px"
+      },
+      {
+        "count": 1,
+        "value": "86px"
+      }
+    ],
+    "text_colors": [
+      {
+        "count": 55,
+        "value": "#73737c"
+      },
+      {
+        "count": 49,
+        "value": "#f2f2f4"
+      },
+      {
+        "count": 24,
+        "value": "#a0a0a8"
+      },
+      {
+        "count": 24,
+        "value": "#d6d6dc"
+      },
+      {
+        "count": 19,
+        "value": "#3ed3f0"
+      },
+      {
+        "count": 6,
+        "value": "#b6b6be"
+      },
+      {
+        "count": 4,
+        "value": "#f97066"
+      },
+      {
+        "count": 4,
+        "value": "#4ade80"
+      },
+      {
+        "count": 4,
+        "value": "#fbbf24"
+      },
+      {
+        "count": 4,
+        "value": "#c084fc"
+      },
+      {
+        "count": 2,
+        "value": "#ffffff"
+      },
+      {
+        "count": 1,
+        "value": "#82e2f5"
+      },
+      {
+        "count": 1,
+        "value": "#0a0a0b"
+      },
+      {
+        "count": 1,
+        "value": "#57d29a"
+      }
+    ]
+  },
+  "forms": [],
+  "headings": [
+    {
+      "level": 1,
+      "text": "Visual Habit Tracking, One Tile A Day"
+    },
+    {
+      "level": 2,
+      "text": "Simple Daily Habit Tracking."
+    },
+    {
+      "level": 3,
+      "text": "Name It, Colour It"
+    },
+    {
+      "level": 3,
+      "text": "Tap Once When You Do It"
+    },
+    {
+      "level": 3,
+      "text": "Watch The Year Fill In"
+    },
+    {
+      "level": 2,
+      "text": "Built For Daily Consistency."
+    },
+    {
+      "level": 3,
+      "text": "Home Screen Widgets"
+    },
+    {
+      "level": 3,
+      "text": "Views That Fit Your Routine"
+    },
+    {
+      "level": 3,
+      "text": "Every Habit, In Detail"
+    },
+    {
+      "level": 3,
+      "text": "Make It Yours"
+    },
+    {
+      "level": 3,
+      "text": "Stats That Keep You Honest"
+    },
+    {
+      "level": 3,
+      "text": "Goals At Your Pace"
+    },
+    {
+      "level": 3,
+      "text": "Share Your Streaks"
+    },
+    {
+      "level": 3,
+      "text": "Compare Every Habit At Once"
+    },
+    {
+      "level": 2,
+      "text": "Why People Stick With HabitKit."
+    },
+    {
+      "level": 2,
+      "text": "Guides And Advice."
+    },
+    {
+      "level": 3,
+      "text": "How To Start A Small Habit You Can Repeat"
+    },
+    {
+      "level": 3,
+      "text": "How Long Does It Take To Form A Habit?"
+    },
+    {
+      "level": 3,
+      "text": "What Happens When You Miss A Day Of A Habit?"
+    },
+    {
+      "level": 2,
+      "text": "Start Your Grid Today."
+    },
+    {
+      "level": 2,
+      "text": "PRODUCT"
+    },
+    {
+      "level": 2,
+      "text": "RESOURCES"
+    },
+    {
+      "level": 2,
+      "text": "TOOLS"
+    },
+    {
+      "level": 2,
+      "text": "LEGAL"
+    },
+    {
+      "level": 2,
+      "text": "ELSEWHERE"
+    }
+  ],
+  "lang": "en",
+  "layouts": [
+    {
+      "blocks": [
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              16,
+              16
+            ],
+            "w": 768,
+            "x": 329
+          },
+          "h": 78,
+          "pad": [
+            12,
+            32,
+            12,
+            32
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 1200,
+          "y": 3343
+        },
+        {
+          "gap": 4,
+          "h": 34,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 3,
+          "tag": "nav",
+          "w": 230,
+          "y": 3365
+        },
+        {
+          "column": {
+            "max_w": 900,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 900,
+            "x": 263
+          },
+          "h": 4586,
+          "heading": "Visual Habit Tracking, One Tile A Day",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 24,
+          "tag": "main",
+          "w": 1200,
+          "y": -8
+        },
+        {
+          "column": {
+            "max_w": 900,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 900,
+            "x": 263
+          },
+          "h": 595,
+          "heading": "Visual Habit Tracking, One Tile A Day",
+          "pad": [
+            86,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1200,
+          "y": -8
+        },
+        {
+          "gap": 16,
+          "h": 159,
+          "pad": [
+            48,
+            32,
+            48,
+            32
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 1200,
+          "y": 1149
+        },
+        {
+          "column": {
+            "max_w": 620,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 620,
+            "x": 403
+          },
+          "h": 549,
+          "heading": "Simple Daily Habit Tracking.",
+          "pad": [
+            72,
+            32,
+            16,
+            32
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 1200,
+          "y": 1308
+        },
+        {
+          "column": {
+            "max_w": 620,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 620,
+            "x": 403
+          },
+          "h": 997,
+          "heading": "Built For Daily Consistency.",
+          "pad": [
+            88,
+            32,
+            88,
+            32
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1200,
+          "y": 1856
+        },
+        {
+          "h": 521,
+          "heading": "Why People Stick With HabitKit.",
+          "pad": [
+            72,
+            0,
+            72,
+            0
+          ],
+          "per_row": 24,
+          "tag": "section",
+          "w": 1200,
+          "y": 2853
+        },
+        {
+          "column": {
+            "max_w": 620,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 620,
+            "x": 403
+          },
+          "h": 666,
+          "heading": "Guides And Advice.",
+          "pad": [
+            80,
+            32,
+            40,
+            32
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 1200,
+          "y": 3375
+        },
+        {
+          "background": "#111114",
+          "h": 331,
+          "heading": "How To Start A Small Habit You Can Repeat",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "article",
+          "w": 341,
+          "y": 3604
+        },
+        {
+          "background": "#111114",
+          "h": 331,
+          "heading": "How Long Does It Take To Form A Habit?",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "article",
+          "w": 341,
+          "y": 3604
+        },
+        {
+          "background": "#111114",
+          "h": 331,
+          "heading": "What Happens When You Miss A Day Of A Habit?",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "article",
+          "w": 341,
+          "y": 3604
+        },
+        {
+          "column": {
+            "max_w": 900,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 900,
+            "x": 263
+          },
+          "gap": 24,
+          "h": 537,
+          "heading": "Start Your Grid Today.",
+          "pad": [
+            110,
+            32,
+            110,
+            32
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1200,
+          "y": 4041
+        },
+        {
+          "column": {
+            "max_w": 240,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 240,
+            "x": 145
+          },
+          "gap": 40,
+          "h": 348,
+          "heading": "PRODUCT",
+          "pad": [
+            48,
+            32,
+            48,
+            32
+          ],
+          "per_row": 2,
+          "tag": "footer",
+          "w": 1200,
+          "y": 4578
+        }
+      ],
+      "page_h": 4926,
+      "page_w": 1425,
+      "type": {
+        "body": 18,
+        "h1": 74,
+        "h2": 44,
+        "h3": 18
+      },
+      "width": 1440
+    },
+    {
+      "blocks": [
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              16,
+              16
+            ],
+            "w": 350,
+            "x": 20
+          },
+          "h": 78,
+          "pad": [
+            12,
+            20,
+            12,
+            20
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 390,
+          "y": 1721
+        },
+        {
+          "column": {
+            "max_w": 900,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 390,
+            "x": 0
+          },
+          "h": 6743,
+          "heading": "Visual Habit Tracking, One Tile A Day",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 24,
+          "tag": "main",
+          "w": 390,
+          "y": -8
+        },
+        {
+          "column": {
+            "max_w": 900,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 390,
+            "x": 0
+          },
+          "h": 671,
+          "heading": "Visual Habit Tracking, One Tile A Day",
+          "pad": [
+            86,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 390,
+          "y": -8
+        },
+        {
+          "gap": 16,
+          "h": 258,
+          "pad": [
+            48,
+            20,
+            48,
+            20
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 390,
+          "y": 978
+        },
+        {
+          "column": {
+            "max_w": 620,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 350,
+            "x": 20
+          },
+          "h": 1004,
+          "heading": "Simple Daily Habit Tracking.",
+          "pad": [
+            72,
+            20,
+            16,
+            20
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 390,
+          "y": 1236
+        },
+        {
+          "column": {
+            "max_w": 620,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 350,
+            "x": 20
+          },
+          "h": 1938,
+          "heading": "Built For Daily Consistency.",
+          "pad": [
+            88,
+            20,
+            88,
+            20
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 390,
+          "y": 2240
+        },
+        {
+          "h": 594,
+          "heading": "Why People Stick With HabitKit.",
+          "pad": [
+            72,
+            0,
+            72,
+            0
+          ],
+          "per_row": 24,
+          "tag": "section",
+          "w": 390,
+          "y": 4178
+        },
+        {
+          "column": {
+            "max_w": 620,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 350,
+            "x": 20
+          },
+          "h": 1327,
+          "heading": "Guides And Advice.",
+          "pad": [
+            56,
+            20,
+            40,
+            20
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 390,
+          "y": 4773
+        },
+        {
+          "background": "#111114",
+          "h": 332,
+          "heading": "How To Start A Small Habit You Can Repeat",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "article",
+          "w": 350,
+          "y": 4965
+        },
+        {
+          "background": "#111114",
+          "h": 332,
+          "heading": "How Long Does It Take To Form A Habit?",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "article",
+          "w": 350,
+          "y": 5313
+        },
+        {
+          "background": "#111114",
+          "h": 332,
+          "heading": "What Happens When You Miss A Day Of A Habit?",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "article",
+          "w": 350,
+          "y": 5662
+        },
+        {
+          "column": {
+            "max_w": 900,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 390,
+            "x": 0
+          },
+          "gap": 24,
+          "h": 636,
+          "heading": "Start Your Grid Today.",
+          "pad": [
+            110,
+            20,
+            110,
+            20
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 390,
+          "y": 6100
+        },
+        {
+          "column": {
+            "max_w": 280,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 280,
+            "x": 20
+          },
+          "gap": 40,
+          "h": 839,
+          "heading": "PRODUCT",
+          "pad": [
+            48,
+            20,
+            48,
+            20
+          ],
+          "per_row": 2,
+          "tag": "footer",
+          "w": 390,
+          "y": 6735
+        }
+      ],
+      "page_h": 7575,
+      "page_w": 390,
+      "type": {
+        "body": 16,
+        "h1": 44,
+        "h2": 32,
+        "h3": 18
+      },
+      "width": 390
+    }
+  ],
+  "links": [
+    {
+      "href": "https://habitkit.app/",
+      "text": "HabitKit"
+    },
+    {
+      "href": "https://habitkit.app/",
+      "text": "Features"
+    },
+    {
+      "href": "https://habitkit.app/",
+      "text": "Reviews"
+    },
+    {
+      "href": "https://habitkit.app/help",
+      "text": "Guides"
+    },
+    {
+      "href": "https://habitkit.app/",
+      "text": "Get The App"
+    },
+    {
+      "href": "https://habitkit.app/",
+      "text": "Features"
+    },
+    {
+      "href": "https://habitkit.app/",
+      "text": "Reviews"
+    },
+    {
+      "href": "https://habitkit.app/help",
+      "text": "Guides"
+    },
+    {
+      "href": "https://apps.apple.com/app/apple-store/id6443918070",
+      "text": ""
+    },
+    {
+      "href": "https://play.google.com/store/apps/details",
+      "text": ""
+    },
+    {
+      "href": "https://apps.apple.com/app/apple-store/id6443918070",
+      "text": "Also on the App Store"
+    },
+    {
+      "href": "https://play.google.com/store/apps/details",
+      "text": "Also on Google Play"
+    },
+    {
+      "href": "https://habitkit.app/help/guides/start-smaller-than-feels-worthwhile",
+      "text": "How To Start A Small Habit You Can Repeat"
+    },
+    {
+      "href": "https://habitkit.app/help/guides/how-long-it-really-takes-to-form-a-habit",
+      "text": "How Long Does It Take To Form A Habit?"
+    },
+    {
+      "href": "https://habitkit.app/help/guides/what-one-missed-day-does-to-a-habit",
+      "text": "What Happens When You Miss A Day Of A Habit?"
+    },
+    {
+      "href": "https://habitkit.app/help/guides",
+      "text": "All Guides"
+    },
+    {
+      "href": "https://apps.apple.com/app/apple-store/id6443918070",
+      "text": ""
+    },
+    {
+      "href": "https://play.google.com/store/apps/details",
+      "text": ""
+    },
+    {
+      "href": "https://apps.apple.com/app/apple-store/id6443918070",
+      "text": "Also on the App Store"
+    },
+    {
+      "href": "https://play.google.com/store/apps/details",
+      "text": "Also on Google Play"
+    },
+    {
+      "href": "https://habitkit.app/",
+      "text": "HabitKit"
+    },
+    {
+      "href": "https://habitkit.app/",
+      "text": "Features"
+    },
+    {
+      "href": "https://habitkit.app/",
+      "text": "Reviews"
+    },
+    {
+      "href": "https://habitkit.app/",
+      "text": "Download"
+    },
+    {
+      "href": "https://habitkit.app/iphone-duo",
+      "text": "iPhone Duo"
+    },
+    {
+      "href": "https://habitkit.app/press",
+      "text": "Press Kit"
+    },
+    {
+      "href": "https://habitkit.app/help",
+      "text": "Help Center"
+    },
+    {
+      "href": "https://habitkit.app/help/guides",
+      "text": "Guides"
+    },
+    {
+      "href": "https://habitkit.app/help",
+      "text": "FAQ"
+    },
+    {
+      "href": "https://habitkit.app/changelog",
+      "text": "Changelog"
+    },
+    {
+      "href": "https://habitkit.app/support",
+      "text": "Support"
+    },
+    {
+      "href": "https://habitkit.app/about",
+      "text": "About"
+    },
+    {
+      "href": "https://habitkit.app/tools/printable-habit-tracker",
+      "text": "Printable Tracker"
+    },
+    {
+      "href": "https://habitkit.app/tools/habit-tracker",
+      "text": "Habit Tracker"
+    },
+    {
+      "href": "https://habitkit.app/tools/habit-tracker-spreadsheet",
+      "text": "Spreadsheet Template"
+    },
+    {
+      "href": "https://habitkit.app/tools/focus-timer",
+      "text": "Focus Timer"
+    },
+    {
+      "href": "https://habitkit.app/wrapped",
+      "text": "Wrapped 2026"
+    },
+    {
+      "href": "https://habitkit.app/privacy",
+      "text": "Privacy"
+    },
+    {
+      "href": "https://habitkit.app/terms",
+      "text": "Terms"
+    },
+    {
+      "href": "https://habitkit.app/imprint",
+      "text": "Imprint"
+    },
+    {
+      "href": "https://tryfocuskit.com/",
+      "text": "FocusKit"
+    },
+    {
+      "href": "https://roehl.dev/",
+      "text": "roehl.dev"
+    },
+    {
+      "href": "https://toolfinder.com/tools/habitkit",
+      "text": "Tool Finder"
+    },
+    {
+      "href": "https://habitkit.app/",
+      "text": "English"
+    },
+    {
+      "href": "https://habitkit.app/de",
+      "text": "Deutsch"
+    }
+  ],
+  "outline": [
+    {
+      "box": {
+        "h": 78,
+        "w": 1200,
+        "x": 113,
+        "y": 3454
+      },
+      "color": "#f2f2f4",
+      "depth": 4,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "header"
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 118,
+        "x": 346,
+        "y": 3477
+      },
+      "color": "#f2f2f4",
+      "depth": 6,
+      "font": "16px 400",
+      "href": "https://habitkit.app/",
+      "tag": "a",
+      "text": "HabitKit"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 346,
+        "y": 3477
+      },
+      "color": "#f2f2f4",
+      "depth": 7,
+      "font": "16px 400",
+      "src": "https://habitkit.app/images/habitkit-icon.png",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 230,
+        "x": 590,
+        "y": 3476
+      },
+      "color": "#f2f2f4",
+      "depth": 6,
+      "display": "flex",
+      "flex": "row",
+      "font": "13.5px 500",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 79,
+        "x": 590,
+        "y": 3476
+      },
+      "color": "#a0a0a8",
+      "depth": 7,
+      "font": "13.5px 500",
+      "href": "https://habitkit.app/",
+      "tag": "a",
+      "text": "Features"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 75,
+        "x": 673,
+        "y": 3476
+      },
+      "color": "#a0a0a8",
+      "depth": 7,
+      "font": "13.5px 500",
+      "href": "https://habitkit.app/",
+      "tag": "a",
+      "text": "Reviews"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 68,
+        "x": 752,
+        "y": 3476
+      },
+      "color": "#a0a0a8",
+      "depth": 7,
+      "font": "13.5px 500",
+      "href": "https://habitkit.app/help",
+      "tag": "a",
+      "text": "Guides"
+    },
+    {
+      "background": "#f2f2f4",
+      "box": {
+        "h": 36,
+        "w": 133,
+        "x": 946,
+        "y": 3475
+      },
+      "color": "#0a0a0b",
+      "depth": 7,
+      "font": "13.5px 600",
+      "href": "https://habitkit.app/",
+      "tag": "a",
+      "text": "Get The App"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 1049,
+        "y": 3486
+      },
+      "color": "#0a0a0b",
+      "depth": 8,
+      "font": "13.5px 600",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 4586,
+        "w": 1200,
+        "x": 113,
+        "y": -8
+      },
+      "color": "#f2f2f4",
+      "depth": 4,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "main"
+    },
+    {
+      "box": {
+        "h": 595,
+        "w": 1200,
+        "x": 113,
+        "y": -8
+      },
+      "color": "#f2f2f4",
+      "depth": 5,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 151,
+        "w": 800,
+        "x": 313,
+        "y": 156
+      },
+      "color": "#f2f2f4",
+      "depth": 7,
+      "font": "74px 800",
+      "tag": "h1",
+      "text": "Visual Habit Tracking, One Tile A Day"
+    },
+    {
+      "box": {
+        "h": 86,
+        "w": 520,
+        "x": 453,
+        "y": 331
+      },
+      "color": "#a0a0a8",
+      "depth": 7,
+      "font": "18px 400",
+      "tag": "p",
+      "text": "Turn daily habits into a GitHub-style tile grid. One tap logs the day, and a missed day never erases your progress. Free on iPhone and Android, offline, no account needed."
+    },
+    {
+      "box": {
+        "h": 66,
+        "w": 191,
+        "x": 428,
+        "y": 447
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "href": "https://apps.apple.com/app/apple-store/id6443918070",
+      "tag": "a"
+    },
+    {
+      "alt": "Download on the App Store",
+      "box": {
+        "h": 64,
+        "w": 189,
+        "x": 429,
+        "y": 448
+      },
+      "color": "#f2f2f4",
+      "depth": 10,
+      "font": "16px 400",
+      "src": "https://habitkit.app/images/badges/app-store.svg",
+      "tag": "img"
+    },
+    {
+      "background": "#ffffff0d",
+      "box": {
+        "h": 64,
+        "w": 64,
+        "x": 627,
+        "y": 448
+      },
+      "color": "#b6b6be",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 23,
+        "x": 647,
+        "y": 469
+      },
+      "color": "#b6b6be",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 66,
+        "w": 225,
+        "x": 701,
+        "y": 447
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "href": "https://play.google.com/store/apps/details",
+      "tag": "a"
+    },
+    {
+      "alt": "Get it on Google Play",
+      "box": {
+        "h": 64,
+        "w": 223,
+        "x": 702,
+        "y": 448
+      },
+      "color": "#f2f2f4",
+      "depth": 10,
+      "font": "16px 400",
+      "src": "https://habitkit.app/images/badges/google-play.svg",
+      "tag": "img"
+    },
+    {
+      "background": "#ffffff0d",
+      "box": {
+        "h": 64,
+        "w": 64,
+        "x": 933,
+        "y": 448
+      },
+      "color": "#b6b6be",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 23,
+        "x": 954,
+        "y": 469
+      },
+      "color": "#b6b6be",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "alt": "Three HabitKit screens fanned out on iPhones: the edit-habit view with its colour palette, the habit overview with colou",
+      "box": {
+        "h": 562,
+        "w": 1000,
+        "x": 213,
+        "y": 587
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "16px 400",
+      "src": "https://habitkit.app/images/app/phone-fan-1000.avif",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 159,
+        "w": 1200,
+        "x": 113,
+        "y": 1149
+      },
+      "color": "#f2f2f4",
+      "depth": 5,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "alt": "Sub Club",
+      "box": {
+        "h": 26,
+        "w": 89,
+        "x": 319,
+        "y": 1232
+      },
+      "color": "#f2f2f4",
+      "depth": 7,
+      "font": "16px 400",
+      "src": "https://habitkit.app/images/logos/subclub.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 24,
+        "w": 22,
+        "x": 464,
+        "y": 1233
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "16px 400",
+      "src": "https://habitkit.app/images/logos/the-studio.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "Indie Hackers",
+      "box": {
+        "h": 30,
+        "w": 99,
+        "x": 638,
+        "y": 1230
+      },
+      "color": "#f2f2f4",
+      "depth": 7,
+      "font": "16px 400",
+      "src": "https://habitkit.app/images/logos/indie-hackers.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "Launched",
+      "box": {
+        "h": 14,
+        "w": 119,
+        "x": 793,
+        "y": 1238
+      },
+      "color": "#f2f2f4",
+      "depth": 7,
+      "font": "16px 400",
+      "src": "https://habitkit.app/images/logos/launched.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 24,
+        "w": 24,
+        "x": 968,
+        "y": 1233
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "16px 400",
+      "src": "https://habitkit.app/images/logos/starter-story.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 549,
+        "w": 1200,
+        "x": 113,
+        "y": 1308
+      },
+      "color": "#f2f2f4",
+      "depth": 5,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 569,
+        "x": 428,
+        "y": 1380
+      },
+      "color": "#f2f2f4",
+      "depth": 7,
+      "font": "44px 800",
+      "tag": "h2",
+      "text": "Simple Daily Habit Tracking."
+    },
+    {
+      "box": {
+        "h": 72,
+        "w": 520,
+        "x": 453,
+        "y": 1441
+      },
+      "color": "#a0a0a8",
+      "depth": 7,
+      "font": "15px 400",
+      "tag": "p",
+      "text": "Morning runs, pages read, glasses of water, smoke-free days. Track daily check-offs, counts, measurements, or habits you are quitting. Setup takes ten seconds."
+    },
+    {
+      "box": {
+        "h": 192,
+        "w": 1000,
+        "x": 213,
+        "y": 1557
+      },
+      "color": "#f2f2f4",
+      "depth": 6,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "312px 312px 312px",
+      "tag": "ol"
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 312,
+        "x": 213,
+        "y": 1618
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "18px 700",
+      "tag": "h3",
+      "text": "Name It, Colour It"
+    },
+    {
+      "box": {
+        "h": 72,
+        "w": 312,
+        "x": 213,
+        "y": 1654
+      },
+      "color": "#a0a0a8",
+      "depth": 8,
+      "font": "14.5px 400",
+      "tag": "p",
+      "text": "Tap the plus button, type a name, and pick an icon and colour. Save. No onboarding quiz, no profile, and no account required."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 312,
+        "x": 557,
+        "y": 1618
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "18px 700",
+      "tag": "h3",
+      "text": "Tap Once When You Do It"
+    },
+    {
+      "box": {
+        "h": 96,
+        "w": 312,
+        "x": 557,
+        "y": 1654
+      },
+      "color": "#a0a0a8",
+      "depth": 8,
+      "font": "14.5px 400",
+      "tag": "p",
+      "text": "One tap on the card logs today, a second clears it. Forgot to log Tuesday? Open the habit and backfill it from the calendar. Your progress still counts."
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 312,
+        "x": 901,
+        "y": 1618
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "18px 700",
+      "tag": "h3",
+      "text": "Watch The Year Fill In"
+    },
+    {
+      "box": {
+        "h": 96,
+        "w": 312,
+        "x": 901,
+        "y": 1654
+      },
+      "color": "#a0a0a8",
+      "depth": 8,
+      "font": "14.5px 400",
+      "tag": "p",
+      "text": "One tile a day, one column a week, a year-long heatmap with today at the right-hand edge. Some mornings that grid is the only argument you need."
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 620,
+        "x": 403,
+        "y": 1789
+      },
+      "color": "#a0a0a8",
+      "depth": 6,
+      "font": "15px 400",
+      "tag": "p",
+      "text": "No account, no social feed, no ads. Reminders only fire if you ask for one, and a missed day is just an empty square. That is the whole punishment."
+    },
+    {
+      "box": {
+        "h": 997,
+        "w": 1200,
+        "x": 113,
+        "y": 1856
+      },
+      "color": "#f2f2f4",
+      "depth": 5,
+      "display": "block",
+      "font": "16px 400",
+      "id": "features",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 546,
+        "x": 439,
+        "y": 1944
+      },
+      "color": "#f2f2f4",
+      "depth": 7,
+      "font": "44px 800",
+      "tag": "h2",
+      "text": "Built For Daily Consistency."
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 520,
+        "x": 453,
+        "y": 2006
+      },
+      "color": "#a0a0a8",
+      "depth": 7,
+      "font": "15px 400",
+      "tag": "p",
+      "text": "Real iPhone and Android screens. Interactive widgets, flexible goals, dark mode, and deep stats, without the clutter."
+    },
+    {
+      "box": {
+        "h": 132,
+        "w": 283,
+        "x": 203,
+        "y": 2151
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Home Screen Widgets Interactive grids and streaks right on your home screen. Check off habits without opening the app."
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 241,
+        "x": 224,
+        "y": 2172
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16.5px 700",
+      "tag": "h3",
+      "text": "Home Screen Widgets"
+    },
+    {
+      "box": {
+        "h": 61,
+        "w": 241,
+        "x": 224,
+        "y": 2200
+      },
+      "color": "#a0a0a8",
+      "depth": 9,
+      "font": "13.5px 400",
+      "tag": "p",
+      "text": "Interactive grids and streaks right on your home screen. Check off habits without opening the app."
+    },
+    {
+      "background": "#111114",
+      "box": {
+        "h": 132,
+        "w": 283,
+        "x": 498,
+        "y": 2151
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Views That Fit Your Routine Switch between full tile cards, compact daily lists, or monthly overviews at a glance."
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 241,
+        "x": 519,
+        "y": 2172
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16.5px 700",
+      "tag": "h3",
+      "text": "Views That Fit Your Routine"
+    },
+    {
+      "box": {
+        "h": 61,
+        "w": 241,
+        "x": 519,
+        "y": 2200
+      },
+      "color": "#a0a0a8",
+      "depth": 9,
+      "font": "13.5px 400",
+      "tag": "p",
+      "text": "Switch between full tile cards, compact daily lists, or monthly overviews at a glance."
+    },
+    {
+      "background": "#111114",
+      "box": {
+        "h": 132,
+        "w": 283,
+        "x": 203,
+        "y": 2294
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Every Habit, In Detail A full year of tiles, current and best streaks, day notes, and an editable calendar."
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 241,
+        "x": 224,
+        "y": 2315
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16.5px 700",
+      "tag": "h3",
+      "text": "Every Habit, In Detail"
+    },
+    {
+      "box": {
+        "h": 61,
+        "w": 241,
+        "x": 224,
+        "y": 2344
+      },
+      "color": "#a0a0a8",
+      "depth": 9,
+      "font": "13.5px 400",
+      "tag": "p",
+      "text": "A full year of tiles, current and best streaks, day notes, and an editable calendar."
+    },
+    {
+      "background": "#111114",
+      "box": {
+        "h": 132,
+        "w": 283,
+        "x": 498,
+        "y": 2294
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Make It Yours Hundreds of icons, 30+ colours, and dark mode. Build good habits or quit bad ones."
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 241,
+        "x": 519,
+        "y": 2315
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16.5px 700",
+      "tag": "h3",
+      "text": "Make It Yours"
+    },
+    {
+      "box": {
+        "h": 61,
+        "w": 241,
+        "x": 519,
+        "y": 2344
+      },
+      "color": "#a0a0a8",
+      "depth": 9,
+      "font": "13.5px 400",
+      "tag": "p",
+      "text": "Hundreds of icons, 30+ colours, and dark mode. Build good habits or quit bad ones."
+    },
+    {
+      "background": "#111114",
+      "box": {
+        "h": 132,
+        "w": 283,
+        "x": 203,
+        "y": 2438
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Stats That Keep You Honest Completions, consistency rates, and streak records, charted month by month."
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 241,
+        "x": 224,
+        "y": 2459
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16.5px 700",
+      "tag": "h3",
+      "text": "Stats That Keep You Honest"
+    },
+    {
+      "box": {
+        "h": 61,
+        "w": 241,
+        "x": 224,
+        "y": 2487
+      },
+      "color": "#a0a0a8",
+      "depth": 9,
+      "font": "13.5px 400",
+      "tag": "p",
+      "text": "Completions, consistency rates, and streak records, charted month by month."
+    },
+    {
+      "background": "#111114",
+      "box": {
+        "h": 132,
+        "w": 283,
+        "x": 498,
+        "y": 2438
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Goals At Your Pace 3× a week or 20× a month. A missed day is fine if the week still adds up."
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 241,
+        "x": 519,
+        "y": 2469
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16.5px 700",
+      "tag": "h3",
+      "text": "Goals At Your Pace"
+    },
+    {
+      "box": {
+        "h": 41,
+        "w": 241,
+        "x": 519,
+        "y": 2497
+      },
+      "color": "#a0a0a8",
+      "depth": 9,
+      "font": "13.5px 400",
+      "tag": "p",
+      "text": "3× a week or 20× a month. A missed day is fine if the week still adds up."
+    },
+    {
+      "background": "#111114",
+      "box": {
+        "h": 132,
+        "w": 283,
+        "x": 203,
+        "y": 2581
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Share Your Streaks Turn any habit grid into a clean share card, themed and coloured your way."
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 241,
+        "x": 224,
+        "y": 2612
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16.5px 700",
+      "tag": "h3",
+      "text": "Share Your Streaks"
+    },
+    {
+      "box": {
+        "h": 41,
+        "w": 241,
+        "x": 224,
+        "y": 2641
+      },
+      "color": "#a0a0a8",
+      "depth": 9,
+      "font": "13.5px 400",
+      "tag": "p",
+      "text": "Turn any habit grid into a clean share card, themed and coloured your way."
+    },
+    {
+      "background": "#111114",
+      "box": {
+        "h": 132,
+        "w": 283,
+        "x": 498,
+        "y": 2581
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Compare Every Habit At Once See a dozen habits side by side in month view to spot patterns across your whole routine."
+    },
+    {
+      "box": {
+        "h": 25,
+        "w": 241,
+        "x": 519,
+        "y": 2602
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16.5px 700",
+      "tag": "h3",
+      "text": "Compare Every Habit At Once"
+    },
+    {
+      "box": {
+        "h": 61,
+        "w": 241,
+        "x": 519,
+        "y": 2631
+      },
+      "color": "#a0a0a8",
+      "depth": 9,
+      "font": "13.5px 400",
+      "tag": "p",
+      "text": "See a dozen habits side by side in month view to spot patterns across your whole routine."
+    },
+    {
+      "alt": "iPhone home screen with HabitKit widgets: a cyan Reading grid, an amber Coding habit and a compact multi-habit widget",
+      "box": {
+        "h": 639,
+        "w": 310,
+        "x": 867,
+        "y": 2098
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "src": "https://habitkit.app/images/app/slide-widgets.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 4,
+        "w": 264,
+        "x": 890,
+        "y": 2761
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "16px 400",
+      "role": "group",
+      "tag": "div"
+    },
+    {
+      "background": "#ffffff1f",
+      "box": {
+        "h": 4,
+        "w": 40,
+        "x": 890,
+        "y": 2761
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "background": "#ffffff1f",
+      "box": {
+        "h": 4,
+        "w": 26,
+        "x": 936,
+        "y": 2761
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "background": "#ffffff1f",
+      "box": {
+        "h": 4,
+        "w": 26,
+        "x": 968,
+        "y": 2761
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "background": "#ffffff1f",
+      "box": {
+        "h": 4,
+        "w": 26,
+        "x": 1000,
+        "y": 2761
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "background": "#ffffff1f",
+      "box": {
+        "h": 4,
+        "w": 26,
+        "x": 1032,
+        "y": 2761
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "background": "#ffffff1f",
+      "box": {
+        "h": 4,
+        "w": 26,
+        "x": 1064,
+        "y": 2761
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "background": "#ffffff1f",
+      "box": {
+        "h": 4,
+        "w": 26,
+        "x": 1096,
+        "y": 2761
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "background": "#ffffff1f",
+      "box": {
+        "h": 4,
+        "w": 26,
+        "x": 1128,
+        "y": 2761
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 521,
+        "w": 1200,
+        "x": 113,
+        "y": 2853
+      },
+      "color": "#f2f2f4",
+      "depth": 5,
+      "display": "block",
+      "font": "16px 400",
+      "id": "reviews",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 60,
+        "w": 606,
+        "x": 410,
+        "y": 2925
+      },
+      "color": "#f2f2f4",
+      "depth": 7,
+      "font": "40px 800",
+      "tag": "h2",
+      "text": "Why People Stick With HabitKit."
+    },
+    {
+      "box": {
+        "h": 13,
+        "w": 13,
+        "x": 454,
+        "y": 3015
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 13,
+        "w": 13,
+        "x": 722,
+        "y": 3015
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": -96,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 65,
+        "w": 294,
+        "x": -96,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“Didn’t know I needed a habit tracker with GitHub like heat map. Makes things so motivating to accomplish!”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 258,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 87,
+        "w": 294,
+        "x": 258,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“This is an excellent app! I love that it doesn’t require a login and works offline and I love that premium is just a one-time purchase, which is worth it!”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 612,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 108,
+        "w": 294,
+        "x": 612,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“Rather than trying for perfect weeks or months, and being tempted to begin again next week or next month when I slip up, I can focus instead on filling in the grid as completely as possible.”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 966,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 87,
+        "w": 294,
+        "x": 966,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“I use three iPhone pages with just HabitKit widgets on. One for morning, Afternoon and evening tasks. Only thing that works for me to stay consistent.”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 1320,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 65,
+        "w": 294,
+        "x": 1320,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“this app has made me become incredibly consistent with my daily and weekly habits. i can’t recommend it enough!”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 1674,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 87,
+        "w": 294,
+        "x": 1674,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“The UI is intuitive and the developer is extremely responsive through the feedback button. Overall this is a complete game changer and I can’t recommend it enough.”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 2028,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 87,
+        "w": 294,
+        "x": 2028,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“I love the tracker function that you can put in bullet journals, but haven’t been able to bullet journal for a while and still wanted the tracking. This app makes it so incredibly easy.”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 2382,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 65,
+        "w": 294,
+        "x": 2382,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“Very visual. I’ve tried multiple apps to motivate me to have alcohol-free days, this is the only one that’s worked.”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 2736,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 65,
+        "w": 294,
+        "x": 2736,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“It’s so effective to glance and see effort, that I’ve gotten a few friends into habit tracking by showing them what I’m up to.”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 3090,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 87,
+        "w": 294,
+        "x": 3090,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“Tracking habits and keeping streaks going has changed my life for the better, and HabitKit has been a huge part of that process. Cannot recommend enough!”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 3444,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 87,
+        "w": 294,
+        "x": 3444,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“This is the most intuitive and simple habit tracking app I have found. No nonsense, just straight habit building and keeping the streaks alive with great supporting features.”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 3798,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 108,
+        "w": 294,
+        "x": 3798,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“love this app! love how simple and straightforward it is. you have a habit, you want to track it, you click the ✔️ when you complete it, and you have a visual tracker of how well you’re doing. that’s"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 4152,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 65,
+        "w": 294,
+        "x": 4152,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“Didn’t know I needed a habit tracker with GitHub like heat map. Makes things so motivating to accomplish!”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 4506,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 87,
+        "w": 294,
+        "x": 4506,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“This is an excellent app! I love that it doesn’t require a login and works offline and I love that premium is just a one-time purchase, which is worth it!”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 4860,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 108,
+        "w": 294,
+        "x": 4860,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“Rather than trying for perfect weeks or months, and being tempted to begin again next week or next month when I slip up, I can focus instead on filling in the grid as completely as possible.”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 5214,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 87,
+        "w": 294,
+        "x": 5214,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“I use three iPhone pages with just HabitKit widgets on. One for morning, Afternoon and evening tasks. Only thing that works for me to stay consistent.”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 5568,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 65,
+        "w": 294,
+        "x": 5568,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“this app has made me become incredibly consistent with my daily and weekly habits. i can’t recommend it enough!”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 5922,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 87,
+        "w": 294,
+        "x": 5922,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“The UI is intuitive and the developer is extremely responsive through the feedback button. Overall this is a complete game changer and I can’t recommend it enough.”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 6276,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 87,
+        "w": 294,
+        "x": 6276,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“I love the tracker function that you can put in bullet journals, but haven’t been able to bullet journal for a while and still wanted the tracking. This app makes it so incredibly easy.”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 6630,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 65,
+        "w": 294,
+        "x": 6630,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“Very visual. I’ve tried multiple apps to motivate me to have alcohol-free days, this is the only one that’s worked.”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 6984,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 65,
+        "w": 294,
+        "x": 6984,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“It’s so effective to glance and see effort, that I’ve gotten a few friends into habit tracking by showing them what I’m up to.”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 7338,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 87,
+        "w": 294,
+        "x": 7338,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“Tracking habits and keeping streaks going has changed my life for the better, and HabitKit has been a huge part of that process. Cannot recommend enough!”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 7692,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 87,
+        "w": 294,
+        "x": 7692,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“This is the most intuitive and simple habit tracking app I have found. No nonsense, just straight habit building and keeping the streaks alive with great supporting features.”"
+    },
+    {
+      "box": {
+        "h": 12,
+        "w": 68,
+        "x": 8046,
+        "y": 3101
+      },
+      "color": "#ffb900",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 108,
+        "w": 294,
+        "x": 8046,
+        "y": 3127
+      },
+      "color": "#d6d6dc",
+      "depth": 9,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "“love this app! love how simple and straightforward it is. you have a habit, you want to track it, you click the ✔️ when you complete it, and you have a visual tracker of how well you’re doing. that’s"
+    },
+    {
+      "box": {
+        "h": 666,
+        "w": 1200,
+        "x": 113,
+        "y": 3375
+      },
+      "color": "#f2f2f4",
+      "depth": 5,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 389,
+        "x": 518,
+        "y": 3455
+      },
+      "color": "#f2f2f4",
+      "depth": 7,
+      "font": "44px 800",
+      "id": "landing-guides-and-advice",
+      "tag": "h2",
+      "text": "Guides And Advice."
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 520,
+        "x": 453,
+        "y": 3516
+      },
+      "color": "#a0a0a8",
+      "depth": 7,
+      "font": "15px 400",
+      "tag": "p",
+      "text": "Honest, research-backed guides on how habits actually stick, with every study cited."
+    },
+    {
+      "box": {
+        "h": 331,
+        "w": 1056,
+        "x": 185,
+        "y": 3604
+      },
+      "color": "#f2f2f4",
+      "depth": 6,
+      "display": "grid",
+      "font": "16px 400",
+      "grid": "341.328px 341.328px 341.344px",
+      "tag": "ul"
+    },
+    {
+      "background": "#111114",
+      "box": {
+        "h": 331,
+        "w": 341,
+        "x": 185,
+        "y": 3604
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "article"
+    },
+    {
+      "alt": "One small bright green tile in focus in front of large dark blurred blocks",
+      "box": {
+        "h": 150,
+        "w": 339,
+        "x": 186,
+        "y": 3605
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "src": "https://habitkit.app/blog-assets/title/640/start-smaller-than-feels-worthwhile.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 299,
+        "x": 206,
+        "y": 3773
+      },
+      "color": "#57d29a",
+      "depth": 10,
+      "font": "10.5px 400",
+      "tag": "p",
+      "text": "NO 16 · GUIDE"
+    },
+    {
+      "box": {
+        "h": 43,
+        "w": 299,
+        "x": 206,
+        "y": 3797
+      },
+      "color": "#f2f2f4",
+      "depth": 10,
+      "font": "16px 800",
+      "tag": "h3",
+      "text": "How To Start A Small Habit You Can Repeat"
+    },
+    {
+      "box": {
+        "h": 44,
+        "w": 279,
+        "x": 206,
+        "y": 3796
+      },
+      "color": "#f2f2f4",
+      "depth": 11,
+      "font": "16px 800",
+      "href": "https://habitkit.app/help/guides/start-smaller-than-feels-worthwhile",
+      "tag": "a",
+      "text": "How To Start A Small Habit You Can Repeat"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 299,
+        "x": 206,
+        "y": 3848
+      },
+      "color": "#a0a0a8",
+      "depth": 10,
+      "font": "13px 400",
+      "tag": "p",
+      "text": "7 min read · Aug 2026"
+    },
+    {
+      "background": "#111114",
+      "box": {
+        "h": 331,
+        "w": 341,
+        "x": 542,
+        "y": 3604
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "article"
+    },
+    {
+      "alt": "A long line of tiles fading into the distance, lit cyan only at the near end, with one upright tile where the light stop",
+      "box": {
+        "h": 150,
+        "w": 339,
+        "x": 543,
+        "y": 3605
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "src": "https://habitkit.app/blog-assets/title/640/how-long-it-really-takes-to-form-a-habit.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 299,
+        "x": 563,
+        "y": 3773
+      },
+      "color": "#3ed3f0",
+      "depth": 10,
+      "font": "10.5px 400",
+      "tag": "p",
+      "text": "NO 14 · HABIT SCIENCE"
+    },
+    {
+      "box": {
+        "h": 43,
+        "w": 299,
+        "x": 563,
+        "y": 3797
+      },
+      "color": "#f2f2f4",
+      "depth": 10,
+      "font": "16px 800",
+      "tag": "h3",
+      "text": "How Long Does It Take To Form A Habit?"
+    },
+    {
+      "box": {
+        "h": 44,
+        "w": 259,
+        "x": 563,
+        "y": 3796
+      },
+      "color": "#f2f2f4",
+      "depth": 11,
+      "font": "16px 800",
+      "href": "https://habitkit.app/help/guides/how-long-it-really-takes-to-form-a-habit",
+      "tag": "a",
+      "text": "How Long Does It Take To Form A Habit?"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 299,
+        "x": 563,
+        "y": 3848
+      },
+      "color": "#a0a0a8",
+      "depth": 10,
+      "font": "13px 400",
+      "tag": "p",
+      "text": "8 min read · Aug 2026"
+    },
+    {
+      "background": "#111114",
+      "box": {
+        "h": 331,
+        "w": 341,
+        "x": 899,
+        "y": 3604
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "article"
+    },
+    {
+      "alt": "A complete block of glowing cyan tiles with one dark empty slot near the middle",
+      "box": {
+        "h": 150,
+        "w": 339,
+        "x": 900,
+        "y": 3605
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "src": "https://habitkit.app/blog-assets/title/640/what-one-missed-day-does-to-a-habit.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 299,
+        "x": 920,
+        "y": 3773
+      },
+      "color": "#3ed3f0",
+      "depth": 10,
+      "font": "10.5px 400",
+      "tag": "p",
+      "text": "NO 18 · HABIT SCIENCE"
+    },
+    {
+      "box": {
+        "h": 43,
+        "w": 299,
+        "x": 920,
+        "y": 3797
+      },
+      "color": "#f2f2f4",
+      "depth": 10,
+      "font": "16px 800",
+      "tag": "h3",
+      "text": "What Happens When You Miss A Day Of A Habit?"
+    },
+    {
+      "box": {
+        "h": 44,
+        "w": 287,
+        "x": 920,
+        "y": 3796
+      },
+      "color": "#f2f2f4",
+      "depth": 11,
+      "font": "16px 800",
+      "href": "https://habitkit.app/help/guides/what-one-missed-day-does-to-a-habit",
+      "tag": "a",
+      "text": "What Happens When You Miss A Day Of A Habit?"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 299,
+        "x": 920,
+        "y": 3848
+      },
+      "color": "#a0a0a8",
+      "depth": 10,
+      "font": "13px 400",
+      "tag": "p",
+      "text": "8 min read · Aug 2026"
+    },
+    {
+      "box": {
+        "h": 38,
+        "w": 1136,
+        "x": 145,
+        "y": 3963
+      },
+      "color": "#a0a0a8",
+      "depth": 6,
+      "font": "14.5px 400",
+      "tag": "p",
+      "text": "All Guides"
+    },
+    {
+      "box": {
+        "h": 38,
+        "w": 88,
+        "x": 669,
+        "y": 3963
+      },
+      "color": "#3ed3f0",
+      "depth": 7,
+      "font": "14.5px 600",
+      "href": "https://habitkit.app/help/guides",
+      "tag": "a",
+      "text": "All Guides"
+    },
+    {
+      "box": {
+        "h": 13,
+        "w": 13,
+        "x": 743,
+        "y": 3976
+      },
+      "color": "#3ed3f0",
+      "depth": 8,
+      "font": "14.5px 600",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 537,
+        "w": 1200,
+        "x": 113,
+        "y": 4041
+      },
+      "color": "#f2f2f4",
+      "depth": 5,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "id": "download",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 59,
+        "w": 563,
+        "x": 431,
+        "y": 4151
+      },
+      "color": "#f2f2f4",
+      "depth": 6,
+      "font": "56px 800",
+      "tag": "h2",
+      "text": "Start Your Grid Today."
+    },
+    {
+      "box": {
+        "h": 51,
+        "w": 420,
+        "x": 503,
+        "y": 4234
+      },
+      "color": "#a0a0a8",
+      "depth": 6,
+      "font": "17px 400",
+      "tag": "p",
+      "text": "Download HabitKit and place your first tile. In a year, you'll be glad you did."
+    },
+    {
+      "box": {
+        "h": 66,
+        "w": 191,
+        "x": 428,
+        "y": 4313
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "16px 400",
+      "href": "https://apps.apple.com/app/apple-store/id6443918070",
+      "tag": "a"
+    },
+    {
+      "alt": "Download on the App Store",
+      "box": {
+        "h": 64,
+        "w": 189,
+        "x": 429,
+        "y": 4314
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "src": "https://habitkit.app/images/badges/app-store.svg",
+      "tag": "img"
+    },
+    {
+      "background": "#ffffff0d",
+      "box": {
+        "h": 64,
+        "w": 64,
+        "x": 627,
+        "y": 4314
+      },
+      "color": "#b6b6be",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 23,
+        "x": 647,
+        "y": 4334
+      },
+      "color": "#b6b6be",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 66,
+        "w": 225,
+        "x": 701,
+        "y": 4313
+      },
+      "color": "#f2f2f4",
+      "depth": 8,
+      "font": "16px 400",
+      "href": "https://play.google.com/store/apps/details",
+      "tag": "a"
+    },
+    {
+      "alt": "Get it on Google Play",
+      "box": {
+        "h": 64,
+        "w": 223,
+        "x": 702,
+        "y": 4314
+      },
+      "color": "#f2f2f4",
+      "depth": 9,
+      "font": "16px 400",
+      "src": "https://habitkit.app/images/badges/google-play.svg",
+      "tag": "img"
+    },
+    {
+      "background": "#ffffff0d",
+      "box": {
+        "h": 64,
+        "w": 64,
+        "x": 933,
+        "y": 4314
+      },
+      "color": "#b6b6be",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 23,
+        "w": 23,
+        "x": 954,
+        "y": 4334
+      },
+      "color": "#b6b6be",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 356,
+        "x": 534,
+        "y": 4403
+      },
+      "color": "#73737c",
+      "depth": 7,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "FREE TO DOWNLOAD · NO ACCOUNT · WORKS OFFLINE"
+    },
+    {
+      "box": {
+        "h": 39,
+        "w": 440,
+        "x": 493,
+        "y": 4429
+      },
+      "color": "#73737c",
+      "depth": 7,
+      "font": "13px 400",
+      "tag": "p",
+      "text": "Free for up to four habits. Optional Pro upgrade, monthly, yearly, or once for life."
+    },
+    {
+      "box": {
+        "h": 348,
+        "w": 1200,
+        "x": 113,
+        "y": 4578
+      },
+      "color": "#73737c",
+      "depth": 4,
+      "display": "flex",
+      "flex": "column",
+      "font": "13px 400",
+      "tag": "footer"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 240,
+        "x": 145,
+        "y": 4626
+      },
+      "color": "#73737c",
+      "depth": 7,
+      "font": "13px 400",
+      "href": "https://habitkit.app/",
+      "tag": "a",
+      "text": "HabitKit"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 24,
+        "w": 24,
+        "x": 145,
+        "y": 4626
+      },
+      "color": "#73737c",
+      "depth": 8,
+      "font": "13px 400",
+      "src": "https://habitkit.app/images/habitkit-icon.png",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 83,
+        "w": 240,
+        "x": 145,
+        "y": 4662
+      },
+      "color": "#73737c",
+      "depth": 7,
+      "font": "13px 400",
+      "tag": "p",
+      "text": "A visual, tile-based habit tracker for iPhone and Android. Built by an independent developer. Private, offline, and free to start."
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 126,
+        "x": 425,
+        "y": 4626
+      },
+      "color": "#b6b6be",
+      "depth": 8,
+      "font": "11px 400",
+      "tag": "h2",
+      "text": "PRODUCT"
+    },
+    {
+      "box": {
+        "h": 138,
+        "w": 126,
+        "x": 425,
+        "y": 4654
+      },
+      "color": "#73737c",
+      "depth": 8,
+      "display": "flex",
+      "flex": "column",
+      "font": "13px 400",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 52,
+        "x": 425,
+        "y": 4655
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/",
+      "tag": "a",
+      "text": "Features"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 48,
+        "x": 425,
+        "y": 4685
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/",
+      "tag": "a",
+      "text": "Reviews"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 60,
+        "x": 425,
+        "y": 4714
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/",
+      "tag": "a",
+      "text": "Download"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 70,
+        "x": 425,
+        "y": 4744
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/iphone-duo",
+      "tag": "a",
+      "text": "iPhone Duo"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 52,
+        "x": 425,
+        "y": 4773
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/press",
+      "tag": "a",
+      "text": "Press Kit"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 126,
+        "x": 607,
+        "y": 4626
+      },
+      "color": "#b6b6be",
+      "depth": 8,
+      "font": "11px 400",
+      "tag": "h2",
+      "text": "RESOURCES"
+    },
+    {
+      "box": {
+        "h": 167,
+        "w": 126,
+        "x": 607,
+        "y": 4654
+      },
+      "color": "#73737c",
+      "depth": 8,
+      "display": "flex",
+      "flex": "column",
+      "font": "13px 400",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 72,
+        "x": 607,
+        "y": 4655
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/help",
+      "tag": "a",
+      "text": "Help Center"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 42,
+        "x": 607,
+        "y": 4685
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/help/guides",
+      "tag": "a",
+      "text": "Guides"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 26,
+        "x": 607,
+        "y": 4714
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/help",
+      "tag": "a",
+      "text": "FAQ"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 66,
+        "x": 607,
+        "y": 4744
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/changelog",
+      "tag": "a",
+      "text": "Changelog"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 49,
+        "x": 607,
+        "y": 4773
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/support",
+      "tag": "a",
+      "text": "Support"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 37,
+        "x": 607,
+        "y": 4803
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/about",
+      "tag": "a",
+      "text": "About"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 126,
+        "x": 789,
+        "y": 4626
+      },
+      "color": "#b6b6be",
+      "depth": 8,
+      "font": "11px 400",
+      "tag": "h2",
+      "text": "TOOLS"
+    },
+    {
+      "box": {
+        "h": 157,
+        "w": 126,
+        "x": 789,
+        "y": 4654
+      },
+      "color": "#73737c",
+      "depth": 8,
+      "display": "flex",
+      "flex": "column",
+      "font": "13px 400",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 101,
+        "x": 789,
+        "y": 4655
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/tools/printable-habit-tracker",
+      "tag": "a",
+      "text": "Printable Tracker"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 79,
+        "x": 789,
+        "y": 4685
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/tools/habit-tracker",
+      "tag": "a",
+      "text": "Habit Tracker"
+    },
+    {
+      "box": {
+        "h": 36,
+        "w": 76,
+        "x": 789,
+        "y": 4714
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/tools/habit-tracker-spreadsheet",
+      "tag": "a",
+      "text": "Spreadsheet Template"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 74,
+        "x": 789,
+        "y": 4763
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/tools/focus-timer",
+      "tag": "a",
+      "text": "Focus Timer"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 90,
+        "x": 789,
+        "y": 4793
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/wrapped",
+      "tag": "a",
+      "text": "Wrapped 2026"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 126,
+        "x": 972,
+        "y": 4626
+      },
+      "color": "#b6b6be",
+      "depth": 8,
+      "font": "11px 400",
+      "tag": "h2",
+      "text": "LEGAL"
+    },
+    {
+      "box": {
+        "h": 79,
+        "w": 126,
+        "x": 972,
+        "y": 4654
+      },
+      "color": "#73737c",
+      "depth": 8,
+      "display": "flex",
+      "flex": "column",
+      "font": "13px 400",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 43,
+        "x": 972,
+        "y": 4655
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/privacy",
+      "tag": "a",
+      "text": "Privacy"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 37,
+        "x": 972,
+        "y": 4685
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/terms",
+      "tag": "a",
+      "text": "Terms"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 44,
+        "x": 972,
+        "y": 4714
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://habitkit.app/imprint",
+      "tag": "a",
+      "text": "Imprint"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 126,
+        "x": 1154,
+        "y": 4626
+      },
+      "color": "#b6b6be",
+      "depth": 8,
+      "font": "11px 400",
+      "tag": "h2",
+      "text": "ELSEWHERE"
+    },
+    {
+      "box": {
+        "h": 79,
+        "w": 126,
+        "x": 1154,
+        "y": 4654
+      },
+      "color": "#73737c",
+      "depth": 8,
+      "display": "flex",
+      "flex": "column",
+      "font": "13px 400",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 52,
+        "x": 1154,
+        "y": 4655
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://tryfocuskit.com/",
+      "tag": "a",
+      "text": "FocusKit"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 55,
+        "x": 1154,
+        "y": 4685
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://roehl.dev/",
+      "tag": "a",
+      "text": "roehl.dev"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 67,
+        "x": 1154,
+        "y": 4714
+      },
+      "color": "#73737c",
+      "depth": 10,
+      "font": "13px 400",
+      "href": "https://toolfinder.com/tools/habitkit",
+      "tag": "a",
+      "text": "Tool Finder"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 115,
+        "x": 1165,
+        "y": 4861
+      },
+      "color": "#73737c",
+      "depth": 6,
+      "display": "flex",
+      "flex": "row",
+      "font": "11px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 46,
+        "x": 1165,
+        "y": 4861
+      },
+      "color": "#b6b6be",
+      "depth": 7,
+      "font": "11px 400",
+      "href": "https://habitkit.app/",
+      "tag": "a",
+      "text": "English"
+    },
+    {
+      "box": {
+        "h": 17,
+        "w": 46,
+        "x": 1234,
+        "y": 4861
+      },
+      "color": "#73737c",
+      "depth": 7,
+      "font": "11px 400",
+      "href": "https://habitkit.app/de",
+      "tag": "a",
+      "text": "Deutsch"
+    }
+  ],
+  "page": {
+    "h": 4926,
+    "w": 1425
+  },
+  "text": "HabitKit Features Reviews Guides Get The App Visual Habit Tracking, One Tile A Day Turn daily habits into a GitHub-style tile grid. One tap logs the day, and a missed day never erases your progress. Free on iPhone and Android, offline, no account needed. USED BY 500,000+ PEOPLE AS FEATURED IN The Studio Starter Story Simple Daily Habit Tracking. Morning runs, pages read, glasses of water, smoke-free days. Track daily check-offs, counts, measurements, or habits you are quitting. Setup takes ten seconds. 1 Name It, Colour It Tap the plus button, type a name, and pick an icon and colour. Save. No onboarding quiz, no profile, and no account required. 2 Tap Once When You Do It One tap on the card logs today, a second clears it. Forgot to log Tuesday? Open the habit and backfill it from the calendar. Your progress still counts. 3 Watch The Year Fill In One tile a day, one column a week, a year-long heatmap with today at the right-hand edge. Some mornings that grid is the only argument you need. No account, no social feed, no ads. Reminders only fire if you ask for one, and a missed day is just an empty square. That is the whole punishment. Built For Daily Consistency. Real iPhone and Android screens. Interactive widgets, flexible goals, dark mode, and deep stats, without the clutter. Home Screen Widgets Interactive grids and streaks right on your home screen. Check off habits without opening the app. Views That Fit Your Routine Switch between full tile cards, compact daily lists, or monthly overviews at a glance. Every Habit, In Detail A full year of tiles, current and best streaks, day notes, and an editable calendar. Make It Yours Hundreds of icons, 30+ colours, and dark mode. Build good habits or quit bad ones. Stats That Keep You Honest Completions, consistency rates, and streak records, charted month by month. Goals At Your Pace 3× a week or 20× a month. A missed day is fine if the week still adds up. Share Your Streaks Turn any habit grid into a clean share card, themed and coloured your way. Compare Every Habit At Once See a dozen habits side by side in month view to spot patterns across your whole routine. Why People Stick With HabitKit. 4.8 APP STORE · 8,714 RATINGS 4.6 GOOGLE PLAY · 11,808 RATINGS “Didn’t know I needed a habit tracker with GitHub like heat map. Makes things so motivating to accomplish!” L Liam APP STORE “This is an excellent app! I love that it doesn’t require a login and works offline and I love that premium is just a one-time purchase, which is worth it!” E Eleanor GOOGLE PLAY “Rather than trying for perfect weeks or months, and being tempted to begin again next week or next month when I slip up, I can focus instead on filling in the grid as completely as possible.” SM Stephanie Malley GOOGLE PLAY “I use three iPhone pages with just HabitKit widgets on. One for morning, Afternoon and evening tasks. Only thing that works for me to stay consistent.” O Olliesang APP STORE “this app has made me become incredibly consistent with my daily and weekly habits. i can’t recommend it enough!” TD Tommy DeWitt APP STORE “The UI is intuitive and the developer is extremely responsive through the feedback button. Overall this is a complete game changer and I can’t recommend it enough.” NA NoahArram APP STORE “I love the tracker function that you can put in bullet journals, but haven’t been able to bullet journal for a while and still wanted the tracking. This app makes it so incredibly easy.” MH Maria Hendrickson GOOGLE PLAY “Very visual. I’ve tried multiple apps to motivate me to have alcohol-free days, this is the only one that’s worked.” T Tanmansfield APP STORE “It’s so effective to glance and see effort, that I’ve gotten a few friends into habit tracking by showing them what I’m up to.” SF Stephen Fox GOOGLE PLAY “Tracking habits and keeping streaks going has changed my life for the better, and HabitKit has been a huge part of that process. Cannot recommend enough!” HJ HeyFutureJesse APP STORE “This is the most intuitive and simple habit tracking app I have found. No nonsense, just straight habit building and keeping the streaks alive with great supporting features.” DD Dominic Doxen GOOGLE PLAY “love this app! love how simple and straightforward it is. you have a habit, you want to track it, you click the ✔️ when you complete it, and you have a visual tracker of how well you’re doing. that’s it.” TH Tetra Hedric GOOGLE PLAY “Didn’t know I needed a habit tracker with GitHub like heat map. Makes things so motivating to accomplish!” L Liam APP STORE “This is an excellent app! I love that it doesn’t require a login and works offline and I love that premium is just a one-time purchase, which is worth it!” E Eleanor GOOGLE PLAY “Rather than trying for perfect weeks or months, and being tempted to begin again next week or next month when I slip up, I can focus instead on filling in the grid as completely as possible.” SM Stephanie Malley GOOGLE PLAY “I use three iPhone pages with just HabitKit widgets on. One for morning, Afternoon and evening tasks. Only thing that works for me to stay consistent.” O Olliesang APP STORE “this app has made me become incredibly consistent with my daily and weekly habits. i can’t recommend it enough!” TD Tommy DeWitt APP STORE “The UI is intuitive and the developer is extremely responsive through the feedback button. Overall this is a complete game changer and I can’t recommend it enough.” NA NoahArram APP STORE “I love the tracker function that you can put in bullet journals, but haven’t been able to bullet journal for a while and still wanted the tracking. This app makes it so incredibly easy.” MH Maria Hendrickson GOOGLE PLAY “Very visual. I’ve tried multiple apps to motivate me to have alcohol-free days, this is the only one that’s worked.” T Tanmansfield APP STORE “It’s so effective to glance and see effort, that I’ve gotten a few friends into habit tracking by showing them what I’m up to.” SF Stephen Fox GOOGLE PLAY “Tracking habits and keeping streaks going has changed my life for the better, and HabitKit has been a huge part of that process. Cannot recommend enough!” HJ HeyFutureJesse APP STORE “This is the most intuitive and simple habit tracking app I have found. No nonsense, just straight habit building and keeping the streaks alive with great supporting features.” DD Dominic Doxen GOOGLE PLAY “love this app! love how simple and straightforward it is. you have a habit, you want to track it, you click the ✔️ when you complete it, and you have a visual tracker of how well you’re doing. that’s it.” TH Tetra Hedric GOOGLE PLAY Guides And Advice. Honest, research-backed guides on how habits actually stick, with every study cited. NO 16 · GUIDE How To Start A Small Habit You Can Repeat 7 min read · Aug 2026 NO 14 · HABIT SCIENCE How Long Does It Take To Form A Habit? 8 min read · Aug 2026 NO 18 · HABIT SCIENCE What Happens When You Miss A Day Of A Habit? 8 min read · Aug 2026 All Guides Start Your Grid Today. Download HabitKit and place your first tile. In a year, you'll be glad you did. FREE TO DOWNLOAD · NO ACCOUNT · WORKS OFFLINE Free for up to four habits. Optional Pro upgrade, monthly, yearly, or once for life. HabitKit A visual, tile-based habit tracker for iPhone and Android. Built by an independent developer. Private, offline, and free to start. PRODUCT Features Reviews Download iPhone Duo Press Kit RESOURCES Help Center Guides FAQ Changelog Support About TOOLS Printable Tracker Habit Tracker Spreadsheet Template Focus Timer Wrapped 2026 LEGAL Privacy Terms Imprint ELSEWHERE FocusKit roehl.dev Tool Finder © 2026 HABITKIT English · Deutsch",
+  "title": "HabitKit · Free Habit Tracker App For iPhone And Android",
+  "url": "https://habitkit.app/",
+  "viewport": {
+    "h": 900,
+    "w": 1440
+  }
+}

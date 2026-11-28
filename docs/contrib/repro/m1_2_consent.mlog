@@ -1,0 +1,10 @@
+entity personal: String<private> = "client@example.com"
+pattern P(d: String) -> String {
+  let n0 = ledger_count()
+  let g = consent_grant(personal, "report-export")
+  let n1 = ledger_count()
+  let k = ledger_rotate()
+  let n2 = ledger_count()
+  return "consent_grant: " + to_string(n0) + " → " + to_string(n1) + " | ledger_rotate: " + to_string(n1) + " → " + to_string(n2)
+}
+flow Main { input: String = "" -> P -> output }

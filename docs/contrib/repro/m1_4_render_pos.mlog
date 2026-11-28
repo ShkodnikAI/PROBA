@@ -1,0 +1,3 @@
+template T(a: String, b: String) -> Html { <p>{{ a }} / {{ b }}</p> }
+pattern P(d: String) -> String { return to_string(render("T", "one", "two")) }
+flow Main { input: String = "" -> P -> output }

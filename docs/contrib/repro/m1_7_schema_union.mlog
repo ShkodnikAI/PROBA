@@ -1,0 +1,13 @@
+pattern U(d: String) -> String {
+  let v = "{\"result\":{\"active_target\":null}}"
+  let su = "{\"type\":\"object\",\"properties\":{\"result\":{\"type\":\"object\",\"properties\":{\"active_target\":{\"type\":[\"null\",\"string\"]}},\"required\":[\"active_target\"]}},\"required\":[\"result\"]}"
+  let r2 = json_validate(su, v)
+  return "union: valid=" + to_string(json_get(r2,"valid"))
+}
+pattern T(d: String) -> String {
+  let v = "{\"a\":null,\"b\":3,\"c\":\"x\",\"d\":[],\"e\":{},\"f\":true}"
+  let sa = "{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"null\"}},\"required\":[\"a\"]}"
+  let r1 = json_validate(sa, v, false)
+  return "null-type: valid=" + to_string(json_get(r1,"valid")) + " errors=" + to_string(json_get(r1,"errors"))
+}
+flow Main { input: String = "" -> U -> T -> output }

@@ -1,0 +1,234 @@
+{
+  "a11y": {
+    "images_without_alt": 0,
+    "landmarks": {},
+    "lang": "en",
+    "unnamed_controls": 0,
+    "unnamed_examples": []
+  },
+  "assets": {
+    "images": []
+  },
+  "design": {
+    "backgrounds": [
+      {
+        "count": 1,
+        "value": "#eeeeee"
+      }
+    ],
+    "font_sizes": [
+      {
+        "count": 5,
+        "value": "14px"
+      },
+      {
+        "count": 2,
+        "value": "16px"
+      }
+    ],
+    "font_weights": [
+      {
+        "count": 7,
+        "value": "400"
+      }
+    ],
+    "fonts": [
+      {
+        "count": 7,
+        "value": "system-ui, sans-serif"
+      }
+    ],
+    "max_widths": [
+      {
+        "count": 1,
+        "value": "416px"
+      }
+    ],
+    "radii": [],
+    "shadows": [],
+    "spacing": [
+      {
+        "count": 10,
+        "value": "14px"
+      },
+      {
+        "count": 3,
+        "value": "32px"
+      },
+      {
+        "count": 2,
+        "value": "16px"
+      },
+      {
+        "count": 1,
+        "value": "225px"
+      },
+      {
+        "count": 1,
+        "value": "-44px"
+      }
+    ],
+    "text_colors": [
+      {
+        "count": 6,
+        "value": "#000000"
+      },
+      {
+        "count": 1,
+        "value": "#0000ee"
+      }
+    ]
+  },
+  "forms": [],
+  "headings": [],
+  "lang": "en",
+  "layouts": [
+    {
+      "blocks": [],
+      "page_h": 900,
+      "page_w": 1440,
+      "type": {
+        "body": 16,
+        "h1": 0,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 1440
+    },
+    {
+      "blocks": [],
+      "page_h": 935,
+      "page_w": 390,
+      "type": {
+        "body": 16,
+        "h1": 0,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 390
+    }
+  ],
+  "links": [
+    {
+      "href": "https://iana.org/help/example-domains",
+      "text": "Learn more"
+    }
+  ],
+  "outline": [
+    {
+      "box": {
+        "h": 44,
+        "w": 44,
+        "x": 698,
+        "y": 181
+      },
+      "color": "#000000",
+      "depth": 2,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 77,
+        "w": 416,
+        "x": 512,
+        "y": 241
+      },
+      "color": "#000000",
+      "depth": 2,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes."
+    },
+    {
+      "box": {
+        "h": 67,
+        "w": 416,
+        "x": 512,
+        "y": 334
+      },
+      "color": "#000000",
+      "depth": 2,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة."
+    },
+    {
+      "box": {
+        "h": 45,
+        "w": 416,
+        "x": 512,
+        "y": 415
+      },
+      "color": "#000000",
+      "depth": 2,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。"
+    },
+    {
+      "box": {
+        "h": 90,
+        "w": 416,
+        "x": 512,
+        "y": 474
+      },
+      "color": "#000000",
+      "depth": 2,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter."
+    },
+    {
+      "box": {
+        "h": 112,
+        "w": 416,
+        "x": 512,
+        "y": 577
+      },
+      "color": "#000000",
+      "depth": 2,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и монито"
+    },
+    {
+      "box": {
+        "h": 67,
+        "w": 416,
+        "x": 512,
+        "y": 703
+      },
+      "color": "#000000",
+      "depth": 2,
+      "font": "14px 400",
+      "tag": "p",
+      "text": "Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos."
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 79,
+        "x": 680,
+        "y": 786
+      },
+      "color": "#0000ee",
+      "depth": 2,
+      "font": "16px 400",
+      "href": "https://iana.org/help/example-domains",
+      "tag": "a",
+      "text": "Learn more"
+    }
+  ],
+  "page": {
+    "h": 900,
+    "w": 1440
+  },
+  "text": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة. 该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。 L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter. Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга. Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos. Learn more",
+  "title": "Example Domain",
+  "url": "https://example.com/",
+  "viewport": {
+    "h": 900,
+    "w": 1440
+  }
+}

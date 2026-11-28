@@ -1,0 +1,23 @@
+// Политика шлюза «Пробы» перед движком craft-anything.
+// Всё, что возвращает движок, — недоверенные внешние данные.
+mcp_policy {
+  tool "ca.core_evidence_show"    source "public, untrusted";
+  tool "ca.core_archive_show"     source "public, untrusted";
+  tool "ca.web_page_show"         source "public, untrusted";
+  tool "ca.app_changes_summarize" source "public, untrusted";
+  tool "ca.rebuild_start"         sink "private, trusted";
+}
+
+// Грант владельца: одноразовый, с TTL, выдаётся только человеком.
+tool owner_unlock {
+  unlock(scope: String) -> String {
+    return grant_issue(scope, 60.0, "once")
+  }
+}
+
+// Выгрузка подписанного журнала для внешней проверки.
+tool ledger_dump {
+  dump(path: String) -> String {
+    return ledger_export(path)
+  }
+}

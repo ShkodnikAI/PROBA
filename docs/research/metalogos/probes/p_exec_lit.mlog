@@ -1,0 +1,5 @@
+pattern Probe(dummy: String) -> String {
+  let out = exec("echo craft-anything-cli 0.3.0")
+  return out
+}
+flow Main { input: String = "x" -> Probe -> output }

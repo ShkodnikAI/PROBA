@@ -1,0 +1,9 @@
+pattern I(d: String) -> String {
+  let _ = consent_grant("x", "pilot")
+  let s = ledger_snapshot()
+  let p1 = ledger_export("out/ledger.jsonl")
+  let p2 = ledger_export_intoto("out/statement.json")
+  let v = ledger_verify("out/ledger.jsonl")
+  return "export=" + to_string(p1) + " intoto=" + to_string(p2) + " ok=" + to_string(json_get(v,"ok")) + " records=" + to_string(json_get(v,"records")) + " keys=" + to_string(json_get(v,"distinct_keys")) + " anchored=" + to_string(json_get(v,"anchored_start"))
+}
+flow Main { input: String = "" -> I -> output }

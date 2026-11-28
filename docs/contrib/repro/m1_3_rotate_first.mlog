@@ -1,0 +1,11 @@
+pattern K(d: String) -> String {
+  let k1 = ledger_rotate()
+  let n1 = ledger_count()
+  let h1 = ledger_head()
+  let s = ledger_snapshot()
+  let n2 = ledger_count()
+  let p = ledger_export("out/chain.jsonl")
+  let v = ledger_verify("out/chain.jsonl")
+  return "after_rotate=" + to_string(n1) + " head=" + substring(to_string(h1),0,12) + " newkey=" + substring(to_string(k1),0,12) + " after_snapshot=" + to_string(n2) + " verify_ok=" + to_string(json_get(v,"ok")) + " records=" + to_string(json_get(v,"records")) + " keys=" + to_string(json_get(v,"distinct_keys")) + " anchored=" + to_string(json_get(v,"anchored_start")) + " err=" + to_string(json_get(v,"error_reason",""))
+}
+flow Main { input: String = "" -> K -> output }

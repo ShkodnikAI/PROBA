@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Проба — образец шапки отчёта (направление B)</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  /* токены встроены для самодостаточности образца; в продукте — tokens.css */
+  :root{--bg:#0d1013;--panel:#12161a;--ink:#e8ecef;--ink-2:#9aa5ae;--ink-3:#5f6b75;
+        --line:#23282d;--line-2:#2b3238;--accent:#f0a32e;--ok:#3fbf7f;--ok-bg:#10241a;
+        --bad:#ff6b61;--bad-bg:#2a1512;--warn:#e5c07b;--warn-bg:#241d10;
+        --font-mono:ui-monospace,Menlo,Consolas,monospace;--r:3px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--font-mono);padding:32px}
+  .report{max-width:860px;margin:0 auto;border:1px solid var(--line);background:var(--panel)}
+  .head{display:flex;gap:16px;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line-2)}
+  .head .mark{width:44px;height:44px;flex:none}
+  .head h1{margin:0;font-size:18px;letter-spacing:.08em}
+  .head .sub{color:var(--ink-2);font-size:12.5px;margin-top:2px}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line-2)}
+  .meta div{padding:10px 16px;border-right:1px solid var(--line)}
+  .meta div:last-child{border-right:0}
+  .meta .k{color:var(--ink-3);font-size:11px;letter-spacing:.06em;text-transform:lowercase}
+  .meta .v{margin-top:2px;font-size:12.5px;word-break:break-all}
+  table{border-collapse:collapse;width:100%}
+  th{text-align:left;font-weight:400;color:var(--ink-3);font-size:11px;letter-spacing:.08em;
+     text-transform:lowercase;border-bottom:1px solid var(--line-2);padding:8px 16px}
+  td{border-bottom:1px solid var(--line);padding:8px 16px;font-size:12.5px;vertical-align:top}
+  .badge{font-size:11px;font-weight:600;border:1px solid var(--line-2);border-radius:var(--r);
+         padding:2px 6px;white-space:nowrap}
+  .observed{color:var(--ok);border-color:var(--ok);background:var(--ok-bg)}
+  .measured{color:var(--warn);border-color:var(--warn);background:var(--warn-bg)}
+  .blocked {color:var(--bad);border-color:var(--bad);background:var(--bad-bg)}
+  .sig{padding:16px 24px;border-top:1px solid var(--line-2);display:flex;gap:16px;align-items:flex-start}
+  .sig .seal{width:56px;height:56px;flex:none}
+  .sig .k{color:var(--ink-3);font-size:11px}
+  .sig .v{font-size:12.5px;word-break:break-all}
+  .sig code{background:#0d1013;border:1px solid var(--line);border-radius:var(--r);padding:2px 6px;font-size:12px}
+</style>
+</head>
+<body>
+<article class="report">
+  <!-- ══ ШАПКА ОТЧЁТА ══ -->
+  <header class="head">
+    <svg class="mark" viewBox="0 0 64 64" aria-label="Проба">
+      <path d="M18 6 H32 M18 6 V58 M18 58 H32" fill="none" stroke="#9aa5ae" stroke-width="4"/>
+      <path d="M26 16 H36 M26 25 H34 M26 43 H34 M26 52 H36" stroke="#9aa5ae" stroke-width="3"/>
+      <path d="M26 34 H44" stroke="#f0a32e" stroke-width="4"/>
+      <rect x="48" y="29" width="9" height="10" rx="1.5" fill="#f0a32e"/>
+    </svg>
+    <div>
+      <h1>ПРОБА <span style="color:var(--ink-2);font-weight:400;font-size:13px;letter-spacing:.2em">· PROBA</span></h1>
+      <div class="sub">Отчёт о публичной поверхности · Каждая фича — с доказательством.</div>
+    </div>
+  </header>
+  <div class="meta">
+    <div><div class="k">цель</div><div class="v">habitkit.app</div></div>
+    <div><div class="k">режим</div><div class="v">clean-room · вариант A</div></div>
+    <div><div class="k">движок / версия</div><div class="v">craft-anything 0.3.0</div></div>
+    <div><div class="k">якорь журнала</div><div class="v">74 записи · hash #…41af9c</div></div>
+  </div>
+
+  <!-- ══ ФРАГМЕНТ ТАБЛИЦЫ ══ -->
+  <table>
+    <tr><th>фича</th><th>уверенность</th><th>доказательство</th></tr>
+    <tr><td>темы оформления (12 шт.)</td><td><span class="badge observed">observed</span></td>
+        <td>obs3_real/capture.json → headings[4..16]</td></tr>
+    <tr><td>виджет 4×2 для iOS</td><td><span class="badge measured">measured</span></td>
+        <td>screenshot w390.png · px-диф 6.4%</td></tr>
+    <tr><td>API-доступ к данным</td><td><span class="badge blocked">not observed</span></td>
+        <td>публичная поверхность молчит · проба №14</td></tr>
+  </table>
+
+  <!-- ══ ПЕЧАТЬ ОТЧЁТА ══ -->
+  <footer class="sig">
+    <svg class="seal" viewBox="0 0 64 64" aria-label="Печать отчёта">
+      <circle cx="32" cy="32" r="28" fill="none" stroke="#2b3238" stroke-width="2"/>
+      <circle cx="32" cy="32" r="22" fill="none" stroke="#2b3238" stroke-width="1"/>
+      <path d="M20 22 H30 M20 22 V42 M20 42 H30" fill="none" stroke="#9aa5ae" stroke-width="3"/>
+      <path d="M26 32 H38" stroke="#f0a32e" stroke-width="3"/>
+      <rect x="40" y="28" width="7" height="8" rx="1" fill="#f0a32e"/>
+    </svg>
+    <div>
+      <div class="k">достоверность</div>
+      <div class="v">Отчёт собран в чистой комнате: наблюдались только публичные экраны.
+      Каждая строка ссылается на запись журнала действий.</div>
+      <div class="k" style="margin-top:8px">проверка</div>
+      <div class="v"><code>mlog ledger verify —journal gwdata2/ledger.jsonl</code></div>
+    </div>
+  </footer>
+</article>
+</body>
+</html>

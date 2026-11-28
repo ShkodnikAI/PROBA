@@ -1,0 +1,88 @@
+/* ═══════════════════════════════════════════════════════════════
+   Проба / Proba — дизайн-токены, направление B · Инструмент
+   Утверждено 28.11.2026. Тёмная тема — основная, светлая обязательна.
+   Подключение: <link rel="stylesheet" href="tokens.css">,
+   переключение темы атрибутом data-theme="light" на <html> или <body>.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── палитра: тёмная (основная) ── */
+  --bg:            #0d1013;   /* фон приложения и отчёта            */
+  --panel:         #12161a;   /* карточки, таблицы, модальные       */
+  --panel-2:       #171c21;   /* вложенные поверхности              */
+  --ink:           #e8ecef;   /* основной текст                     */
+  --ink-2:         #9aa5ae;   /* вторичный текст, подписи           */
+  --ink-3:         #5f6b75;   /* третичный, подсказки, prompt       */
+  --line:          #23282d;   /* границы, сетка таблиц              */
+  --line-2:        #2b3238;   /* активные границы, hover            */
+  --accent:        #f0a32e;   /* отметка: найденное, фокус, CTA     */
+  --accent-ink:    #0d1013;   /* текст на акценте                   */
+  --ok:            #3fbf7f;   /* доказано, passed                   */
+  --ok-bg:         #10241a;
+  --bad:           #ff6b61;   /* отказ, blocked, breach             */
+  --bad-bg:        #2a1512;
+  --warn:          #e5c07b;   /* частично, требует человека         */
+  --warn-bg:       #241d10;
+
+  /* ── типографика ── */
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --fs-xs:  11px;   /* бейджи, метки шкал        */
+  --fs-s:   12.5px; /* подписи, ячейки таблиц    */
+  --fs-m:   14px;   /* основной текст интерфейса */
+  --fs-l:   16px;   /* вводные абзацы            */
+  --fs-xl:  22px;   /* заголовки экранов         */
+  --fs-2xl: 30px;   /* заголовок отчёта          */
+  --lh:     1.55;
+  --ls-wide: .08em; /* шапки таблиц, wordmark    */
+
+  /* ── геометрия: сетка 4 px ── */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --r:    3px;  /* радиус: только 3 px, инструмент не скругляется */
+  --focus: 2px solid var(--accent);
+
+  /* ── знак ── */
+  --mark-stroke: var(--ink-2);
+  --mark-tick:   var(--accent);
+}
+
+/* ── палитра: светлая (обязательна: печать, агентства, юристы) ── */
+[data-theme="light"] {
+  --bg:         #fbfcfd;
+  --panel:      #ffffff;
+  --panel-2:    #f4f6f8;
+  --ink:        #14181c;
+  --ink-2:      #5f6b75;
+  --ink-3:      #8a939b;
+  --line:       #d9dee3;
+  --line-2:     #b9c1c8;
+  --accent:     #a86a08;   /* затемнённый янтарь: контраст 4.6:1 на белом */
+  --accent-ink: #ffffff;
+  --ok:         #0a7a3d;
+  --ok-bg:      #eef8f1;
+  --bad:        #b3261e;
+  --bad-bg:     #fbeeec;
+  --warn:       #8a6100;
+  --warn-bg:    #fbf3e0;
+}
+
+/* ── готовые классы направления B ── */
+.proba-mono   { font-family: var(--font-mono); }
+.proba-badge  { font: 600 var(--fs-xs)/1 var(--font-mono); letter-spacing: .04em;
+                border: 1px solid var(--line-2); border-radius: var(--r);
+                padding: 3px 7px; color: var(--ink-2); background: var(--panel); }
+.proba-badge--ok   { color: var(--ok);   border-color: var(--ok);   background: var(--ok-bg); }
+.proba-badge--bad  { color: var(--bad);  border-color: var(--bad);  background: var(--bad-bg); }
+.proba-badge--mark { color: var(--accent); border-color: var(--accent); background: transparent; }
+.proba-table  { border-collapse: collapse; width: 100%;
+                font: var(--fs-s)/1.5 var(--font-mono); color: var(--ink); }
+.proba-table th { text-align: left; font-weight: 400; color: var(--ink-3);
+                  border-bottom: 1px solid var(--line-2); padding: var(--sp-2) var(--sp-3);
+                  letter-spacing: var(--ls-wide); text-transform: lowercase; }
+.proba-table td { border-bottom: 1px solid var(--line); padding: var(--sp-2) var(--sp-3); }
+.proba-btn    { font: 600 var(--fs-s)/1 var(--font-mono); border-radius: var(--r);
+                padding: 9px 14px; cursor: pointer;
+                border: 1px solid var(--accent); color: var(--accent); background: transparent; }
+.proba-btn--solid { background: var(--accent); color: var(--accent-ink); }
+.proba-btn:focus-visible, .proba-table a:focus-visible { outline: var(--focus); outline-offset: 2px; }

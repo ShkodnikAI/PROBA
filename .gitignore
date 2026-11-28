@@ -1,0 +1,22 @@
+# Локальные прогоны (корневые — закоммиченные доказательства в docs/ не трогаем)
+/gwdata/
+/out/
+*.tmp
+
+# Python (шим, детекторы)
+__pycache__/
+*.pyc
+.venv/
+
+# Rust (появится с волной 1)
+target/
+
+# Node (появится с оболочкой)
+node_modules/
+dist/
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

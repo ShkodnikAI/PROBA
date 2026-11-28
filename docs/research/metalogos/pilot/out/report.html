@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+  <html lang="ru"><head><meta charset="utf-8"><title>Проба — отчёт о наблюдении (пилот)</title>
+  <style>
+    body{font:14px/1.55 ui-sans-serif,system-ui,sans-serif;margin:0;padding:32px;color:#1b1f24;background:#fbfcfd}
+    h1{font-size:19px;margin:0 0 4px} .sub{color:#5b6673;font-size:12.5px;margin:0 0 20px}
+    h2{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:#5b6673;margin:22px 0 8px}
+    table{border-collapse:collapse;width:100%;background:#fff}
+    td,th{border:1px solid #dfe4ea;padding:7px 10px;text-align:left;vertical-align:top}
+    th{width:34%;font-weight:600;background:#f5f7f9}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all}
+    .ok{color:#0a7a3d;font-weight:600}
+    .badge{display:inline-block;border:1px solid #cfe6d8;background:#eef8f1;color:#0a7a3d;border-radius:99px;padding:2px 9px;font-size:11.5px}
+  </style></head>
+  <body>
+    <h1>Отчёт о наблюдении: состояние сессии движка</h1>
+    <p class="sub">Цель: craft-anything 0.3.0 · инструмент <span class="mono">core-session-show</span> · <span class="badge">clean room</span></p>
+
+    <h2>Измерения</h2>
+    <table>
+      <tr><th>Режим анализа</th><td>clean-room</td></tr>
+      <tr><th>Чистая комната активна</th><td>true</td></tr>
+      <tr><th>Записей доказательств</th><td>0</td></tr>
+      <tr><th>Открытых неизвестных</th><td>0</td></tr>
+      <tr><th>Сервер / версия</th><td>craft-anything 0.3.0</td></tr>
+      <tr><th>sha256 ответа движка</th><td class="mono">e772b761e411319e05ea7d51d28a3ef8a1b301ee6198aa0ab1b2d0765dab9836</td></tr>
+    </table>
+
+    <h2>Контрактные тесты (json_validate, без LLM)</h2>
+    <table>
+      <tr><th>Строгий (вся форма ответа)</th><td class="ok">valid=true</td></tr>
+      <tr><th>Мягкий (только наши поля)</th><td class="ok">valid=true</td></tr>
+    </table>
+
+    <h2>Якорь подлинности (Action Ledger)</h2>
+    <table>
+      <tr><th>Головной хеш цепи</th><td class="mono">dcb435aca0982ad1354ca8ce257a3eb604781dcee00babc0723584831ac22ab3</td></tr>
+      <tr><th>Ключей подписи в цепи</th><td>2</td></tr>
+      <tr><th>Начало заякорено снапшотом</th><td>false</td></tr>
+    </table>
+    <p class="mono">Внешняя проверка без рантайма: mlog ledger verify out/chain.jsonl --expect-head &lt;головной хеш&gt;</p>
+    <p class="sub">Уровень уверенности: measured. Ограничение метода: наблюдение не выполнялось — clean-room-режим не читает содержимое цели.</p>
+  </body></html>

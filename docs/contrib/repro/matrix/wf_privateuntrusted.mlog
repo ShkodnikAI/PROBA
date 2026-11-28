@@ -1,0 +1,6 @@
+entity v: String<private, untrusted> = "data"
+pattern D(d: String) -> String {
+  let _ = write_file("out/matrix_probe.txt", v)
+  return "ok"
+}
+flow Main { input: String = "" -> D -> output }

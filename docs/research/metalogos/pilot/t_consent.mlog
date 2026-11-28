@@ -1,0 +1,9 @@
+entity personal: String<private> = "client-email@example.com"
+pattern C(d: String) -> String {
+  let before = ledger_count()
+  let granted = consent_grant(personal, "report-export", "client", 3600.0)
+  let mid = ledger_count()
+  let revoked = consent_revoke(granted)
+  return "before=" + to_string(before) + " after_grant=" + to_string(mid) + " after_revoke=" + to_string(ledger_count()) + " head=" + substring(ledger_head(),0,12)
+}
+flow Main { input: String = "" -> C -> output }

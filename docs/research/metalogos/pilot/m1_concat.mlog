@@ -1,0 +1,6 @@
+profile capability { allow_carrier: "exec_argv" }
+entity engine: String = "/home/user/ml/ca/craft-anything-0.3.0-linux-x86_64/bin/craft-anything-cli"
+pattern Measure(raw: String<public, untrusted>) -> String {
+  return respond("200 OK", "<html><body>" + raw + "</body></html>")
+}
+flow Main { input: String = "" -> Measure -> output }
