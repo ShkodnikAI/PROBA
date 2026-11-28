@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPROBA — продуктовая разведка с доказательствами</title>
+<meta name="description" content="SPROBA наблюдает публичные поверхности приложений и делает отчёты, где у каждого утверждения есть цитата, дата и цифровой отпечаток. Для инди-разработчиков, у которых нет отдела аналитики.">
+<meta property="og:title" content="SPROBA — каждая фича с доказательством">
+<meta property="og:description" content="Что конкуренты делают на самом деле: отчёты с цитатами, датами и sha256. Первый публичный отчёт — трекеры привычек.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#0d1013;--panel:#12161a;--panel-2:#171c21;--ink:#e8ecef;--ink-2:#9aa5ae;--ink-3:#5f6b75;
+--line:#23282d;--line-2:#2b3238;--accent:#f0a32e;--accent-ink:#0d1013;--ok:#3fbf7f;--ok-bg:#10241a;
+--font-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+--font-sans:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--r:3px}
+[data-theme="light"]{--bg:#fbfcfd;--panel:#fff;--panel-2:#f4f6f8;--ink:#14181c;--ink-2:#5f6b75;--ink-3:#8a939b;
+--line:#d9dee3;--line-2:#b9c1c8;--accent:#a86a08;--accent-ink:#fff;--ok:#0a7a3d;--ok-bg:#eef8f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font-sans)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.nav{display:flex;align-items:center;gap:18px;padding:12px 0}
+.nav .wordmark{font:700 17px/1 var(--font-mono);letter-spacing:.14em;color:var(--ink);text-decoration:none}
+.nav .wordmark em{color:var(--accent);font-style:normal}
+.nav .spacer{flex:1}
+.nav a.lnk{font:12.5px/1 var(--font-mono);color:var(--ink-2);text-decoration:none;padding:8px 10px;border-radius:var(--r)}
+.nav a.lnk:hover{color:var(--accent)}
+.btn{display:inline-block;font:600 14px/1 var(--font-mono);border-radius:var(--r);padding:13px 18px;text-decoration:none;cursor:pointer;border:1px solid var(--accent)}
+.btn.solid{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent);background:transparent}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{padding:64px 0 48px;max-width:760px}
+.hero .kicker{font:600 12px/1 var(--font-mono);letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:18px}
+h1{margin:0 0 18px;font-size:34px;line-height:1.25;font-weight:800}
+h1 .hl{color:var(--accent)}
+.hero p.big{font-size:17.5px;color:var(--ink-2);margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{margin-top:22px;font-size:13px;color:var(--ink-3);font-family:var(--font-mono)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:24px;margin:0 0 8px}
+.lead{color:var(--ink-2);margin:0 0 24px;font-size:15.5px;max-width:720px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{border:1px solid var(--line-2);background:var(--panel);padding:18px;border-radius:var(--r)}
+.card b{font-size:15.5px}
+.card p{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
+.card .n{font:700 12px/1 var(--font-mono);color:var(--accent);letter-spacing:.08em}
+.report-card{border:1px solid var(--line-2);background:var(--panel);border-radius:var(--r);overflow:hidden}
+.report-card .top{padding:20px 24px;border-bottom:1px solid var(--line)}
+.report-card .top .tag{font:600 11px/1 var(--font-mono);color:var(--ok);border:1px solid var(--ok);background:var(--ok-bg);border-radius:var(--r);padding:3px 8px}
+.report-card h3{margin:12px 0 6px;font-size:19px}
+.report-card p{margin:0;color:var(--ink-2);font-size:14.5px}
+.report-card ul{margin:14px 0 0;padding:16px 24px 20px 44px;columns:2;font-size:14px;color:var(--ink-2)}
+.report-card .go{padding:0 24px 20px}
+.steps{counter-reset:s}
+.step{display:flex;gap:14px;margin:14px 0}
+.step .num{counter-increment:s;flex:none;width:34px;height:34px;border:1px solid var(--accent);color:var(--accent);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font:700 14px var(--font-mono)}
+.step .num::before{content:counter(s)}
+.step div p{margin:2px 0 0;font-size:14px;color:var(--ink-2)}
+.price{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.price .card{flex:1;min-width:260px}
+.price .amt{font:700 30px/1 var(--font-mono);margin:10px 0 2px}
+.price .was{color:var(--ink-3);font-size:13px;text-decoration:line-through;font-family:var(--font-mono)}
+.price ul{margin:12px 0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+.honest{font-size:13px;color:var(--ink-3);margin-top:14px}
+form.sub{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+form.sub input[type=email]{flex:1;min-width:240px;background:var(--panel);border:1px solid var(--line-2);color:var(--ink);font:14px var(--font-mono);padding:13px 14px;border-radius:var(--r)}
+.foot{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--ink-3);font-size:12.5px;font-family:var(--font-mono);line-height:1.8}
+.theme-btn{font:600 11px/1 var(--font-mono);border:1px solid var(--line-2);color:var(--ink-2);background:var(--panel);border-radius:var(--r);padding:8px 10px;cursor:pointer}
+code{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r);padding:1px 5px;font-size:.92em}
+@media(max-width:720px){.grid3,.grid2,.report-card ul{grid-template-columns:1fr;columns:1}h1{font-size:27px}.nav a.lnk{display:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><div class="nav">
+  <a class="wordmark" href="#top">SPROBA<em>_</em></a>
+  <span class="spacer"></span>
+  <a class="lnk" href="#report">отчёт</a>
+  <a class="lnk" href="#how">метод</a>
+  <a class="lnk" href="#preorder">предзаказ</a>
+  <button class="theme-btn" id="themeBtn" aria-label="Переключить тему">тема</button>
+</div></div></header>
+
+<div class="wrap" id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="kicker">доказательная продуктовая разведка · для инди</div>
+  <h1>Что конкуренты делают <span class="hl">на самом деле</span> — а не в пресс-релизах</h1>
+  <p class="big">SPROBA наблюдает публичные поверхности приложений и собирает отчёты, где у каждого утверждения есть цитата, дата и цифровой отпечаток страницы. Никаких «мне кажется» и пересказов чужих мнений.</p>
+  <div class="cta">
+    <a class="btn solid" href="report.html">Читать бесплатный отчёт →</a>
+    <a class="btn ghost" href="#preorder">Предзаказ Pro · $49</a>
+  </div>
+  <div class="trust">локальный инструмент · без облака · ваши данные у вас · $0 на инфраструктуру</div>
+</div>
+
+<!-- ОТЧЁТ-ПРИМАНКА -->
+<section id="report" style="border-top:0;padding-top:8px">
+  <h2>Пример: трекеры привычек под наблюдением</h2>
+  <p class="lead">Наш первый публичный отчёт. Мы открыли сайты трёх популярных трекеров и выписали, что они сами обещают — и о чём умалчивают. 8 запросов, 2,5 минуты, всё с сохранёнными копиями страниц.</p>
+  <div class="report-card">
+    <div class="top">
+      <span class="tag">публичный отчёт · 28.11.2026 · HabitKit · Streaks · Habitica</span>
+      <h3>Кто что обещает — и о чём умалчивает</h3>
+      <p>Пять находок, которые видны только при сравнении:</p>
+    </div>
+    <ul>
+      <li>Синхронизация между устройствами — открытая рана категории</li>
+      <li>«Без подписки» стало рекламным козырем первого экрана</li>
+      <li>Приватность обещают все — доказательств не даёт никто</li>
+      <li>Привычка, которая «отмечается сама», есть только у одного</li>
+      <li>Забрать свои данные (экспорт) открыто предлагает лишь один из трёх</li>
+    </ul>
+    <div class="go"><a class="btn ghost" href="report.html">Открыть отчёт (читается без подготовки) →</a></div>
+  </div>
+</section>
+
+<!-- КАК ЭТО РАБОТАЕТ -->
+<section id="how">
+  <h2>Как это работает</h2>
+  <p class="lead">Тот же метод, что в отчёте выше, — только для вашего продукта и ваших конкурентов. Работает на вашем компьютере.</p>
+  <div class="steps">
+    <div class="step"><span class="num"></span><div><b>Наблюдаем витрину.</b><p>Публичные страницы приложений: что заявлено, какими словами, по каким ценам. Без регистраций и без взлома — с уважением к правилам сайтов (robots.txt) и ограничением частоты.</p></div></div>
+    <div class="step"><span class="num"></span><div><b>Измеряем и сохраняем.</b><p>Каждая страница — копия с цифровым отпечатком (sha256) и точным временем. Каждая фича — с цитатой и уровнем уверенности. Не нашли — честно пишем «не знаем», а не выдумываем.</p></div></div>
+    <div class="step"><span class="num"></span><div><b>Сравниваем и объясняем.</b><p>Матрица «у кого что есть», разрывы категории и идеи для вашего продукта — с вердиктом «идея свободна / копировать нельзя». Отчёт — человеческим языком, данные — отдельным файлом для ваших инструментов.</p></div></div>
+    <div class="step"><span class="num"></span><div><b>Следим во времени.</b><p>Повторный прогон показывает, что изменилось у конкурентов с прошлого раза: «changelog, который конкурент не публикует».</p></div></div>
+  </div>
+</section>
+
+<!-- КОМУ -->
+<section>
+  <h2>Кому это нужно</h2>
+  <div class="grid3">
+    <div class="card"><span class="n">P1 · инди-разработчик</span><p><b>Решаете, что строить следующим?</b> Матрица разрывов категории вместо чтения чужих твитов. И генератор идей, который отказывается производить копии.</p></div>
+    <div class="card"><span class="n">P2 · фрилансер / агентство</span><p><b>Продаёте анализ клиентам?</b> Отчёт с доказательствами, который не стыдно приложить к инвойсу. White-label — в планах.</p></div>
+    <div class="card"><span class="n">P3 · учится и делает первое</span><p><b>Учитесь на успешных продуктах?</b> Бесплатный публичный отчёт каждый месяц — разбирайте метод, а не догадки.</p></div>
+  </div>
+</section>
+
+<!-- ПРЕДЗАКАЗ -->
+<section id="preorder">
+  <h2>Предзаказ: станьте первым</h2>
+  <p class="lead">Продукт в разработке — все три волны спроектированы, сборка начинается после того, как мы убедимся, что это нужно живым людям. Предзаказ — способ сказать «нужно» и зафиксировать цену.</p>
+  <div class="price">
+    <div class="card">
+      <span class="n" style="font:700 12px var(--font-mono);color:var(--accent)">PRO · НАВСЕГДА</span>
+      <div class="amt">$49</div>
+      <div class="was">в релизе $79</div>
+      <ul>
+        <li>лицензия Pro на 1 место, обновления 12 месяцев</li>
+        <li>локальное приложение + CLI + интеграция с AI-агентами (MCP)</li>
+        <li>имя в списке первых покупателей (по желанию)</li>
+        <li>влияние на дорожную карту: ваши цели наблюдений — в приоритете</li>
+      </ul>
+      <!-- ЗАМЕНИТЬ ПЕРЕД ПУБЛИКАЦИЕЙ: ссылка на Gumroad/Stripe Payment Link -->
+      <a class="btn solid" href="#" onclick="alert('Кнопка активируется после подключения платежей (Gumroad/Stripe Payment Link — вставьте URL в landing/index.html, блок #preorder).');return false;">Оформить предзаказ $49</a>
+      <p class="honest">Честно: деньги берутся один раз, подписки нет. Не запустимся — вернём. Платёж проводит Gumroad/Stripe (мы не храним данные карт).</p>
+    </div>
+    <div class="card">
+      <span class="n" style="font:700 12px var(--font-mono);color:var(--accent)">БЕСПЛАТНО · НАВСЕГДА</span>
+      <div class="amt">$0</div>
+      <div class="was" style="text-decoration:none">публичный отчёт раз в месяц</div>
+      <ul>
+        <li>один бесплатный прогон в месяц — при условии, что отчёт публикуется (как тот, что выше)</li>
+        <li>водяной знак, без watch-режима и экспорта</li>
+        <li>подписка на новые отчёты — форма справа</li>
+      </ul>
+      <!-- ЗАМЕНИТЬ ПЕРЕД ПУБЛИКАЦИЕЙ: адрес формы (FormSubmit/Google Forms) -->
+      <form class="sub" action="https://formsubmit.co/CHANGE-ME@example.com" method="POST">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email">
+        <button class="btn ghost" type="submit">Присылать отчёты</button>
+      </form>
+      <p class="honest">Без спама: только новые публичные отчёты. Отписка одним письмом.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ДОВЕРИЕ -->
+<section>
+  <h2>Почему отчётам можно верить</h2>
+  <div class="grid2">
+    <div class="card"><b>Каждая копия — с отпечатком.</b><p>Сырые байты наблюдавшихся страниц хранятся с sha256 и временем. Цитату можно сверить с копией; подменить задним числом — нельзя.</p></div>
+    <div class="card"><b>Только публичное.</b><p>Мы смотрим витрину, которую видит любой посетитель: без регистраций, без обхода защит, с соблюдением robots.txt и разумной частотой запросов.</p></div>
+    <div class="card"><b>«Не знаем» — первый класс.</b><p>Нет данных на витрине — в отчёте стоит «?», а не красивая догадка. Отсутствие на лендинге ≠ отсутствие в продукте, и мы это явно оговариваем.</p></div>
+    <div class="card"><b>Открытый метод.</b><p>Методология, журнал наблюдений и ограничения метода публикуются вместе с отчётом. Разработка ядра — открыто на <a href="https://github.com/ShkodnikAI/PROBA" style="color:var(--accent)">GitHub</a>.</p></div>
+  </div>
+</section>
+
+</div>
+
+<div class="wrap"><div class="foot">
+  SPROBA · Каждая фича — с доказательством. · Every claim, evidenced.<br>
+  S0-стадия: продукт проектируется и проверяется спросом до написания продакшен-кода. Предзаказ — не продажа готового, а поддержка разработки с фиксацией цены.<br>
+  Отчёты — аналитическое цитирование публичных заявлений; не являются юридической консультацией. Торговые марки принадлежат владельцам.<br>
+  © 2026 SPROBA · github.com/ShkodnikAI/PROBA · Apache-2.0 (ядро)
+</div></div>
+
+<script>
+document.getElementById("themeBtn").onclick=function(){
+  var h=document.documentElement;
+  h.setAttribute("data-theme", h.getAttribute("data-theme")==="dark"?"light":"dark");
+};
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener("click",function(e){
+    var t=document.querySelector(this.getAttribute("href"));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:"smooth"});}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "report": {
+    "id": "sproba-s0-n01-habit-trackers",
+    "version": "0.2",
+    "title": "Трекеры привычек: публичная поверхность",
+    "category": "habit trackers",
+    "method": "variant A — public surface only, no authorization, robots.txt respected, rate-limited",
+    "observed_at": "2026-11-28T14:27:03Z..2026-11-28T14:29:13Z",
+    "lang": "ru",
+    "human_version": "report.html",
+    "note": "Двухслойный отчёт: этот файл — машинный слой для агентов и автоматизации (прообраз пунктов 2.6/2.7); report.html — человеческий слой. Данные идентичны."
+  },
+  "targets": [
+    {"id": "habitkit", "name": "HabitKit", "urls": ["https://habitkit.app/", "https://habitkit.app/pricing/"], "platforms": ["ios", "android"], "account_required": false, "pricing_model": "freemium (4 habits free, no time limit) + monthly/annual/one-time lifetime via stores", "positioning": "GitHub-style tile grid; offline; no account; anti-gamification", "status": "observed"},
+    {"id": "streaks", "name": "Streaks", "urls": ["https://streaks.app/"], "platforms": ["iphone", "ipad", "apple_watch", "mac", "vision_pro"], "account_required": "icloud", "pricing_model": "one-time purchase, no subscription (store price not observed)", "positioning": "Apple ecosystem; Apple Health auto-tick; strict streaks; Apple Design Award", "status": "observed"},
+    {"id": "habitica", "name": "Habitica", "urls": ["https://habitica.com/static/home", "https://habitica.com/static/plans"], "platforms": ["web", "ios", "android"], "account_required": true, "pricing_model": "free core; personal subscription (price not observed); Group Plans $9/mo + $3/member", "positioning": "gamified life: avatar, pets, quests, parties; claims 4M+ users", "status": "observed_via_render", "note": "SPA: raw HTML — пустая оболочка (27 знаков текста), извлечение рендером; оболочка сохранена"},
+    {"id": "finch", "name": "Finch", "urls": ["https://finchself.com/"], "status": "failed", "error": "DNS name not resolved", "requests_made": 0}
+  ],
+  "features": [
+    {"id": "streaks", "name": "Серии дней (стрики)", "plain": "счётчик N дней подряд", "values": {"habitkit": {"state": "yes", "confidence": 0.95, "quote": "current and best streaks, day notes"}, "streaks": {"state": "yes", "confidence": 0.95, "quote": "Miss a day and your streak goes back to zero"}, "habitica": {"state": "unknown", "confidence": 0.3, "note": "прогресс через уровни аватара, стрики на лендинге не упомянуты"}}},
+    {"id": "tile_grid", "name": "Сетка-календарь (heatmap)", "plain": "год привычки плитками, как вклад GitHub", "values": {"habitkit": {"state": "yes", "confidence": 0.95, "quote": "GitHub-style tile grid… a year-long heatmap"}, "streaks": {"state": "no", "confidence": 0.6}, "habitica": {"state": "no", "confidence": 0.6}}},
+    {"id": "widgets", "name": "Виджеты домашнего экрана", "plain": "отметить привычку не открывая приложение", "values": {"habitkit": {"state": "partial", "confidence": 0.9, "note": "только Pro, обе платформы"}, "streaks": {"state": "yes", "confidence": 0.95, "quote": "Widgets show your tasks, streaks and charts at a glance"}, "habitica": {"state": "unknown", "confidence": 0.3}}},
+    {"id": "reminders", "name": "Напоминания", "values": {"habitkit": {"state": "partial", "confidence": 0.9, "note": "1 бесплатное на привычку, до 3 в Pro"}, "streaks": {"state": "yes", "confidence": 0.9, "quote": "Streaks reminds you when a task still needs doing"}, "habitica": {"state": "unknown", "confidence": 0.3}}},
+    {"id": "stats_charts", "name": "Статистика и графики", "values": {"habitkit": {"state": "partial", "confidence": 0.9, "note": "Charts & Statistics в Pro"}, "streaks": {"state": "yes", "confidence": 0.9, "quote": "current and best streak, completion rates"}, "habitica": {"state": "unknown", "confidence": 0.3}}},
+    {"id": "gamification", "name": "Геймификация", "plain": "аватар, питомцы, квесты, награды", "values": {"habitkit": {"state": "no", "confidence": 0.9, "quote": "a missed day is just an empty square. That is the whole punishment", "note": "осознанная анти-позиция"}, "streaks": {"state": "no", "confidence": 0.5, "note": "эстетические награды (темы, золотая страница), не игра"}, "habitica": {"state": "yes", "confidence": 0.95, "quote": "level up your Avatar… battle armor, mysterious pets, magic skills, and even quests"}}},
+    {"id": "social", "name": "Друзья и команды", "values": {"habitkit": {"state": "partial", "confidence": 0.8, "note": "шер-карточки стриков; no social feed"}, "streaks": {"state": "partial", "confidence": 0.9, "quote": "Share a task with friends… through iCloud, never through our servers"}, "habitica": {"state": "yes", "confidence": 0.95, "quote": "Battle Monsters with Friends; Group Plans"}}},
+    {"id": "no_account", "name": "Работает без регистрации", "values": {"habitkit": {"state": "yes", "confidence": 0.95, "quote": "no account needed"}, "streaks": {"state": "partial", "confidence": 0.7, "note": "своего аккаунта нет, синк через iCloud"}, "habitica": {"state": "no", "confidence": 0.95, "quote": "Sign Up For Free / Continue with Google / Apple"}}},
+    {"id": "offline", "name": "Работает без интернета", "values": {"habitkit": {"state": "yes", "confidence": 0.9, "quote": "Free on iPhone and Android, offline, no account needed"}, "streaks": {"state": "unknown", "confidence": 0.4}, "habitica": {"state": "unknown", "confidence": 0.4}}},
+    {"id": "data_export", "name": "Экспорт/импорт данных", "values": {"habitkit": {"state": "yes", "confidence": 0.95, "quote": "Backups, export and import are free for everyone… free since HabitKit 1.18.2"}, "streaks": {"state": "unknown", "confidence": 0.4}, "habitica": {"state": "unknown", "confidence": 0.4}}},
+    {"id": "health_integration", "name": "Автоотметка по данным здоровья", "values": {"habitkit": {"state": "no", "confidence": 0.5}, "streaks": {"state": "yes", "confidence": 0.95, "quote": "Link a task to the Health app and Streaks marks it as complete when the data comes in"}, "habitica": {"state": "unknown", "confidence": 0.3}}},
+    {"id": "apple_watch", "name": "Apple Watch", "values": {"habitkit": {"state": "no", "confidence": 0.95, "quote": "Pro does not add… an Apple Watch app", "note": "явный отказ"}, "streaks": {"state": "yes", "confidence": 0.95, "quote": "complication… Smart Stack"}, "habitica": {"state": "unknown", "confidence": 0.3}}},
+    {"id": "siri_shortcuts", "name": "Siri / Shortcuts", "values": {"habitkit": {"state": "no", "confidence": 0.5}, "streaks": {"state": "yes", "confidence": 0.9, "quote": "Complete tasks with your voice or an automation"}, "habitica": {"state": "unknown", "confidence": 0.3}}},
+    {"id": "timed_tasks", "name": "Таймеры задач", "values": {"habitkit": {"state": "partial", "confidence": 0.6, "note": "типы Count и Measure, не таймер"}, "streaks": {"state": "yes", "confidence": 0.9, "quote": "Timed tasks… count down on your Lock Screen"}, "habitica": {"state": "unknown", "confidence": 0.3}}}
+  ],
+  "gaps": [
+    {"id": "G-1", "title": "Кросс-платформенный синк без аккаунта у вендора", "evidence": ["habitkit прямо заявляет отсутствие автосинка", "streaks — только iCloud/Apple", "habitica — только через аккаунт"], "so_what": "ниша: синк через владеемый пользователем файл или одноразовый перенос"},
+    {"id": "G-2", "title": "Переносимость данных как публичное обещание", "evidence": ["экспорт заявлен только у habitkit, бесплатно для всех"], "so_what": "дешёвый дифференциатор доверия для любого новичка категории"},
+    {"id": "G-3", "title": "Анти-подписка как позиционирование первого экрана", "evidence": ["streaks: a one-time purchase, with no subscription", "habitkit: Lifetime; отзыв пользователя цитируется на лендинге"], "so_what": "модель оплаты в категории стала маркетинговым сообщением; молчание читается как подписка"},
+    {"id": "G-4", "title": "Заявления о приватности без доказательств", "evidence": ["no account needed (habitkit)", "never through our servers (streaks)", "cookie-извинение первым абзацем (habitica)"], "so_what": "ни одна цель не публикует проверяемых свидетельств — разрыв под метод evidence-first"},
+    {"id": "G-5", "title": "Авточекин из внешних данных за пределами Apple", "evidence": ["Apple Health только у streaks", "у habitkit/habitica на витрине нет"], "so_what": "механизм удержания заперт в одной экосистеме"}
+  ],
+  "ideas": [
+    {"id": "В-1", "from_gap": "G-1", "title": "Синк через файл пользователя (WebDAV/Syncthing/облачная папка)", "technique": "замена носителя", "ip_verdict": "L0"},
+    {"id": "В-2", "from_gap": "G-1", "title": "Одноразовый перенос на новый телефон по QR", "technique": "редукция", "ip_verdict": "L0"},
+    {"id": "В-3", "from_gap": "G-1", "title": "Семейная доска привычек по ссылке без аккаунтов", "technique": "смена субъекта", "ip_verdict": "L1"},
+    {"id": "В-4", "from_gap": "G-4", "title": "Публикуемый отчёт о сетевых запросах приложения с хэшами — проверяемая приватность", "technique": "инверсия", "ip_verdict": "L0"},
+    {"id": "В-5", "from_gap": "G-5", "title": "Автоотметка из любого источника данных пользователя (Home Assistant, CSV, открытый API)", "technique": "композиция", "ip_verdict": "L1"}
+  ],
+  "evidence": [
+    {"artifact": "evidence/habitkit.app__.html", "url": "https://habitkit.app/", "status": 200, "bytes": 148258, "sha256_prefix": "4496ecf2ebf7c1b1a9cfed8870e3d893", "ts": "2026-11-28T14:27:04Z"},
+    {"artifact": "evidence/habitkit.app__pricing_.html", "url": "https://habitkit.app/pricing/", "status": 200, "bytes": 66352, "sha256_prefix": "5010c1e873b4e189adc99698fa304fca", "ts": "2026-11-28T14:27:08Z"},
+    {"artifact": "evidence/habitica.com__static_home.html", "url": "https://habitica.com/static/home", "status": 200, "bytes": 4144, "sha256_prefix": "bc95a326300a2a68655aaa65c903b6cf", "ts": "2026-11-28T14:27:11Z", "note": "SPA shell"},
+    {"artifact": "evidence/habitica.com__static_plans.html", "url": "https://habitica.com/static/plans", "status": 200, "bytes": 4144, "sha256_prefix": "bc95a326300a2a68655aaa65c903b6cf", "ts": "2026-11-28T14:27:13Z", "note": "SPA shell"},
+    {"artifact": "text/habitica_com_home_extract.md", "url": "https://habitica.com/static/home", "bytes": 2840, "sha256_prefix": "bda87e3035d679a7f6c2522730e21a42", "ts": "2026-11-28T14:29:13Z", "method": "fetch_page-render-extract"},
+    {"artifact": "text/habitica_com_plans_extract.md", "url": "https://habitica.com/static/plans", "bytes": 2004, "sha256_prefix": "346f7c87e0f576dd448181152d9250f0", "ts": "2026-11-28T14:29:13Z", "method": "fetch_page-render-extract"},
+    {"artifact": "evidence/streaks.app__.html", "url": "https://streaks.app/", "status": 200, "bytes": 33381, "sha256_prefix": "8bb03ccd93c0996aff4d99b3a7cbdcee", "ts": "2026-11-28T14:27:19Z"},
+    {"artifact": "evidence/robots_habitkit.app.txt", "sha256_prefix": "0b365dfdaf1321e5", "allowed": true},
+    {"artifact": "evidence/robots_habitica.com.txt", "sha256_prefix": "fc6194447f80bf46", "allowed": true},
+    {"artifact": "evidence/robots_streaks.app.txt", "sha256_prefix": "1ddc143b2564b88c", "allowed": true},
+    {"artifact": "registry.jsonl", "records": 12, "types": {"robots_check": 4, "capture": 7, "capture_failed": 1}}
+  ],
+  "compliance": {
+    "robots_checked_before_request": true,
+    "auth_used": false,
+    "accounts_created": false,
+    "drm_bypassed": false,
+    "requests_total": 8,
+    "min_interval_seconds": 2,
+    "session_duration": "~2.5 min, single session",
+    "user_agent": "SPROBA-Observer/0.1 (evidence-based product intelligence; respects robots.txt; no authorization; rate-limited 1 req/2s)",
+    "signed_requests_rfc9421": "roadmap (пункт 2.21)",
+    "external_anchoring": "roadmap (пункт 2.20)",
+    "disclaimer": "не является юридической консультацией"
+  },
+  "limitations": [
+    "Наблюдена витрина (лендинги), не приложение: 'no'/'unknown' означает 'не заявлено на публичной поверхности'",
+    "Цены в магазинах приложений не наблюдались (на страницах не публикуются)",
+    "Однократный прогон: baseline для диффа (H2), изменений пока нет",
+    "Habitica прочитана рендером (SPA); извлечение сохранено отдельно от raw-оболочки",
+    "Finch исключён: DNS не разрешился"
+  ]
+}

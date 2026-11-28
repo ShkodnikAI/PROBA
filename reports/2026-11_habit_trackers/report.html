@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Трекеры привычек: кто что обещает — и о чём умалчивает · SPROBA</title>
+<style>
+:root{--bg:#0d1013;--panel:#12161a;--panel-2:#171c21;--ink:#e8ecef;--ink-2:#9aa5ae;--ink-3:#5f6b75;
+--line:#23282d;--line-2:#2b3238;--accent:#f0a32e;--accent-ink:#0d1013;--ok:#3fbf7f;--ok-bg:#10241a;
+--bad:#ff6b61;--bad-bg:#2a1512;--warn:#e5c07b;--warn-bg:#241d10;
+--font-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+--font-sans:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--r:3px}
+[data-theme="light"]{--bg:#fbfcfd;--panel:#fff;--panel-2:#f4f6f8;--ink:#14181c;--ink-2:#5f6b75;--ink-3:#8a939b;
+--line:#d9dee3;--line-2:#b9c1c8;--accent:#a86a08;--accent-ink:#fff;--ok:#0a7a3d;--ok-bg:#eef8f1;
+--bad:#b3261e;--bad-bg:#fbeeec;--warn:#8a6100;--warn-bg:#fbf3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font-sans)}
+.mono{font-family:var(--font-mono)}
+.wrap{max-width:820px;margin:0 auto;padding:24px 20px 72px}
+.report{border:1px solid var(--line);background:var(--panel)}
+.head{padding:28px 32px 20px;border-bottom:1px solid var(--line-2)}
+.lockup{height:48px;display:block;margin-bottom:18px}
+h1{margin:0;font-size:26px;line-height:1.3;font-weight:700}
+.sub{color:var(--ink-2);font-size:14.5px;margin-top:10px}
+section{padding:26px 32px;border-bottom:1px solid var(--line)}
+h2{margin:0 0 6px;font-size:20px}
+h2 .n{color:var(--accent);font-family:var(--font-mono);font-size:15px;margin-right:8px}
+.lead{color:var(--ink-2);font-size:14.5px;margin:0 0 16px}
+h3{font-size:16.5px;margin:22px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 12px;padding-left:22px}
+li{margin:7px 0}
+.finding{border:1px solid var(--line-2);border-left:3px solid var(--accent);background:var(--panel-2);padding:14px 18px;margin:14px 0;border-radius:var(--r)}
+.finding b.t{font-size:16px}
+.finding .so{color:var(--ink-2);font-size:14px;margin-top:6px}
+.quote{font-style:italic;color:var(--ink-2);border-left:2px solid var(--line-2);padding:4px 0 4px 12px;margin:10px 0;font-size:14px}
+.quote .src{font-style:normal;color:var(--ink-3);font-size:12px;font-family:var(--font-mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--ink-3);font-size:12px;letter-spacing:.05em;text-transform:lowercase;border-bottom:1px solid var(--line-2);padding:8px 10px;font-family:var(--font-mono)}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td.c,th.c{text-align:center}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}.part{color:var(--warn);font-weight:700}.unk{color:var(--ink-3)}
+.fname{font-weight:600}.fplain{display:block;color:var(--ink-3);font-size:12.5px;font-weight:400;margin-top:2px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.card{border:1px solid var(--line-2);background:var(--panel-2);padding:14px;border-radius:var(--r)}
+.card b{font-size:15px}.card p{font-size:13px;color:var(--ink-2);margin:6px 0 0}
+.idea{border:1px solid var(--line-2);background:var(--panel-2);padding:12px 16px;margin:10px 0;border-radius:var(--r);font-size:14.5px}
+.idea .tag{font-family:var(--font-mono);font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:var(--r);padding:1px 6px;margin-left:6px;white-space:nowrap}
+details{border:1px solid var(--line-2);background:var(--panel-2);border-radius:var(--r);padding:12px 18px;margin:12px 0;font-size:13.5px}
+summary{cursor:pointer;font-weight:600;font-family:var(--font-mono);font-size:13px;color:var(--accent)}
+details table{font-size:12.5px;font-family:var(--font-mono)}
+details .code{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:1px 5px;font-size:11px;word-break:break-all}
+.note{border:1px solid var(--line-2);background:var(--panel-2);padding:12px 16px;font-size:14px;border-radius:var(--r);margin:12px 0}
+.theme-btn{position:fixed;top:12px;right:12px;font:600 11px/1 var(--font-mono);border:1px solid var(--accent);color:var(--accent);background:var(--panel);border-radius:var(--r);padding:8px 10px;cursor:pointer;z-index:9}
+footer{color:var(--ink-3);font-size:12.5px;padding:20px 32px;line-height:1.7;font-family:var(--font-mono)}
+@media(max-width:680px){.cards{grid-template-columns:1fr}section,.head{padding-left:20px;padding-right:20px}h1{font-size:22px}}
+@media print{body{background:#fff}.theme-btn{display:none}details{display:block}}
+</style>
+</head>
+<body>
+<button class="theme-btn" id="themeBtn" aria-label="Переключить тему">тема: тёмная</button>
+<div class="wrap"><div class="report">
+
+<div class="head">
+  <svg class="lockup" viewBox="0 0 560 120" role="img" aria-label="SPROBA">
+    <g transform="translate(8,28)">
+      <path d="M18 6 H32" fill="none" stroke="#9aa5ae" stroke-width="4" stroke-linecap="square"/>
+      <path d="M18 6 V58" fill="none" stroke="#9aa5ae" stroke-width="4" stroke-linecap="square"/>
+      <path d="M18 58 H32" fill="none" stroke="#9aa5ae" stroke-width="4" stroke-linecap="square"/>
+      <path d="M26 16 H36" stroke="#9aa5ae" stroke-width="3" stroke-linecap="square"/>
+      <path d="M26 25 H34" stroke="#9aa5ae" stroke-width="3" stroke-linecap="square"/>
+      <path d="M26 43 H34" stroke="#9aa5ae" stroke-width="3" stroke-linecap="square"/>
+      <path d="M26 52 H36" stroke="#9aa5ae" stroke-width="3" stroke-linecap="square"/>
+      <path d="M26 34 H44" stroke="#f0a32e" stroke-width="4" stroke-linecap="square"/>
+      <rect x="48" y="29" width="9" height="10" rx="1.5" fill="#f0a32e"/>
+    </g>
+    <text x="96" y="62" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="44" font-weight="700" letter-spacing="8" fill="#e8ecef">SPROBA</text>
+    <text x="98" y="88" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13.5" fill="#9aa5ae">Каждая фича — с доказательством.</text>
+    <text x="98" y="106" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13.5" fill="#f0a32e">Every claim, evidenced.</text>
+  </svg>
+  <h1>Трекеры привычек: кто что обещает — и о чём умалчивает</h1>
+  <div class="sub">Мы открыли сайты трёх популярных трекеров привычек и выписали то, что они <b>сами</b> о себе говорят. Без регистрации, без взлома, без домыслов: только публичные страницы, цитаты и даты. Это заняло две с половиной минуты и 8 запросов.</div>
+</div>
+
+<!-- ГЛАВНОЕ -->
+<section>
+  <h2><span class="n">01</span>Главное — две минуты чтения</h2>
+  <div class="finding"><b class="t">1. Синхронизация между устройствами — открытая рана категории.</b>
+    <div class="so">HabitKit прямо пишет, что автосинка нет. Streaks синхронизируется только между устройствами Apple. Habitica решает вопрос регистрацией на сайте. Удобного варианта «работает везде и без аккаунта» не предлагает никто.</div></div>
+  <div class="finding"><b class="t">2. «Без подписки» стало рекламным козырем.</b>
+    <div class="so">Streaks выносит в заголовок: «разовая покупка, без подписки». У HabitKit есть вариант «купить навсегда». Люди устали от ежемесячных платежей — и приложения начали этим торговать.</div></div>
+  <div class="finding"><b class="t">3. Про приватность говорят все. Доказательств не даёт никто.</b>
+    <div class="so">«Без аккаунта», «ваши данные не проходят через наши серверы» — это слова на витрине. Проверить их из этих заявлений нельзя. Ни один из трёх не показывает, что именно и куда передаёт приложение.</div></div>
+  <div class="finding"><b class="t">4. Привычка, которая «отмечается сама» — почти ниша.</b>
+    <div class="so">Только Streaks умеет засчитывать задачу по данным Apple Health: прошли 5000 шагов — галочка поставится сама. У остальных этого на витрине нет.</div></div>
+  <div class="finding"><b class="t">5. Экспорт своих же данных — редкость, и это странно.</b>
+    <div class="so">Забрать накопленное из приложения открыто предлагает только HabitKit — и бесплатно. У двух других на публичных страницах тема переноса данных просто не поднимается.</div></div>
+</section>
+
+<!-- ЦЕЛИ -->
+<section>
+  <h2><span class="n">02</span>Кого мы сравнивали</h2>
+  <div class="cards">
+    <div class="card"><b>HabitKit</b><p>Приложение одного разработчика. iPhone и Android. Бесплатно до 4 привычек, дальше — подписка или покупка «навсегда». Фишка — календарная сетка «как на GitHub». Заявлено: без аккаунта, работает офлайн.</p></div>
+    <div class="card"><b>Streaks</b><p>Только Apple: iPhone, iPad, Watch, Mac, Vision Pro. Платится один раз. Умеет сам отмечать задачи по данным Apple Health. Фишка — строгие серии: пропустил день — счётчик обнулился.</p></div>
+    <div class="card"><b>Habitica</b><p>Бесплатная «игра в жизнь»: аватар, питомцы, квесты, сражения с монстрами вместе с друзьями. Заявляет 4+ млн пользователей. Есть групповые планы за $9/мес. Нужна регистрация.</p></div>
+  </div>
+  <p class="lead" style="margin-bottom:0">Четвёртую цель (Finch) посмотреть не удалось — адрес сайта не открылся. Мы честно записали это в журнал вместо того, чтобы выдумывать.</p>
+</section>
+
+<!-- ТАБЛИЦА -->
+<section>
+  <h2><span class="n">03</span>Что умеют: таблица без иллюзий</h2>
+  <p class="lead">Значки — про <b>публичные страницы</b>, а не про недра приложений: <span class="yes">✓</span> обещают сами · <span class="part">◐</span> да, но с условием (платно / только часть) · <span class="no">✗</span> на витрине этого нет · <span class="unk">?</span> об этом вообще не говорят. Отсутствие на витрине не значит, что функции нет в приложении — значит, ею не хвастаются.</p>
+  <table>
+    <thead><tr><th>что проверяли</th><th class="c">HabitKit</th><th class="c">Streaks</th><th class="c">Habitica</th></tr></thead>
+    <tbody>
+      <tr><td><span class="fname">Серии дней (стрики)</span><span class="fplain">счётчик «N дней подряд» — главный двигатель привычек</span></td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c unk">? вместо них — уровни аватара</td></tr>
+      <tr><td><span class="fname">Сетка-календарь «как на GitHub»</span><span class="fplain">год привычки одним квадратным полотном</span></td><td class="c yes">✓ фирменная фишка</td><td class="c no">✗</td><td class="c no">✗</td></tr>
+      <tr><td><span class="fname">Виджеты</span><span class="fplain">отметить привычку с домашнего экрана, не открывая приложение</span></td><td class="c part">◐ только в платной версии</td><td class="c yes">✓</td><td class="c unk">?</td></tr>
+      <tr><td><span class="fname">Напоминания</span></td><td class="c part">◐ 1 бесплатное, 3 в платной</td><td class="c yes">✓</td><td class="c unk">?</td></tr>
+      <tr><td><span class="fname">Графики и статистика</span></td><td class="c part">◐ в платной версии</td><td class="c yes">✓</td><td class="c unk">?</td></tr>
+      <tr><td><span class="fname">Игра: аватар, питомцы, квесты</span></td><td class="c no">✗ и это позиция: «пропущенный день — просто пустая клетка»</td><td class="c no">✗</td><td class="c yes">✓ основа продукта</td></tr>
+      <tr><td><span class="fname">Друзья и команды</span></td><td class="c part">◐ поделиться картинкой серии</td><td class="c part">◐ общие задачи через iCloud</td><td class="c yes">✓ группы, совместные битвы</td></tr>
+      <tr><td><span class="fname">Работает без регистрации</span></td><td class="c yes">✓</td><td class="c part">◐ своего аккаунта нет, но нужен iCloud</td><td class="c no">✗ нужна</td></tr>
+      <tr><td><span class="fname">Работает без интернета</span></td><td class="c yes">✓</td><td class="c unk">?</td><td class="c unk">?</td></tr>
+      <tr><td><span class="fname">Можно забрать свои данные (экспорт)</span></td><td class="c yes">✓ бесплатно</td><td class="c unk">?</td><td class="c unk">?</td></tr>
+      <tr><td><span class="fname">Автоотметка по данным здоровья</span><span class="fplain">шаги, вода, тренировка засчитываются сами</span></td><td class="c no">✗</td><td class="c yes">✓ Apple Health</td><td class="c unk">?</td></tr>
+      <tr><td><span class="fname">Apple Watch</span></td><td class="c no">✗ прямо сказано «не добавим»</td><td class="c yes">✓</td><td class="c unk">?</td></tr>
+      <tr><td><span class="fname">Есть на Android</span></td><td class="c yes">✓</td><td class="c no">✗ только Apple</td><td class="c yes">✓ приложение + сайт</td></tr>
+      <tr><td><span class="fname">Как берут деньги</span></td><td class="c">бесплатно до 4 привычек; потом подписка <b>или</b> разовая покупка</td><td class="c">разовая покупка, «без подписки»</td><td class="c">бесплатно; группы $9/мес + $3/чел.</td></tr>
+    </tbody>
+  </table>
+  <div class="note">Дословные цитаты под каждое «✓» и «✗», цифровые отпечатки всех страниц и полный журнал — в приложении «Доказательства» внизу. Мы не верим лендингам на слово: мы их сохраняем и датируем.</div>
+</section>
+
+<!-- ВЫВОДЫ ПОДРОБНО -->
+<section>
+  <h2><span class="n">04</span>Пять находок — подробно и с цитатами</h2>
+
+  <h3>Находка 1. Синхронизация — боль, которую все обходят</h3>
+  <div class="quote">«Если автоматическая синхронизация между устройствами для вас важна — HabitKit её сейчас не предоставляет» <span class="src">— habitkit.app/pricing, 28.11.2026</span></div>
+  <div class="quote">«Ваши задачи синхронизируются между устройствами через iCloud» <span class="src">— streaks.app, 28.11.2026 (iCloud = только техника Apple)</span></div>
+  <p><b>Что это значит.</b> Три приложения — три разных компромисса, и ни одного решения «в лоб»: чтобы данные ходили между Android и iPhone без аккаунта у разработчика, сегодня нужно или смириться с ручным переносом (HabitKit), или жить в экосистеме Apple (Streaks), или завести аккаунт (Habitica).</p>
+
+  <h3>Находка 2. Подписочная усталость стала витриной</h3>
+  <div class="quote">«Разовая покупка, без подписки» <span class="src">— streaks.app, первый экран, 28.11.2026</span></div>
+  <div class="quote">«…премиум — это просто разовая покупка, и она того стоит!» <span class="src">— отзыв пользователя Google Play на лендинге habitkit.app, 28.11.2026</span></div>
+  <p><b>Что это значит.</b> «Купил и забыл» из скучной схемы оплаты превратилось в маркетинговый аргумент первого экрана. Если делаете продукт в этой категории — отношение к подписке придётся заявить явно: молчание теперь читается как «опять подписка».</p>
+
+  <h3>Находка 3. Приватность: слов много, доказательств ноль</h3>
+  <div class="quote">«Без аккаунта… без рекламы… напоминания срабатывают, только если вы сами попросите» <span class="src">— habitkit.app, 28.11.2026</span></div>
+  <div class="quote">«Общие задачи идут через iCloud и никогда — через наши серверы» <span class="src">— streaks.app, 28.11.2026</span></div>
+  <div class="quote">«В сегодняшнем мире кажется, что каждая компания хочет нажиться на ваших данных…» <span class="src">— habitica.com, первый абзац лендинга, 28.11.2026</span></div>
+  <p><b>Что это значит.</b> Все три говорят о приватности — и все три просят поверить на слово. Проверить «никогда через наши серверы» из цитаты невозможно. Это самая большая дыра доверия в категории — и ровно то место, где наш метод («утверждение = измерение + отпечаток») даёт преимущество.</p>
+
+  <h3>Находка 4. «Отметилось само» есть только в одном саду</h3>
+  <div class="quote">«Свяжите задачу с приложением Health, и Streaks отметит её, когда данные поступят: пройдите 5000 шагов, выпейте воды, закройте кольца активности» <span class="src">— streaks.app, 28.11.2026</span></div>
+  <p><b>Что это значит.</b> Автоматическое подтверждение привычки независимыми данными — сильнейший механизм удержания (человеку не нужно помнить о галочке). Но он заперт в экосистеме Apple. За её пределами — пусто.</p>
+
+  <h3>Находка 5. Ваши данные — у кого они вообще в руках?</h3>
+  <div class="quote">«Резервные копии, экспорт и импорт бесплатны для всех» <span class="src">— habitkit.app/pricing, 28.11.2026</span></div>
+  <p><b>Что это значит.</b> Только один из трёх открыто говорит: «заберёте своё в любой момент». Для приложения, в которое человек годами заносит свои привычки, это вопрос не удобства, а доверия. У двух других тема просто не поднимается — возможно, функция есть, но об этом не кричат; мы честно ставим «?».</p>
+</section>
+
+<!-- ИДЕИ -->
+<section>
+  <h2><span class="n">05</span>Если вы делаете свой трекер: пять незанятых идей</h2>
+  <p class="lead">Это не «скопируйте фичу». Это направления, которые следуют из находок выше. Придумать — полдела; реализовать придётся по-своему (чужой код и чужие тексты копировать нельзя — об этом наш IP-шлюз, вердикт стоит на каждой идее).</p>
+  <div class="idea"><b>Синк через свой файл.</b> Данные привычек синхронизируются через папку, которой владеет пользователь (его облако, его NAS) — разработчик не хранит ничего. <span class="tag">идея свободна · L0</span></div>
+  <div class="idea"><b>Переезд за 30 секунд.</b> Не «синхронизация вообще», а одноразовый перенос на новый телефон: отсканировал QR — привычки переехали. <span class="tag">идея свободна · L0</span></div>
+  <div class="idea"><b>Приватность с доказательствами.</b> Приложение само публикует отчёт: куда оно обращалось, что передавало — с цифровыми отпечатками. «Проверьте нас» вместо «поверьте нам». <span class="tag">идея свободна · L0</span></div>
+  <div class="idea"><b>Семейная доска без аккаунтов.</b> Общие привычки для семьи/команды по ссылке-приглашению, без регистрации каждого. <span class="tag">идея категории · L1</span></div>
+  <div class="idea"><b>«Отметилось само» вне Apple.</b> Привычка засчитывается, когда пришли данные из любого источника пользователя: фитнес-браслет, умный дом, таблица. <span class="tag">идея категории · L1</span></div>
+</section>
+
+<!-- КАК МЫ ЭТО СДЕЛАЛИ -->
+<section>
+  <h2><span class="n">06</span>Как мы это сделали (и почему нам можно верить)</h2>
+  <ul>
+    <li><b>Смотрели только витрину.</b> Публичные страницы сайтов. Не регистрировались, не логинились, ничего не обходили. Всё, что видел любой посетитель, видели и мы.</li>
+    <li><b>Спросили разрешения у роботов.</b> У каждого сайта есть файл robots.txt — правила для автоматических гостей. Мы прочитали их до первого запроса; все три сайта визит разрешают.</li>
+    <li><b>Не спамили.</b> 8 запросов за 2,5 минуты, пауза между запросами — 2 секунды. Представились своим именем: «SPROBA-Observer/0.1».</li>
+    <li><b>Сохраняли копии.</b> Каждая страница сохранена как есть, с цифровым отпечатком (sha256) и точным временем. Если кто-то усомнится в цитате — копию можно открыть и сверить.</li>
+    <li><b>Не выдумывали.</b> Не нашли данных — пишем «?». Сайт не открылся — пишем «не открылся». Это принцип: честное «не знаем» лучше красивой догадки.</li>
+  </ul>
+  <p class="lead" style="margin-top:14px"><b>Границы метода.</b> Мы видели витрину, а не само приложение: функции могли не попасть на сайт; цены в магазинах приложений на страницах не публикуются; данные собраны один раз, 28 ноября 2026 года, — со временем витрины меняются (за этим мы и планируем следить: повторный прогон покажет, что именно изменилось).</p>
+</section>
+
+<!-- ДОКАЗАТЕЛЬСТВА -->
+<section style="border-bottom:0">
+  <h2><span class="n">07</span>Доказательства</h2>
+  <p class="lead">Приложение для зануд (в хорошем смысле): журнал наблюдений, отпечатки страниц, юридическая оговорка.</p>
+  <details>
+    <summary>Журнал прогона и отпечатки страниц (sha256)</summary>
+    <table style="margin-top:10px">
+      <thead><tr><th>страница</th><th class="c">байт</th><th>sha256</th><th class="c">время UTC</th></tr></thead>
+      <tbody>
+        <tr><td>habitkit.app/</td><td class="c">148 258</td><td><span class="code">4496ecf2ebf7c1b1a9cfed8870e3d893…</span></td><td class="c">28.11 14:27:04</td></tr>
+        <tr><td>habitkit.app/pricing/</td><td class="c">66 352</td><td><span class="code">5010c1e873b4e189adc99698fa304fca…</span></td><td class="c">14:27:08</td></tr>
+        <tr><td>habitica.com/static/home (оболочка)</td><td class="c">4 144</td><td><span class="code">bc95a326300a2a68655aaa65c903b6cf…</span></td><td class="c">14:27:11</td></tr>
+        <tr><td>habitica.com/static/home (текст рендером)</td><td class="c">2 840</td><td><span class="code">bda87e3035d679a7f6c2522730e21a42…</span></td><td class="c">14:29:13</td></tr>
+        <tr><td>habitica.com/static/plans (текст рендером)</td><td class="c">2 004</td><td><span class="code">346f7c87e0f576dd448181152d9250f0…</span></td><td class="c">14:29:13</td></tr>
+        <tr><td>streaks.app/</td><td class="c">33 381</td><td><span class="code">8bb03ccd93c0996aff4d99b3a7cbdcee…</span></td><td class="c">14:27:19</td></tr>
+        <tr><td>robots.txt ×3</td><td class="c">—</td><td><span class="code">0b365dfdaf1321e5… · fc6194447f80bf46… · 1ddc143b2564b88c…</span></td><td class="c">14:27</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--ink-2);font-size:12.5px">Полный журнал: <span class="code">registry.jsonl</span> (12 записей: 4 проверки robots, 7 захватов, 1 отказ — finchself.com, DNS). Habitica — одностраничное приложение: «сырой» HTML содержит пустую оболочку, текст извлечён рендером; оболочка тоже сохранена. Машинный слой отчёта для программ и агентов: <span class="code">report.json</span>.</p>
+  </details>
+  <details>
+    <summary>Юридическая позиция и оговорки</summary>
+    <p style="color:var(--ink-2)">Метод: наблюдение только публичной поверхности (вариант A). Авторизация не использовалась; учётные записи не создавались; технические защиты не обходились; правила robots.txt прочитаны и соблюдены; частота запросов ограничена; наблюдатель подписан User-Agent. Хранятся только копии публичных страниц; персональные данные пользователей не собирались (имена в отзывах — публичные никнеймы магазинов, воспроизведены как цитаты). Назначение отчёта — аналитическое цитирование публичных заявлений; он не заменяет продукты-цели и <b>не является юридической консультацией</b>. Торговые марки принадлежат владельцам. Подпись агента по RFC 9421 и внешнее якорение журнала — в дорожной карте (пункты 2.21, 2.20).</p>
+  </details>
+</section>
+
+<footer>
+  SPROBA · Каждая фича — с доказательством. · Every claim, evidenced.<br>
+  Публичный отчёт v0.2 · категория «трекеры привычек» · наблюдение 28.11.2026 14:27–14:29 UTC · собрано на стадии S0 (наряд Н0.1)<br>
+  Этот отчёт — образец метода: те же данные, тот же журнал, но для любой категории приложений. Версия 0.1 отличалась языком — спасибо первому читателю за отзыв.
+</footer>
+</div></div>
+<script>
+document.getElementById("themeBtn").onclick=function(){
+  var h=document.documentElement, dark=h.getAttribute("data-theme")==="dark";
+  h.setAttribute("data-theme", dark?"light":"dark");
+  this.textContent="тема: "+(dark?"светлая":"тёмная");
+};
+</script>
+</body>
+</html>
