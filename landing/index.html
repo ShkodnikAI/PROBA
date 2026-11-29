@@ -91,7 +91,7 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--
   <p class="big">SPROBA наблюдает публичные поверхности приложений и собирает отчёты, где у каждого утверждения есть цитата, дата и цифровой отпечаток страницы. Никаких «мне кажется» и пересказов чужих мнений.</p>
   <div class="cta">
     <a class="btn solid" href="report.html">Читать бесплатный отчёт →</a>
-    <a class="btn ghost" href="#preorder">Предзаказ Pro · $49</a>
+    <a class="btn ghost" href="#preorder">Забронировать цену $49</a>
   </div>
   <div class="trust">локальный инструмент · без облака · ваши данные у вас · $0 на инфраструктуру</div>
 </div>
@@ -154,9 +154,23 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--
         <li>имя в списке первых покупателей (по желанию)</li>
         <li>влияние на дорожную карту: ваши цели наблюдений — в приоритете</li>
       </ul>
-      <!-- ЗАМЕНИТЬ ПЕРЕД ПУБЛИКАЦИЕЙ: ссылка на Gumroad/Stripe Payment Link -->
-      <a class="btn solid" href="#" onclick="alert('Кнопка активируется после подключения платежей (Gumroad/Stripe Payment Link — вставьте URL в landing/index.html, блок #preorder).');return false;">Оформить предзаказ $49</a>
-      <p class="honest">Честно: деньги берутся один раз, подписки нет. Не запустимся — вернём. Платёж проводит Gumroad/Stripe (мы не храним данные карт).</p>
+      <form class="sub" name="preorder" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" style="display:block;margin-top:14px">
+        <p hidden><label>Не заполняйте это поле: <input name="bot-field"></label></p>
+        <input type="hidden" name="form-name" value="preorder">
+        <input type="text" name="name" placeholder="Как к вам обращаться" required aria-label="Имя" style="width:100%;box-sizing:border-box;margin:0 0 8px">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email" style="width:100%;box-sizing:border-box;margin:0 0 8px">
+        <textarea name="note" rows="2" placeholder="Хеш транзакции USDT, если уже оплатили — или ваш вопрос" aria-label="Комментарий" style="width:100%;box-sizing:border-box;margin:0 0 8px"></textarea>
+        <button class="btn solid" type="submit" style="width:100%">Забронировать цену $49</button>
+      </form>
+      <div style="border:1px solid var(--line-2);border-radius:var(--r);padding:12px;margin-top:12px;font-size:13.5px;color:var(--ink-2)">
+        <b style="color:var(--ink)">Оплатить сразу — 49 USDT (сеть TRC20):</b>
+        <div style="display:flex;gap:8px;align-items:center;margin:8px 0">
+          <code id="usdtAddr" style="flex:1;word-break:break-all;font:600 12px/1.5 var(--font-mono);background:var(--panel-2);border:1px solid var(--line);padding:8px;border-radius:var(--r);color:var(--ink)">TU6adaaFxJdmvXRT8fhu9w3NQJeNueUyJk</code>
+          <button class="btn ghost" id="copyAddr" type="button" style="white-space:nowrap;padding:10px 12px">копировать</button>
+        </div>
+        Отправьте ровно 49 USDT в сети TRON (TRC20) на адрес выше, затем впишите хеш транзакции в форму — так мы найдём платёж и закрепим лицензию Pro за вашей почтой.
+      </div>
+      <p class="honest">Честно: деньги берутся один раз, подписки нет. Не запустимся — вернём на тот же кошелёк. Оплата пока принимается вручную в USDT (TRC20); данные банковских карт мы не видим и не храним.</p>
     </div>
     <div class="card">
       <span class="n" style="font:700 12px var(--font-mono);color:var(--accent)">БЕСПЛАТНО · НАВСЕГДА</span>
@@ -167,8 +181,9 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--
         <li>водяной знак, без watch-режима и экспорта</li>
         <li>подписка на новые отчёты — форма справа</li>
       </ul>
-      <!-- ЗАМЕНИТЬ ПЕРЕД ПУБЛИКАЦИЕЙ: адрес формы (FormSubmit/Google Forms) -->
-      <form class="sub" action="https://formsubmit.co/CHANGE-ME@example.com" method="POST">
+      <form class="sub" name="subscribe" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+        <p hidden><label>Не заполняйте это поле: <input name="bot-field"></label></p>
+        <input type="hidden" name="form-name" value="subscribe">
         <input type="email" name="email" placeholder="you@example.com" required aria-label="Email">
         <button class="btn ghost" type="submit">Присылать отчёты</button>
       </form>
@@ -192,7 +207,7 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--
 
 <div class="wrap"><div class="foot">
   SPROBA · Каждая фича — с доказательством. · Every claim, evidenced.<br>
-  S0-стадия: продукт проектируется и проверяется спросом до написания продакшен-кода. Предзаказ — не продажа готового, а поддержка разработки с фиксацией цены.<br>
+  S0-стадия: продукт проектируется и проверяется спросом до написания продакшен-кода. Бронь цены — не продажа готового, а поддержка разработки с фиксацией цены. Оплата — вручную в USDT (TRC20) до подключения платёжного провайдера.<br>
   Отчёты — аналитическое цитирование публичных заявлений; не являются юридической консультацией. Торговые марки принадлежат владельцам.<br>
   © 2026 SPROBA · github.com/ShkodnikAI/PROBA · Apache-2.0 (ядро)
 </div></div>
@@ -208,6 +223,21 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
     if(t){e.preventDefault();t.scrollIntoView({behavior:"smooth"});}
   });
 });
+var copyBtn=document.getElementById("copyAddr");
+if(copyBtn){copyBtn.onclick=function(){
+  var t=document.getElementById("usdtAddr").textContent.trim();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){copyBtn.textContent="скопировано ✓";setTimeout(function(){copyBtn.textContent="копировать";},2500);},
+    function(){copyBtn.textContent="скопируйте вручную";});
+  } else {copyBtn.textContent="скопируйте вручную";}
+};}
+if(location.search.indexOf("success")>-1){
+  var b=document.createElement("div");
+  b.textContent="Спасибо! Заявка получена — ответим на указанную почту.";
+  b.setAttribute("style","position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);padding:12px 20px;border-radius:var(--r);z-index:99;font:600 14px var(--font-mono);max-width:90%;text-align:center");
+  document.body.appendChild(b);
+  setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);},7000);
+}
 </script>
 </body>
 </html>

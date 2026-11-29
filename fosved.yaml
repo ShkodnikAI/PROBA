@@ -1,0 +1,239 @@
+schema_version: 1
+slug: sproba
+name: SPROBA
+family: standalone
+repo: ShkodnikAI/PROBA
+visibility: public
+stage: idea
+summary:
+  tagline:
+    ru: Доказательная продуктовая разведка для инди — что конкуренты делают на самом деле
+    en: Evidence-based product intelligence for indie developers — what competitors actually ship
+  description:
+    ru: 'SPROBA — локальный инструмент для инди-разработчиков, который наблюдает публичную поверхность приложений
+      (сайты, видимые тексты, цены, открытые экраны) и строит сравнительные отчёты: матрица «у кого что есть», разрывы
+      категории, идеи для собственного продукта. Каждое утверждение в отчёте опирается на цитату, дату и sha256-отпечаток
+      сохранённой копии страницы; если данных нет, отчёт честно пишет «не знаем». Наблюдение идёт только за тем,
+      что видит обычный посетитель: без регистраций, без обхода защит, с соблюдением robots.txt и ограничением частоты
+      запросов. Чужой исходный код не читается ни в каком режиме, а защита от копирования чужих фич встроена в метод
+      (режим «чистой комнаты»). Проект в фазе проектирования и проверки спроса: документация и политика доступа
+      к инструментам открыты в репозитории, опубликован первый бесплатный отчёт, продакшен-код ядра ещё не пишется.
+      Разработку ведёт один владелец вместе с ИИ-агентами.'
+    en: 'SPROBA is a local tool for indie developers that observes the public surface of apps (websites, visible
+      text, prices, open screens) and builds comparative reports: a feature matrix, category gaps and ideas for
+      your own product. Every claim in a report is backed by a quote, a date and a sha256 fingerprint of the saved
+      page copy; when data is missing the report honestly says "we don''t know". Observation covers only what a
+      regular visitor sees: no registrations, no bypassing protections, respecting robots.txt and request-rate limits.
+      Other people''s source code is never read in any mode, and protection against copying competitors'' features
+      is built into the method (a clean-room regime). The project is in the design and demand-validation phase:
+      documentation and the tool-access policy layer are open in the repository, the first free public report is
+      out, and production core code is not being written yet. One owner runs it together with AI agents.'
+  features:
+    ru:
+    - 'Первый публичный отчёт: три трекера привычек, 14 фич, 5 разрывов категории — каждая находка с цитатой и отпечатком
+      страницы'
+    - Лендинг с подпиской на отчёты и ранней фиксацией цены (статический, без внешних зависимостей)
+    - 'Политика доступа к инструментам на языке Metalogos: шлюзы записи и чтения чужого кода, журнал действий; проверки
+      идут в CI'
+    - 'Сквозной пилот: шлюз → движок наблюдения → измерения → подписанный журнал → HTML-отчёт; 74 записи журнала
+      верифицированы извне'
+    - 'Документация проектирования опубликована целиком: стратегия, техспецификация, IP-политика, план тестирования'
+    en:
+    - 'First public report: three habit trackers, 14 features, 5 category gaps — every finding with a quote and
+      a page fingerprint'
+    - A landing page with a report subscription and early price lock (static, no external dependencies)
+    - 'A tool-access policy layer in Metalogos: write and third-party-code read gateways, an action ledger; checks
+      run in CI'
+    - 'An end-to-end pilot: gateway → observation engine → measurements → signed ledger → HTML report; 74 ledger
+      records verified externally'
+    - 'The full design documentation is public: strategy, tech spec, IP policy, testing plan'
+  not_yet:
+    ru:
+    - Ядро наблюдения (автоматические прогоны и сравнения) — спроектировано, не собрано
+    - Локальное приложение, CLI и интеграция с ИИ-агентами (MCP)
+    - Повторные прогоны с диффом публичной поверхности во времени
+    - Платная версия Pro
+    en:
+    - The observation core (automated runs and comparisons) — designed, not built
+    - A local app, CLI and AI-agent integration (MCP)
+    - Repeated runs with a diff of the public surface over time
+    - The paid Pro edition
+  highlights:
+    ru:
+    - Каждое утверждение — с цитатой, датой и sha256-отпечатком страницы; подменить задним числом нельзя
+    - «Не знаем» — первый класс результата, а не повод для догадки
+    - 'Только публичная витрина: без регистраций и обхода защит, с соблюдением robots.txt и частоты запросов'
+    - 'Анти-клонинг встроен в метод: «чистая комната» и генератор идей, который отказывается производить копии'
+    en:
+    - Every claim carries a quote, a date and a sha256 page fingerprint — nothing can be forged after the fact
+    - '"We don''t know" is a first-class result, not an excuse to guess'
+    - 'Public storefronts only: no registrations, no protection bypassing, robots.txt and rate limits respected'
+    - 'Anti-cloning is built into the method: a clean-room regime and an idea generator that refuses to produce
+      copies'
+tags:
+- product-intelligence
+- competitive-analysis
+- indie-developers
+- research
+- clean-room
+- open-source
+stack:
+  languages:
+  - Rust
+  - Metalogos
+  - TypeScript
+  frameworks:
+  - Tauri 2
+  - SvelteKit
+  infra:
+  - GitHub Actions
+  - Netlify
+  - SQLite
+  ai:
+  - LLM по ключу клиента
+  - MCP через ядро политик
+progress:
+  source: notes
+  milestones:
+  - title:
+      ru: 'Проектирование: стратегия, техспецификация, IP-политика'
+      en: 'Design: strategy, tech spec, IP policy'
+    status: done
+  - title:
+      ru: Политика доступа к инструментам (Metalogos, CI)
+      en: Tool-access policy layer (Metalogos, CI)
+    status: done
+  - title:
+      ru: Первый бесплатный публичный отчёт
+      en: First free public report
+    status: done
+  - title:
+      ru: 'Лендинг: деплой и первые подписки'
+      en: 'Landing page: deployment and first subscriptions'
+    status: in_progress
+  - title:
+      ru: 'Проверка спроса: подписки и интервью'
+      en: 'Demand validation: subscriptions and interviews'
+    status: in_progress
+  - title:
+      ru: Ядро наблюдения
+      en: Observation core
+    status: planned
+  - title:
+      ru: Дифф публичной поверхности во времени
+      en: Diff of the public surface over time
+    status: planned
+  next_step:
+    ru: Задеплоить лендинг и пройти двухнедельную проверку спроса (40 подписок, 15 интервью).
+    en: Deploy the landing page and complete a two-week demand check (40 subscriptions, 15 interviews).
+facts:
+  measured:
+  - label:
+      ru: Фич в первом отчёте
+      en: Features in the first report
+    value: '14'
+    basis:
+      ru: три сервиса, 8 запросов к публичным страницам, копии с sha256
+      en: three services, 8 requests to public pages, copies with sha256
+  - label:
+      ru: Разрывов категории
+      en: Category gaps
+    value: '5'
+    basis:
+      ru: сравнение заявлений сервисов на их публичных страницах
+      en: comparing the services' own claims on their public pages
+  - label:
+      ru: Групп тестов политики в CI
+      en: Policy test groups in CI
+    value: '5'
+    basis:
+      ru: прогон GitHub Actions, статус 5/5
+      en: GitHub Actions run, status 5/5
+  - label:
+      ru: Записей в подписанном журнале пилота
+      en: Records in the pilot's signed ledger
+    value: '74'
+    basis:
+      ru: внешняя верификация журнала
+      en: external ledger verification
+collect:
+  commit_stats: true
+  commit_messages: false
+  releases: false
+  issue_counts: true
+  issue_titles: false
+  ci_status: true
+  show_ci: false
+  deny_paths:
+  - '**/.env*'
+  - deploy/**
+  - landing/**
+  - s0/**
+  - reports/**
+  - policy/**
+  - docs/research/**
+links:
+  repo: https://github.com/ShkodnikAI/PROBA
+media:
+  screenshots: []
+relations:
+- slug: metalogos
+  kind: built_on
+  note:
+    ru: Политика доступа к инструментам и подписанный журнал действий построены на Metalogos (mlog)
+    en: The tool-access policy layer and signed action ledger are built on Metalogos (mlog)
+build_credit:
+  agents:
+  - Qwen
+  note:
+    ru: 'Работа идёт по схеме «задание, аудит, решение»: ИИ-агент выполняет задание, отдельный аудитор проверяет,
+      решение принимает владелец.'
+    en: 'Work follows a task, audit, decision scheme: an AI agent executes the task, a separate auditor reviews
+      it, the owner decides.'
+agent_guardrails:
+  never_discuss:
+  - Личные данные и контакты владельца
+  - Платёжные реквизиты, токены, доступы
+  - Сроки запуска и обещания
+  - Превосходные формулировки («лучший в мире») как факт
+  - Внутренняя рабочая терминология и номера рабочих документов
+  faq:
+  - q:
+      ru: Что такое SPROBA?
+      en: What is SPROBA?
+    a:
+      ru: 'Инструмент продуктовой разведки для инди-разработчиков: наблюдает публичные страницы конкурентов и строит
+        отчёты, где у каждого утверждения есть цитата и отпечаток сохранённой копии.'
+      en: 'A product-intelligence tool for indie developers: it observes competitors'' public pages and builds reports
+        where every claim has a quote and a fingerprint of the saved copy.'
+  - q:
+      ru: Можно ли пользоваться уже сейчас?
+      en: Can I use it today?
+    a:
+      ru: Нет, продукт в фазе проектирования и проверки спроса. Как пример результата доступен бесплатный публичный
+        отчёт.
+      en: Not yet — the product is in the design and demand-validation phase. A free public report shows what the
+        output will look like.
+  - q:
+      ru: Это промышленный шпионаж?
+      en: Is this industrial espionage?
+    a:
+      ru: 'Нет. Наблюдаются только страницы, которые видит обычный посетитель: без регистраций и обхода защит, с
+        соблюдением robots.txt. Чужой исходный код не читается.'
+      en: 'No. Only pages a regular visitor sees are observed: no registrations, no bypassing protections, robots.txt
+        respected. Other people''s source code is never read.'
+  - q:
+      ru: Кто это делает?
+      en: Who builds it?
+    a:
+      ru: Один владелец вместе с ИИ-агентами, по схеме «задание, аудит, решение». Разработка открыта в репозитории.
+      en: One owner together with AI agents, following a task, audit, decision scheme. Development is open in the
+        repository.
+published:
+  ready: false
+  blockers:
+  - Владелец подтверждает visibility (public) и список collect.deny_paths
+  - Владелец добавляет репозиторий ShkodnikAI/PROBA в GitHub App (только чтение)
+  - Переписать README репозитория без внутренней терминологии (фильтр коллектора её не пропускает)
+  - Задеплоить лендинг и добавить его адрес в links.demo
+  - Подготовить логотип проекта 256×256 (web/public/projects/sproba.png; знак есть в репозитории, brand/mark.svg)
