@@ -19,6 +19,8 @@ pub enum AdapterError {
     Handshake,
     VersionMismatch { got: String, want: String },
     Project(String),
+    Evidence(String),
+    Compliance(String),
 }
 
 impl fmt::Display for AdapterError {
@@ -30,6 +32,8 @@ impl fmt::Display for AdapterError {
                 write!(f, "версия движка {got} != закреплённой {want}; бинарник отклонён")
             }
             AdapterError::Project(s) => write!(f, "модель проекта: {s}"),
+            AdapterError::Evidence(s) => write!(f, "хранилище доказательств: {s}"),
+            AdapterError::Compliance(s) => write!(f, "комплаенс: {s}"),
         }
     }
 }
@@ -37,6 +41,12 @@ impl fmt::Display for AdapterError {
 impl From<std::io::Error> for AdapterError {
     fn from(e: std::io::Error) -> Self {
         AdapterError::Io(e)
+    }
+}
+
+impl From<rusqlite::Error> for AdapterError {
+    fn from(e: rusqlite::Error) -> Self {
+        AdapterError::Evidence(e.to_string())
     }
 }
 

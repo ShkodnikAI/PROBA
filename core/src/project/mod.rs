@@ -23,7 +23,7 @@ pub struct Project {
 }
 
 impl Project {
-    pub const DIRS: [&'static str; 4] = ["targets", "runs", "reports", "inbox"];
+    pub const DIRS: [&'static str; 5] = ["targets", "runs", "reports", "inbox", "cas"];
 
     pub fn create(root: &Path, name: &str) -> Result<Project, AdapterError> {
         for d in Self::DIRS {
@@ -62,10 +62,28 @@ impl Project {
     pub fn dir(&self, which: &str) -> PathBuf {
         self.root.join(which)
     }
+
+    /// Append-only журнал решений человека (док. 06 §2.4: journal/).
+    pub fn append_decision(&self, line: &str) -> Result<(), AdapterError> {
+        use std::io::Write;
+        let mut f = fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(self.root.join("decisions.log"))?;
+        writeln!(f, "{line}")?;
+        Ok(())
+    }
+
+    pub fn now_unix() -> i64 {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs() as i64)
+            .unwrap_or(0)
+    }
 }
 
 /// Грегорианская дата из unix-времени (алгоритм Хиннанта), без внешних крейтов.
-fn today() -> String {
+pub(crate) fn today() -> String {
     let secs = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_secs() as i64)
