@@ -16,6 +16,11 @@ mkdir -p "$SBX/out"
 trap 'rm -rf "$SBX"' EXIT
 FAILED=0
 fail(){ echo "FAIL: $1"; FAILED=1; }
+diag(){ echo "   DIAG[$1]: rc=$2"; echo "$3" | head -25 | sed 's/^/   | /'; ls -laR "$SBX" 2>&1 | head -20 | sed 's/^/   ls /'; }
+
+echo "== 0. Окружение"
+"$MLOG" --version 2>&1 | head -2 | sed 's/^/   /'
+uname -sr | sed 's/^/   kernel: /'; id -un | sed 's/^/   user: /'
 
 echo "== 1. Статика: производственные политики обязаны быть зелёными"
 for f in sproba_gateway.mlog write_gateway.mlog; do
@@ -48,11 +53,13 @@ src = src.replace('flow Main { input: String = "" -> Dump -> output }',
                   'flow Main { input: String = "' + ti + '" -> Dump -> output }')
 pathlib.Path(sys.argv[2]).write_text(src, encoding="utf-8")
 PY
-( cd "$SBX" && "$MLOG" run raw_test.mlog >/dev/null 2>&1 )
+grep -q 'analysis_mode' "$SBX/raw_test.mlog" || fail "подстановка входа не сработала (raw_test.mlog)"
+run_out=$( cd "$SBX" && "$MLOG" run raw_test.mlog 2>&1 ); run_rc=$?
 if [ -s "$SBX/out/raw_dump.txt" ] && grep -q "clean-room" "$SBX/out/raw_dump.txt"; then
   echo "   OK: rawwrite реально пишет недоверенные байты (текущее состояние ядра)"
 else
   fail "rawwrite не записал файл — поведение ядра изменилось, пересмотреть меру"
+  diag "rawwrite run" "$run_rc" "$run_out"
 fi
 
 echo "== 4. Runtime шлюза записи: разрешённое пишем, контрабанда — отказ"
@@ -64,16 +71,19 @@ src = src.replace('flow Main { input: String = "" -> Dump -> output }',
                   'flow Main { input: String = "' + ti + '" -> Dump -> output }')
 pathlib.Path(sys.argv[2]).write_text(src, encoding="utf-8")
 PY
-out=$( cd "$SBX" && "$MLOG" run wg_test.mlog 2>&1 )
+grep -q 'analysis_mode' "$SBX/wg_test.mlog" || fail "подстановка входа не сработала (wg_test.mlog)"
+out=$( cd "$SBX" && "$MLOG" run wg_test.mlog 2>&1 ); rc4=$?
 if echo "$out" | grep -q "REFUSED: field not in the measurement allowlist"; then
   echo "   OK: поле вне белого списка отклонено в runtime"
 else
   fail "шлюз не отклонил поле вне белого списка"
+  diag "write_gateway run" "$rc4" "$out"
 fi
 if grep -q '"mode":"clean-room"' "$SBX/out/measures.jsonl" 2>/dev/null; then
   echo "   OK: разрешённое измерение записано в measures.jsonl"
 else
   fail "разрешённое измерение не записано"
+  diag "measures.jsonl" "$rc4" "$out"
 fi
 if grep -q "script" "$SBX/out/measures.jsonl" 2>/dev/null; then
   fail "недоверенный байт просочился в файл измерений"
