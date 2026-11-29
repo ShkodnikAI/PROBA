@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://proba-d4rq.netlify.app/sitemap.xml
