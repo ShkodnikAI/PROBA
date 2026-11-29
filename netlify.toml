@@ -1,0 +1,9 @@
+# Настройки деплоя Netlify (источник истины вместо настроек в UI).
+# Статика: публикуем папку landing/, команды сборки нет.
+[build]
+  publish = "landing"
+
+# Включить разбор HTML-форм при деплое (аналог кнопки "Enable form detection"):
+# без этого Netlify Forms не регистрирует формы и отправки уходят в 404.
+[build.processing]
+  ignore_html_forms = false
