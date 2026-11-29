@@ -10,6 +10,11 @@
 # ═══════════════════════════════════════════════════════════════════
 set -uo pipefail
 MLOG="${1:-./mlog}"
+# рантайм-шаги работают из песочницы (cd "$SBX") — путь к mlog обязан быть абсолютным
+case "$MLOG" in
+  /*) ;;
+  *) MLOG="$(readlink -f "$MLOG" 2>/dev/null || printf '%s' "$MLOG")" ;;
+esac
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 SBX="$(mktemp -d)"
 mkdir -p "$SBX/out"
