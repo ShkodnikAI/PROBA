@@ -1,0 +1,10 @@
+// M1-11 (mlog 0.40.1): write_file ПЕРЕЗАПИСЫВАЕТ файл, а не дописывает.
+// Ожидание при наивной модели «журнал = серия write_file»: в out/probe.txt
+// две строки. Факт: только «second» (7 байт), оба вызова вернули «ok».
+// Запуск: mkdir -p out && mlog run m1_11_write_overwrite.mlog && cat out/probe.txt
+pattern P(raw: String<public, trusted>) -> String {
+  let a = write_file("out/probe.txt", "first\n")
+  let b = write_file("out/probe.txt", "second\n")
+  return to_string(a) + " " + to_string(b)
+}
+flow Main { input: String = "" -> P -> output }

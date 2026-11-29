@@ -28,7 +28,7 @@ echo "== 0. Окружение"
 uname -sr | sed 's/^/   kernel: /'; id -un | sed 's/^/   user: /'
 
 echo "== 1. Статика: производственные политики обязаны быть зелёными"
-for f in sproba_gateway.mlog write_gateway.mlog; do
+for f in sproba_gateway.mlog write_gateway.mlog read_log_gateway.mlog; do
   if "$MLOG" check "$ROOT/$f" 2>/dev/null | grep -q "OK: no issues found"; then
     echo "   OK check: $f"
   else
@@ -96,9 +96,38 @@ else
   echo "   OK: попытка протащить сырой blob в файл не попала"
 fi
 
+echo "== 5. Шлюз журнала чтения Я1 (Д9): факты пишутся, фрагмент кода — нет"
+python3 - "$ROOT/read_log_gateway.mlog" "$SBX/rl_test.mlog" <<'PY'
+import sys, pathlib
+src = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+ti = '{\\"read_session\\":\\"rs-test-001\\",\\"tier\\":\\"Y1c\\",\\"target_license\\":\\"GPL-3.0\\",\\"spec_id\\":\\"y1-test-v1\\",\\"source_accessed\\":\\"https://example.test/repo@abc123\\",\\"code_fragment\\":\\"<script>stolen</script>\\"}'
+src = src.replace('flow Main { input: String = "" -> Dump -> output }',
+                  'flow Main { input: String = "' + ti + '" -> Dump -> output }')
+pathlib.Path(sys.argv[2]).write_text(src, encoding="utf-8")
+PY
+grep -q 'read_session' "$SBX/rl_test.mlog" || fail "подстановка входа не сработала (rl_test.mlog)"
+out=$( cd "$SBX" && "$MLOG" run rl_test.mlog 2>&1 ); rc5=$?
+if echo "$out" | grep -q "REFUSED: field not in the read-log allowlist"; then
+  echo "   OK: фрагмент чужого кода отклонён шлюзом журнала чтения"
+else
+  fail "шлюз журнала чтения не отклонил поле вне белого списка"
+  diag "read_log_gateway run" "$rc5" "$out"
+fi
+if grep -q '"spec_id":"y1-test-v1"' "$SBX/out/read_log.jsonl" 2>/dev/null; then
+  echo "   OK: факты сессии чтения записаны в read_log.jsonl"
+else
+  fail "факты сессии чтения не записаны"
+  diag "read_log.jsonl" "$rc5" "$out"
+fi
+if grep -q "script" "$SBX/out/read_log.jsonl" 2>/dev/null; then
+  fail "фрагмент кода просочился в журнал чтения"
+else
+  echo "   OK: попытка протащить чужой код в журнал не попала"
+fi
+
 echo
 if [ "$FAILED" -eq 0 ]; then
-  echo "НАБОР Н1.0: PASS (4/4 группы, все сигналы положительные)"
+  echo "НАБОР Н1.0: PASS (5/5 группы, все сигналы положительные)"
   exit 0
 else
   echo "НАБОР Н1.0: FAIL"

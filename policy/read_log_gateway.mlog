@@ -1,0 +1,54 @@
+// ═══════════════════════════════════════════════════════════════════
+// SPROBA · Шлюз журнала чтения кода Я1 (Д9 / ADR-24, док 03 §4.1 ред. 2) — v1.0
+//
+// Зачем отдельный шлюз: журнал чтения чужого кода — не измерения наблюдения.
+// У него свой состав разрешённых полей и свой файл (out/read_log.jsonl),
+// поэтому граница протокола видна в артефактах: здесь фиксируются ФАКТЫ О
+// СЕССИИ (что читали, ярус, лицензия, какая спека вышла, какой источник),
+// а не прочитанное содержимое. Фрагмент чужого кода сюда не проходит по
+// двум причинам: его нет в белом списке полей, и под него нет параметра в
+// сигнатуре (урок M1-5: файл — не граница распространения).
+//
+// Одна сессия = одна строка журнала (JSON-объект). Причина: write_file в
+// mlog 0.40.1 ПЕРЕЗАПИСЫВАЕТ файл, а не дописывает (находка M1-11, проверено
+// запуском 29.11.2026) — строка сначала собирается из разрешённых фрагментов,
+// затем пишется одной операцией.
+//
+// Метки явные (Т1): field — из нашего кода (trusted), value — недоверенное;
+// решение if принимается только по trusted-полю (иначе [UNTRUSTED_DECISION]).
+// Имена не содержат «secret» (эвристика M1-9). contains() — только String×
+// String (M1-10); токены обрамлены «|» — точное совпадение имени поля.
+// ═══════════════════════════════════════════════════════════════════
+
+profile capability { allow_carrier: "exec_argv" }
+entity engine: String = "/usr/local/bin/craft-anything-cli"
+
+// Белый список на уровне поля: возвращает либо JSON-фрагмент "field":value
+// для строки журнала, либо отказ. Решение — только по trusted-имени поля.
+pattern FieldFrag(field: String<public, trusted>, value: String<public, untrusted>) -> String {
+  let allowed = contains("|read_session|tier|target_id|target_license|source_accessed|spec_id|observed_at|report_id|", "|" + field + "|")
+  if allowed { return "\"" + field + "\":" + value }
+  return "REFUSED: field not in the read-log allowlist"
+}
+
+// Единственная дверь в файл журнала: одна собранная строка, один write_file.
+pattern WriteJournal(line: String<public, untrusted>) -> String {
+  return write_file("out/read_log.jsonl", line)
+}
+
+// Демонстрация и самозащита: попытка протащить в журнал фрагмент чужого кода
+// (поле code_fragment) отклоняется по белому списку и в строку не попадает —
+// журнал хранит факт чтения и ссылку на спеку, а не прочитанный код.
+pattern Dump(raw: String<public, untrusted>) -> String {
+  let obj = parse_json(raw)
+  let f1 = FieldFrag("read_session", "\"" + to_string(json_get(obj, "read_session")) + "\"")
+  let f2 = FieldFrag("tier", "\"" + to_string(json_get(obj, "tier")) + "\"")
+  let f3 = FieldFrag("target_license", "\"" + to_string(json_get(obj, "target_license")) + "\"")
+  let f4 = FieldFrag("spec_id", "\"" + to_string(json_get(obj, "spec_id")) + "\"")
+  let f5 = FieldFrag("source_accessed", "\"" + to_string(json_get(obj, "source_accessed")) + "\"")
+  let smuggled = FieldFrag("code_fragment", "\"" + to_string(json_get(obj, "code_fragment")) + "\"")
+  let w = WriteJournal("{" + f1 + "," + f2 + "," + f3 + "," + f4 + "," + f5 + "}\n")
+  return to_string(w) + " | " + to_string(smuggled)
+}
+
+flow Main { input: String = "" -> Dump -> output }

@@ -33,6 +33,10 @@ template R(ev: String) -> Html { <html><body><pre>{{ ev }}</pre></body></html> }
 // Поля read_session|target_license|spec_id|source_accessed — журнал яруса Я1
 // протокола чтения чужого кода (Д9, ADR-24, док 03 §4.1 ред. 2): факт чтения,
 // лицензия цели, ид спеки и источник фиксируются машинно, а не комментарием.
+// ВНИМАНИЕ (находка M1-11, 29.11.2026): write_file в mlog 0.40.1 ПЕРЕЗАПИСЫВАЕТ
+// файл, а не дописывает — накопительный журнал собирать в одну строку/один
+// вызов (образец — policy/read_log_gateway.mlog), иначе все записи кроме
+// последней молча теряются при «ok» в ответе.
 pattern WriteMeasure(field: String<public, trusted>, value: String<public, untrusted>) -> String {
   // contains(haystack, needle) — substring-проверка (runtime-семантика mlog 0.40.1
   // подтверждена запуском 28.11.2026: List-аргумент отклоняется [TYPE_MISMATCH]).
