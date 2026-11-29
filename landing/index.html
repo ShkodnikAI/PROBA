@@ -93,7 +93,7 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--
   <span class="spacer"></span>
   <a class="lnk" href="#report">отчёт</a>
   <a class="lnk" href="#how">метод</a>
-  <a class="lnk" href="#preorder">предзаказ</a>
+  <a class="lnk" href="#waitlist">лист ожидания</a>
   <button class="theme-btn" id="themeBtn" aria-label="Переключить тему">тема</button>
 </div></div></header>
 
@@ -106,7 +106,7 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--
   <p class="big">SPROBA наблюдает публичные поверхности приложений и собирает отчёты, где у каждого утверждения есть цитата, дата и цифровой отпечаток страницы. Никаких «мне кажется» и пересказов чужих мнений.</p>
   <div class="cta">
     <a class="btn solid" href="report.html">Читать бесплатный отчёт →</a>
-    <a class="btn ghost" href="#preorder">Забронировать цену $49</a>
+    <a class="btn ghost" href="#waitlist">Получить продукт первым →</a>
   </div>
   <div class="trust">локальный инструмент · без облака · ваши данные у вас · $0 на инфраструктуру</div>
 </div>
@@ -154,38 +154,30 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--
   </div>
 </section>
 
-<!-- ПРЕДЗАКАЗ -->
-<section id="preorder">
-  <h2>Предзаказ: станьте первым</h2>
-  <p class="lead">Продукт в разработке — все три волны спроектированы, сборка начинается после того, как мы убедимся, что это нужно живым людям. Предзаказ — способ сказать «нужно» и зафиксировать цену.</p>
+<!-- ЛИСТ ОЖИДАНИЯ -->
+<section id="waitlist">
+  <h2>Лист ожидания: станьте первым</h2>
+  <p class="lead">Продукт ещё не готов, и мы честно не берём за него денег. Регистрация в лист ожидания — способ получить SPROBA раньше всех и серьёзный бонус: один персональный отчёт по вашей категории (ваши конкуренты), сделанный по методу SPROBA вручную и бесплатно.</p>
   <div class="price">
     <div class="card">
-      <span class="n" style="font:700 12px var(--font-mono);color:var(--accent)">PRO · НАВСЕГДА</span>
-      <div class="amt">$49</div>
-      <div class="was">в релизе $79</div>
+      <span class="n" style="font:700 12px var(--font-mono);color:var(--accent)">ЛИСТ ОЖИДАНИЯ · БЕСПЛАТНО</span>
+      <div class="amt">$0</div>
+      <div class="was" style="text-decoration:none">денег не берём, пока продукт не готов</div>
       <ul>
-        <li>лицензия Pro на 1 место, обновления 12 месяцев</li>
-        <li>локальное приложение + CLI + интеграция с AI-агентами (MCP)</li>
-        <li>имя в списке первых покупателей (по желанию)</li>
-        <li>влияние на дорожную карту: ваши цели наблюдений — в приоритете</li>
+        <li>доступ к продукту — в первой волне релиза, по порядку регистрации</li>
+        <li><b>бонус:</b> один персональный отчёт по вашей категории — ваши конкуренты, их фичи и разрывы, с цитатами и отпечатками страниц</li>
+        <li>ваши цели наблюдений — в приоритете дорожной карты</li>
+        <li>по желанию — имя в списке первых сторонников</li>
       </ul>
-      <form class="sub" name="preorder" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" style="display:block;margin-top:14px">
+      <form class="sub" name="waitlist" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" style="display:block;margin-top:14px">
         <p hidden><label>Не заполняйте это поле: <input name="bot-field"></label></p>
-        <input type="hidden" name="form-name" value="preorder">
+        <input type="hidden" name="form-name" value="waitlist">
         <input type="text" name="name" placeholder="Как к вам обращаться" required aria-label="Имя" style="width:100%;box-sizing:border-box;margin:0 0 8px">
         <input type="email" name="email" placeholder="you@example.com" required aria-label="Email" style="width:100%;box-sizing:border-box;margin:0 0 8px">
-        <textarea name="note" rows="2" placeholder="Хеш транзакции USDT, если уже оплатили — или ваш вопрос" aria-label="Комментарий" style="width:100%;box-sizing:border-box;margin:0 0 8px"></textarea>
-        <button class="btn solid" type="submit" style="width:100%">Забронировать цену $49</button>
+        <textarea name="category" rows="2" placeholder="Что вы делаете и за какими конкурентами наблюдать в вашем бонус-отчёте?" aria-label="Ваша категория" style="width:100%;box-sizing:border-box;margin:0 0 8px"></textarea>
+        <button class="btn solid" type="submit" style="width:100%">Встать в лист ожидания</button>
       </form>
-      <div style="border:1px solid var(--line-2);border-radius:var(--r);padding:12px;margin-top:12px;font-size:13.5px;color:var(--ink-2)">
-        <b style="color:var(--ink)">Оплатить сразу — 49 USDT (сеть TRC20):</b>
-        <div style="display:flex;gap:8px;align-items:center;margin:8px 0">
-          <code id="usdtAddr" style="flex:1;word-break:break-all;font:600 12px/1.5 var(--font-mono);background:var(--panel-2);border:1px solid var(--line);padding:8px;border-radius:var(--r);color:var(--ink)">TU6adaaFxJdmvXRT8fhu9w3NQJeNueUyJk</code>
-          <button class="btn ghost" id="copyAddr" type="button" style="white-space:nowrap;padding:10px 12px">копировать</button>
-        </div>
-        Отправьте ровно 49 USDT в сети TRON (TRC20) на адрес выше, затем впишите хеш транзакции в форму — так мы найдём платёж и закрепим лицензию Pro за вашей почтой.
-      </div>
-      <p class="honest">Честно: деньги берутся один раз, подписки нет. Не запустимся — вернём на тот же кошелёк. Оплата пока принимается вручную в USDT (TRC20); данные банковских карт мы не видим и не храним.</p>
+      <p class="honest">Честно: это не покупка и не бронь цены. Никаких денег и никаких обязательств с вашей стороны. Порядок монетизации мы открыто обсудим, когда продуктом можно будет пользоваться.</p>
     </div>
     <div class="card">
       <span class="n" style="font:700 12px var(--font-mono);color:var(--accent)">БЕСПЛАТНО · НАВСЕГДА</span>
@@ -205,6 +197,16 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--
       <p class="honest">Без спама: только новые публичные отчёты. Отписка одним письмом.</p>
     </div>
   </div>
+  <div class="card" style="margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+    <div style="flex:1;min-width:260px">
+      <span class="n" style="font:700 12px var(--font-mono);color:var(--accent)">СПАСИБО НА КОФЕ ☕</span>
+      <p style="margin:6px 0 0;font-size:14px;color:var(--ink-2)">Если бесплатный отчёт сэкономил вам час работы — угостите команду чашечкой кофе. Добровольно, любая сумма (кофе ≈ 3–5 USDT в сети TRC20). Это не покупка: не даёт лицензий и не влияет на дорожную карту.</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex:1;min-width:260px">
+      <code id="usdtAddr" style="flex:1;word-break:break-all;font:600 12px/1.5 var(--font-mono);background:var(--panel-2);border:1px solid var(--line);padding:8px;border-radius:var(--r);color:var(--ink)">TU6adaaFxJdmvXRT8fhu9w3NQJeNueUyJk</code>
+      <button class="btn ghost" id="copyAddr" type="button" style="white-space:nowrap;padding:10px 12px">копировать</button>
+    </div>
+  </div>
 </section>
 
 <!-- ДОВЕРИЕ -->
@@ -222,7 +224,7 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--
 
 <div class="wrap"><div class="foot">
   SPROBA · Каждая фича — с доказательством. · Every claim, evidenced.<br>
-  S0-стадия: продукт проектируется и проверяется спросом до написания продакшен-кода. Бронь цены — не продажа готового, а поддержка разработки с фиксацией цены. Оплата — вручную в USDT (TRC20) до подключения платёжного провайдера.<br>
+  S0-стадия: продукт проектируется и проверяется спросом до написания продакшен-кода. Регистрация в лист ожидания — не покупка: денег не берём, пока продукт не готов. «Кофе» в USDT (TRC20) — добровольная благодарность без лицензий и обещаний.<br>
   Отчёты — аналитическое цитирование публичных заявлений; не являются юридической консультацией. Торговые марки принадлежат владельцам.<br>
   © 2026 SPROBA · github.com/ShkodnikAI/PROBA · Apache-2.0 (ядро)
 </div></div>

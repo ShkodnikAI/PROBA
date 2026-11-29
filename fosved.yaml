@@ -32,7 +32,7 @@ summary:
     ru:
     - 'Первый публичный отчёт: три трекера привычек, 14 фич, 5 разрывов категории — каждая находка с цитатой и отпечатком
       страницы'
-    - Лендинг с подпиской на отчёты и ранней фиксацией цены (статический, без внешних зависимостей)
+    - Лендинг с подпиской на отчёты и бесплатным листом ожидания первых пользователей (статический, без внешних зависимостей)
     - 'Политика доступа к инструментам на языке Metalogos: шлюзы записи и чтения чужого кода, журнал действий; проверки
       идут в CI'
     - 'Сквозной пилот: шлюз → движок наблюдения → измерения → подписанный журнал → HTML-отчёт; 74 записи журнала
@@ -41,7 +41,7 @@ summary:
     en:
     - 'First public report: three habit trackers, 14 features, 5 category gaps — every finding with a quote and
       a page fingerprint'
-    - A landing page with a report subscription and early price lock (static, no external dependencies)
+    - A landing page with a report subscription and a free waitlist for first users (static, no external dependencies)
     - 'A tool-access policy layer in Metalogos: write and third-party-code read gateways, an action ledger; checks
       run in CI'
     - 'An end-to-end pilot: gateway → observation engine → measurements → signed ledger → HTML report; 74 ledger
