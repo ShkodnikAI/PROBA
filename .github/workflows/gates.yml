@@ -156,3 +156,25 @@ jobs:
           pos=$(./bin/mlog run docs/contrib/repro/m1_4_render_pos.mlog 2>&1) || true
           echo "$pos"
           echo "$pos" | grep -q "<p>one / two</p>"
+
+  core:
+    name: core (Н1.1: адаптер ↔ движок 0.3.0)
+    runs-on: ubuntu-latest
+    env:
+      SPROBA_CA_BIN: ${{ github.workspace }}/ca/bin/craft-anything-cli
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Download pinned engine binary
+        run: |
+          set -euo pipefail
+          URL=$(python3 -c "import re,io;print(re.search(r'tarball_url = \"(.*?)\"", io.open('versions.toml',encoding='utf-8').read()).group(1))")
+          SHA=$(python3 -c "import re,io;print(re.search(r'tarball_sha256 = \"(.*?)\"", io.open('versions.toml',encoding='utf-8').read()).group(1))")
+          curl -sSL -o ca.tar.gz "$URL"
+          echo "$SHA  ca.tar.gz" | sha256sum -c -
+          tar xzf ca.tar.gz
+          mkdir -p ca/bin
+          cp craft-anything-0.3.0-linux-x86_64/bin/craft-anything-cli ca/bin/
+          chmod +x "$SPROBA_CA_BIN"
+      - name: cargo test (core)
+        run: cargo test --manifest-path core/Cargo.toml -- --nocapture

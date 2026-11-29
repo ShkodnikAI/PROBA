@@ -1,0 +1,17 @@
+[package]
+name = "sproba-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "SPROBA core: адаптер движка чистой комнаты, модель проекта, фикстуры (Волна 1, Н1.1)"
+license = "Apache-2.0"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hex = "0.4"
+toml = "0.8"
+
+[dev-dependencies]
+tempfile = "3"
