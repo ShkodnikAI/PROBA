@@ -168,8 +168,8 @@ jobs:
       - name: Download pinned engine binary
         run: |
           set -euo pipefail
-          URL=$(grep -m1 'tarball_url' versions.toml | cut -d'\"' -f2)
-          SHA=$(grep -m1 'tarball_sha256' versions.toml | cut -d'\"' -f2)
+          URL=$(grep -m1 'tarball_url' versions.toml | cut -d'"' -f2)
+          SHA=$(grep -m1 'tarball_sha256' versions.toml | cut -d'"' -f2)
           echo "pin: $SHA"
           curl -sSL -o ca.tar.gz "$URL"
           echo "$SHA  ca.tar.gz" | sha256sum -c -
