@@ -2,7 +2,7 @@
 //! Без переменной тест честно пропускается (CI получит бинарник в Н1.2).
 use std::path::PathBuf;
 
-use sproba_core::adapter::EngineAdapter;
+use sproba_core::adapter::{AdapterError, EngineAdapter};
 use sproba_core::fixtures::ToolsFixture;
 
 #[test]
@@ -40,4 +40,27 @@ fn wrong_version_is_rejected() {
     // проверяем на заведомо отсутствующем пути (io-ошибка), пин-ветка покрыта юнит-логикой pins.
     let missing = PathBuf::from("/nonexistent/craft-anything-cli");
     assert!(sproba_core::adapter::EngineAdapter::connect(&missing).is_err());
+}
+
+#[test]
+fn policy_whitelist_blocks_forbidden_tools() {
+    let bin = match std::env::var("SPROBA_CA_BIN") {
+        Ok(v) => std::path::PathBuf::from(v),
+        Err(_) => {
+            eprintln!("SKIP: SPROBA_CA_BIN не задан");
+            return;
+        }
+    };
+    let mut adapter = EngineAdapter::connect(&bin).expect("handshake");
+    // C9: rebuild* не вызывается никогда; всё вне белого списка — до вызова процесса
+    for tool in ["rebuild_check", "frida_attach", "adb_shell"] {
+        let err = adapter
+            .call_tool(tool, &serde_json::json!({}))
+            .expect_err(&format!("{tool} должен быть отклонён"));
+        assert!(matches!(err, AdapterError::NotPermitted(_)), "{tool}: {err:?}");
+    }
+    // белый список реально работает
+    let v = adapter.call_tool("list_toolsets", &serde_json::json!({})).expect("list_toolsets");
+    assert!(v.get("content").is_some());
+    adapter.close();
 }

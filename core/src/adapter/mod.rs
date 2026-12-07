@@ -21,6 +21,7 @@ pub enum AdapterError {
     Project(String),
     Evidence(String),
     Compliance(String),
+    NotPermitted(String),
 }
 
 impl fmt::Display for AdapterError {
@@ -34,6 +35,9 @@ impl fmt::Display for AdapterError {
             AdapterError::Project(s) => write!(f, "модель проекта: {s}"),
             AdapterError::Evidence(s) => write!(f, "хранилище доказательств: {s}"),
             AdapterError::Compliance(s) => write!(f, "комплаенс: {s}"),
+            AdapterError::NotPermitted(t) => {
+                write!(f, "NotPermittedByPolicy: инструмент {t} вне белого списка")
+            }
         }
     }
 }
@@ -55,6 +59,10 @@ pub struct ToolMeta {
     pub name: String,
     pub description: String,
 }
+
+/// Белый список инструментов адаптера (док. 06 §2.3): всё, что не в нём,
+/// отклоняется ДО вызова процесса. `rebuild*` запрещён безусловно (C9).
+pub const ALLOWED_TOOLS: &[&str] = &["list_toolsets", "enable_toolset", "web_page_show"];
 
 pub struct EngineAdapter {
     conn: McpConn,
@@ -108,6 +116,21 @@ impl EngineAdapter {
                     .to_string(),
             })
             .collect())
+    }
+
+    /// Вызов инструмента движка: белый список → tools/call → результат.
+    pub fn call_tool(&mut self, name: &str, args: &Value) -> Result<Value, AdapterError> {
+        if name.starts_with("rebuild") || !ALLOWED_TOOLS.contains(&name) {
+            return Err(AdapterError::NotPermitted(name.to_string()));
+        }
+        let resp = self
+            .conn
+            .request("tools/call", json!({ "name": name, "arguments": args }))
+            .ok_or(AdapterError::Handshake)?;
+        if let Some(err) = resp.get("error") {
+            return Err(AdapterError::Project(err.to_string()));
+        }
+        Ok(resp.get("result").cloned().unwrap_or(Value::Null))
     }
 
     pub fn close(self) {

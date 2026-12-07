@@ -3,6 +3,8 @@
 //! метаданные, чужие бинарники не хранятся), реестр — `store.db` (SQLite).
 //! Режим всегда clean-room (константа, альтернативы нет — Д1, C9);
 //! ограничения метода обязательны (принудительная честность).
+//! PII-редакция по умолчанию — на границе недоверенного текста: `add_text`
+//! (текстовые нагрузки) и коллектор 1.15 (текст страниц до извлечения).
 use std::fs;
 use std::path::PathBuf;
 
@@ -11,6 +13,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 use crate::adapter::AdapterError;
+use crate::pii;
 use crate::project::Project;
 
 /// Режим анализа — константа: у чистой комнаты нет альтернативы (Д1, C9).
@@ -73,7 +76,7 @@ pub fn sha256_hex(bytes: &[u8]) -> String {
 }
 
 pub struct EvidenceStore {
-    conn: Connection,
+    pub(crate) conn: Connection,
     cas: PathBuf,
 }
 
@@ -114,6 +117,17 @@ impl EvidenceStore {
                 ts INTEGER NOT NULL,
                 kind TEXT NOT NULL,
                 body TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS features (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                feature_id TEXT NOT NULL UNIQUE,
+                label TEXT NOT NULL,
+                taxonomy_code TEXT,
+                presence TEXT NOT NULL,
+                confidence REAL NOT NULL,
+                evidence TEXT NOT NULL,
+                signature TEXT NOT NULL UNIQUE,
+                source_kind TEXT NOT NULL
             );",
         )?;
         Ok(Self { conn, cas })
@@ -178,6 +192,33 @@ impl EvidenceStore {
         })
     }
 
+    /// Текстовый вход по умолчанию (док. 15 слой 4): PII-редакция ДО записи.
+    /// Структурированные нагрузки (JSON, собранный нашим кодом из уже
+    /// отредактированных полей) идут через `add` — слепая редакция целого
+    /// JSON ломала бы числа (метки времени, версии), это честная граница.
+    pub fn add_text(
+        &self,
+        tool: &str,
+        target_id: &str,
+        target_version: &str,
+        confidence: f32,
+        limitations: &[String],
+        payload_kind: PayloadKind,
+        text: &str,
+    ) -> Result<EvidenceRecord, AdapterError> {
+        let r = pii::redact(text);
+        if r.total > 0 {
+            self.journal(
+                "pii_redaction",
+                &format!(
+                    "tool={tool} target={target_id}@{target_version} замаскировано {}",
+                    r.describe()
+                ),
+            )?;
+        }
+        self.add(tool, target_id, target_version, confidence, limitations, payload_kind, r.text.as_bytes())
+    }
+
     pub fn get(&self, id: u64) -> Result<EvidenceRecord, AdapterError> {
         let raw: RawRow = self.conn.query_row(
             "SELECT ext_id, tool, target_id, target_version, sha256, mode, confidence, limitations, observed_at, payload_kind FROM evidence WHERE id = ?1",
@@ -229,6 +270,17 @@ impl EvidenceStore {
 
     pub fn count(&self) -> Result<u64, AdapterError> {
         Ok(self.conn.query_row("SELECT COUNT(*) FROM evidence", [], |r| r.get(0))?)
+    }
+
+    /// Все записи указанного вида полезной нагрузки (порядок вставки).
+    pub fn records_by_kind(&self, kind: PayloadKind) -> Result<Vec<EvidenceRecord>, AdapterError> {
+        let mut st = self
+            .conn
+            .prepare("SELECT id FROM evidence WHERE payload_kind = ?1 ORDER BY id")?;
+        let ids: Vec<u64> = st
+            .query_map(params![kind.as_str()], |r| r.get(0))?
+            .collect::<Result<Vec<u64>, _>>()?;
+        ids.into_iter().map(|id| self.get(id)).collect()
     }
 
     pub fn journal(&self, kind: &str, body: &str) -> Result<i64, AdapterError> {
