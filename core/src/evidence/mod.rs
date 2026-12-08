@@ -118,6 +118,17 @@ impl EvidenceStore {
                 kind TEXT NOT NULL,
                 body TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS ip_gate (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                feature_id TEXT NOT NULL UNIQUE,
+                borrow_level TEXT NOT NULL,
+                layers TEXT NOT NULL,
+                risk INTEGER NOT NULL,
+                reinterpretation_id INTEGER,
+                verdict TEXT NOT NULL,
+                decided_by TEXT NOT NULL,
+                decided_at INTEGER NOT NULL
+            );
             CREATE TABLE IF NOT EXISTS features (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 feature_id TEXT NOT NULL UNIQUE,
