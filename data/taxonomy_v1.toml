@@ -1,0 +1,220 @@
+# Таксономия SPROBA v1 (пункт 1.12, Волна 1) — слой L2, «это и есть продукт».
+# Три категории v1 (док. 02): продуктивность, привычки/трекеры, инструменты разработчика.
+# Правила нормализации применяются ко всем меткам до сопоставления (features::normalize_label):
+# строчный регистр, схлопывание пробелов, снятие хвостовой пунктуации; синонимы — RU/EN.
+# Файл утверждает человек (ворота Н1.4): approve() пишет pin в project.toml и журнал.
+# Версионирование: изменение кодов/состава = новая версия (2.13, Волна 2).
+
+[taxonomy]
+id = "sproba-taxonomy-v1"
+version = "1.0.0"
+categories = ["productivity", "habits", "devtools"]
+normalization = [
+  "lowercase",
+  "collapse-whitespace",
+  "strip-trailing-punctuation",
+  "alias-matching-ru-en",
+]
+
+# ── Продуктивность ────────────────────────────────────────────────
+[[entry]]
+code = "productivity.data"
+label = "data handling"
+category = "productivity"
+aliases = ["работа с данными", "данные", "data"]
+
+[[entry]]
+code = "productivity.data.export"
+label = "data export"
+category = "productivity"
+parent = "productivity.data"
+aliases = ["экспорт данных", "export", "csv export", "export csv", "выгрузка", "экспорт"]
+
+[[entry]]
+code = "productivity.data.import"
+label = "data import"
+category = "productivity"
+parent = "productivity.data"
+aliases = ["импорт данных", "import", "загрузка данных", "импорт"]
+
+[[entry]]
+code = "productivity.tasks"
+label = "task management"
+category = "productivity"
+aliases = ["управление задачами", "task manager", "to-do", "todo", "задачи", "task lists", "списки задач"]
+
+[[entry]]
+code = "productivity.calendar"
+label = "calendar and scheduling"
+category = "productivity"
+aliases = ["календарь", "расписание", "scheduling", "calendar", "calendar sync", "планирование"]
+
+[[entry]]
+code = "productivity.reminders"
+label = "reminders and notifications"
+category = "productivity"
+aliases = ["напоминания", "уведомления", "reminder", "reminders", "notifications"]
+
+[[entry]]
+code = "productivity.search"
+label = "search"
+category = "productivity"
+aliases = ["поиск", "full-text search", "полнотекстовый поиск"]
+
+[[entry]]
+code = "productivity.offline"
+label = "offline mode"
+category = "productivity"
+aliases = ["офлайн режим", "offline", "работа без сети", "офлайн"]
+
+[[entry]]
+code = "productivity.collab"
+label = "sharing and collaboration"
+category = "productivity"
+aliases = ["совместная работа", "общие списки", "collaboration", "sharing", "командная работа", "шаринг"]
+
+[[entry]]
+code = "productivity.integrations"
+label = "third-party integrations"
+category = "productivity"
+aliases = ["интеграции", "integrations", "связки", "zapier", "integration"]
+
+[[entry]]
+code = "productivity.templates"
+label = "templates"
+category = "productivity"
+aliases = ["шаблоны", "template", "templates", "готовые сценарии"]
+
+[[entry]]
+code = "productivity.ai"
+label = "ai assistant"
+category = "productivity"
+aliases = ["ии-помощник", "ai assistant", "искусственный интеллект", "ai suggestions", "умные подсказки", "ии"]
+
+# ── Привычки и трекеры ────────────────────────────────────────────
+[[entry]]
+code = "habits.insights"
+label = "insights"
+category = "habits"
+aliases = ["аналитика", "инсайты", "insights"]
+
+[[entry]]
+code = "habits.tracking"
+label = "habit tracking"
+category = "habits"
+aliases = ["трекинг привычек", "отслеживание привычек", "habit tracker", "трекер привычек", "трекер"]
+
+[[entry]]
+code = "habits.streaks"
+label = "streaks"
+category = "habits"
+aliases = ["серии", "стрики", "streak", "цепочки дней", "серии дней"]
+
+[[entry]]
+code = "habits.reminders"
+label = "habit reminders"
+category = "habits"
+aliases = ["напоминания о привычках", "reminder", "напоминания"]
+
+[[entry]]
+code = "habits.insights.stats"
+label = "statistics and charts"
+category = "habits"
+parent = "habits.insights"
+aliases = ["статистика", "графики", "charts", "statistics", "аналитика привычек"]
+
+[[entry]]
+code = "habits.insights.archive"
+label = "history and archive"
+category = "habits"
+parent = "habits.insights"
+aliases = ["архив", "история привычек", "history", "история", "archive"]
+
+[[entry]]
+code = "habits.widgets"
+label = "home screen widgets"
+category = "habits"
+aliases = ["виджеты", "widgets", "виджет на экран", "widget"]
+
+[[entry]]
+code = "habits.social"
+label = "social accountability"
+category = "habits"
+aliases = ["совместные цели", "accountability", "партнёр по привычке", "друзья", "social"]
+
+[[entry]]
+code = "habits.custom"
+label = "custom habits"
+category = "habits"
+aliases = ["свои привычки", "custom habits", "настраиваемые привычки", "своя привычка"]
+
+[[entry]]
+code = "habits.healthsync"
+label = "health platform sync"
+category = "habits"
+aliases = ["синхронизация с apple health", "google fit", "health sync", "здоровье", "apple health"]
+
+# ── Инструменты разработчика ──────────────────────────────────────
+[[entry]]
+code = "devtools.interfaces"
+label = "programmatic interfaces"
+category = "devtools"
+aliases = ["программные интерфейсы", "interfaces", "интерфейсы"]
+
+[[entry]]
+code = "devtools.interfaces.api"
+label = "public api"
+category = "devtools"
+parent = "devtools.interfaces"
+aliases = ["публичный api", "api", "rest api", "api доступ", "open api"]
+
+[[entry]]
+code = "devtools.interfaces.cli"
+label = "command line tool"
+category = "devtools"
+parent = "devtools.interfaces"
+aliases = ["консольная утилита", "cli", "командная строка", "terminal", "терминал"]
+
+[[entry]]
+code = "devtools.interfaces.mcp"
+label = "mcp server"
+category = "devtools"
+parent = "devtools.interfaces"
+aliases = ["mcp", "model context protocol", "mcp сервер"]
+
+[[entry]]
+code = "devtools.interfaces.sdk"
+label = "sdk and libraries"
+category = "devtools"
+parent = "devtools.interfaces"
+aliases = ["sdk", "библиотеки", "client libraries", "библиотека"]
+
+[[entry]]
+code = "devtools.webhooks"
+label = "webhooks"
+category = "devtools"
+aliases = ["вебхуки", "webhook", "уведомления по http", "hooks"]
+
+[[entry]]
+code = "devtools.ci"
+label = "ci/cd integration"
+category = "devtools"
+aliases = ["ci/cd", "интеграция с ci", "continuous integration", "github actions", "ci"]
+
+[[entry]]
+code = "devtools.git"
+label = "git integration"
+category = "devtools"
+aliases = ["интеграция с git", "git", "github integration", "версионирование", "github"]
+
+[[entry]]
+code = "devtools.docs"
+label = "documentation generation"
+category = "devtools"
+aliases = ["генерация документации", "docs generation", "документация api", "docs"]
+
+[[entry]]
+code = "devtools.testing"
+label = "testing tools"
+category = "devtools"
+aliases = ["инструменты тестирования", "testing", "test runners", "мок-сервер", "тестирование"]

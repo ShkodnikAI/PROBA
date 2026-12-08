@@ -15,6 +15,9 @@ pub struct ProjectMeta {
     pub created: String,
     pub engine_pin: String,
     pub policy_pin: String,
+    /// Таксономия, утверждённая человеком (Н1.4): `id@version`; до утверждения — нет.
+    #[serde(default)]
+    pub taxonomy_pin: Option<String>,
 }
 
 pub struct Project {
@@ -35,6 +38,7 @@ impl Project {
             created: today(),
             engine_pin: pins::CA_WANT.to_string(),
             policy_pin: pins::MLOG_WANT.to_string(),
+            taxonomy_pin: None,
         };
         let body = toml::to_string(&meta).map_err(|e| AdapterError::Project(e.to_string()))?;
         fs::write(root.join("project.toml"), body)?;
@@ -71,6 +75,18 @@ impl Project {
             .append(true)
             .open(self.root.join("decisions.log"))?;
         writeln!(f, "{line}")?;
+        Ok(())
+    }
+
+    /// Записать pin таксономии в project.toml (делает approve(), ворота Н1.4).
+    pub fn pin_taxonomy(&self, pin: &str) -> Result<(), AdapterError> {
+        let raw = fs::read_to_string(self.root.join("project.toml"))
+            .map_err(|_| AdapterError::Project("project.toml не найден".into()))?;
+        let mut meta: ProjectMeta =
+            toml::from_str(&raw).map_err(|e| AdapterError::Project(e.to_string()))?;
+        meta.taxonomy_pin = Some(pin.to_string());
+        let body = toml::to_string(&meta).map_err(|e| AdapterError::Project(e.to_string()))?;
+        fs::write(self.root.join("project.toml"), body)?;
         Ok(())
     }
 

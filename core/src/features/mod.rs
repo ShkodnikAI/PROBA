@@ -61,7 +61,7 @@ pub struct FeatureRecord {
 }
 
 /// Стоп-слова: служебные заголовки разделов, не фичи.
-const STOP_TITLES: &[&str] = &[
+pub const STOP_TITLES: &[&str] = &[
     "главная", "home", "overview", "введение", "introduction", "getting started",
     "о нас", "about", "about us", "контакты", "contacts", "contact", "blog", "блог",
     "docs", "документация", "documentation", "pricing", "цены", "login", "sign in",
